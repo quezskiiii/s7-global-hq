@@ -5,7 +5,7 @@ Rules for every agent (Muse, Cursor, human) working on this rebuild.
 ## Stack (do not substitute)
 - Next.js 15 (App Router) + React 19 + TypeScript strict
 - Tailwind CSS v4 + shadcn-style components (`components/ui`) + Lucide icons
-- Drizzle ORM + SQLite (better-sqlite3); PostgreSQL only via a later milestone
+- Drizzle ORM + SQLite via libSQL (local file in dev, Turso in production)
 - Auth: local email/password sessions behind `lib/auth.ts` provider interface;
   Clerk/Supabase swap happens at that interface only (see REBUILD_SPEC.md)
 - Pricing math lives only in `lib/pricing.ts`. No copies in components.

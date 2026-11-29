@@ -11,8 +11,8 @@ import { formatCents } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export default function BookPage() {
-  const settings = getSettings();
+export default async function BookPage() {
+  const settings = await getSettings();
   const rates = {
     rate1Cents: settings.rate1Cents,
     rate2Cents: settings.rate2Cents,

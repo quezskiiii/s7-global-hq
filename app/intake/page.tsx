@@ -11,8 +11,8 @@ import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
 
-export default function IntakePage() {
-  const settings = getSettings();
+export default async function IntakePage() {
+  const settings = await getSettings();
   return (
     <div className="mx-auto grid max-w-2xl gap-6">
       <div className="grid gap-2 text-center">

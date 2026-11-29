@@ -46,8 +46,8 @@ const MAPS_ROWS: Array<{ name: string; price: string; detail: string }> = [
   },
 ];
 
-export default function HomePage() {
-  const settings = getSettings();
+export default async function HomePage() {
+  const settings = await getSettings();
   const rates = {
     rate1Cents: settings.rate1Cents,
     rate2Cents: settings.rate2Cents,

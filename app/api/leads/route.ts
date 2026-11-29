@@ -47,7 +47,7 @@ export async function POST(req: Request): Promise<NextResponse> {
   try {
     if (parsed.data.kind === "intake") {
       const d = parsed.data;
-      const lead = createLead({
+      const lead = await createLead({
         name: d.name,
         business: d.business,
         phone: d.phone,
@@ -62,7 +62,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
     }
     const d = parsed.data;
-    const settings = getSettings();
+    const settings = await getSettings();
     const quote = movingQuote(d.crew as CrewSize, d.hours, settings);
     const message = [
       `Move date: ${d.date}`,
@@ -72,7 +72,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     ]
       .filter(Boolean)
       .join("\n");
-    const lead = createLead({
+    const lead = await createLead({
       name: d.name,
       business: "",
       phone: d.phone,

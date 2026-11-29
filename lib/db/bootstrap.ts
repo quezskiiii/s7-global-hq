@@ -7,22 +7,35 @@ import { leads, settings, users, type NewLead } from "./schema";
 const DEMO_EMAIL = "demo@s7maps.club";
 
 /**
- * First-run demo seed, mirroring scripts/seed.ts. Runs inside getDb() so a
- * fresh database (local dev or a serverless preview with an empty /tmp DB)
- * is immediately usable: demo user, default settings, sample pipeline
- * leads. Idempotent — skips when the demo user already exists. Inserts
- * settings rows directly (never via saveSettings, which would recurse
- * into getDb() during initialization).
+ * Demo data is seeded only where it belongs: local file databases and
+ * deployments that explicitly opt in with SEED_DEMO=1 (previews). A real
+ * production database (libsql:// without SEED_DEMO) starts clean — no
+ * demo account, no sample leads.
  */
-export function ensureSeeded(db: Db): void {
-  const existing = db
+export function demoSeedAllowed(): boolean {
+  if (process.env.SEED_DEMO === "1") return true;
+  const url = process.env.DATABASE_URL ?? "";
+  return url.startsWith("file:");
+}
+
+/**
+ * First-run demo seed, mirroring scripts/seed.ts. Runs inside getDb() so a
+ * fresh demo database is immediately usable: demo user, default settings,
+ * sample pipeline leads. Idempotent — skips when the demo user already
+ * exists. Inserts settings rows directly (never via saveSettings, which
+ * would recurse into getDb() during initialization).
+ */
+export async function ensureSeeded(db: Db): Promise<void> {
+  if (!demoSeedAllowed()) return;
+  const existing = await db
     .select()
     .from(users)
     .where(eq(users.email, DEMO_EMAIL))
     .get();
   if (existing) return;
 
-  db.insert(users)
+  await db
+    .insert(users)
     .values({
       email: DEMO_EMAIL,
       name: "Marquez (Demo)",
@@ -39,7 +52,7 @@ export function ensureSeeded(db: Db): void {
     ["depositCents", String(DEFAULT_SETTINGS.depositCents)],
   ];
   for (const [key, value] of defaults) {
-    db.insert(settings).values({ key, value }).run();
+    await db.insert(settings).values({ key, value }).run();
   }
 
   const now = Date.now();
@@ -131,7 +144,8 @@ export function ensureSeeded(db: Db): void {
 
   for (const s of samples) {
     const { daysAgo, ...row } = s;
-    db.insert(leads)
+    await db
+      .insert(leads)
       .values({ ...row, createdAt: now - daysAgo * day })
       .run();
   }
