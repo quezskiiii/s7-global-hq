@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isService, packageForService } from "@/lib/domain";
 import { createLead } from "@/lib/leads";
-import { movingQuote, type CrewSize } from "@/lib/pricing";
+import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 
 const intakeSchema = z.object({
@@ -17,13 +17,14 @@ const intakeSchema = z.object({
 
 const bookingSchema = z.object({
   kind: z.literal("booking"),
+  service: z.enum(["moving", "junk"]).default("moving"),
   name: z.string().trim().min(1, "Name is required."),
   phone: z.string().trim().min(1, "Phone is required."),
   email: z.string().trim().email("Enter a valid email."),
-  date: z.string().trim().min(1, "Pick a move date."),
+  date: z.string().trim().min(1, "Pick a date."),
   crew: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   hours: z.number().positive("Hours must be positive."),
-  addresses: z.string().trim().min(1, "Tell us the addresses and items."),
+  addresses: z.string().trim().min(1, "Tell us the address and items."),
   message: z.string().trim().default(""),
 });
 
@@ -63,11 +64,19 @@ export async function POST(req: Request): Promise<NextResponse> {
     }
     const d = parsed.data;
     const settings = await getSettings();
-    const quote = movingQuote(d.crew as CrewSize, d.hours, settings);
+    const junk = d.service === "junk";
+    const quote = junk
+      ? junkQuote(d.crew as CrewSize, d.hours, settings)
+      : movingQuote(d.crew as CrewSize, d.hours, settings);
+    const crewWord =
+      d.crew === 1 ? (junk ? "person" : "mover") : junk ? "people" : "movers";
     const message = [
-      `Move date: ${d.date}`,
-      `Crew: ${d.crew} ${d.crew === 1 ? "mover" : "movers"}, ~${d.hours} hrs`,
-      `Addresses/notes: ${d.addresses}`,
+      `${junk ? "Pickup" : "Move"} date: ${d.date}`,
+      `Crew: ${d.crew} ${crewWord}, ~${d.hours} hrs${junk ? " (2-hr minimum)" : ""}`,
+      `${junk ? "Pickup address/items" : "Addresses/notes"}: ${d.addresses}`,
+      junk
+        ? "Disposal/dump fees to be confirmed with the customer before work starts."
+        : "",
       d.message ? `Extra: ${d.message}` : "",
     ]
       .filter(Boolean)
@@ -77,10 +86,10 @@ export async function POST(req: Request): Promise<NextResponse> {
       business: "",
       phone: d.phone,
       email: d.email,
-      service: "moving",
+      service: d.service,
       message,
       stage: "lead",
-      package: "moving",
+      package: junk ? "junk" : "moving",
       depositPaid: false,
       estimateCents: quote.totalCents,
     });
@@ -90,7 +99,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     );
   } catch {
     return NextResponse.json(
-      { error: "Something went wrong saving your request. Please call us." },
+      { error: "Something went wrong saving your request. Please try again." },
       { status: 500 },
     );
   }

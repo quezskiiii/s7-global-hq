@@ -3,6 +3,7 @@ import {
   BadgeCheck,
   MapPin,
   Sparkles,
+  Trash2,
   Truck,
   Wrench,
 } from "lucide-react";
@@ -104,7 +105,7 @@ export default async function HomePage() {
         </ul>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-2">
+      <section className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
@@ -138,6 +139,31 @@ export default async function HomePage() {
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 3 movers — {formatCents(settings.rate3Cents)}/hr</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your date</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Furniture, appliances, storage units, load &amp; unload</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Trash2 className="h-5 w-5 text-cyan-400" aria-hidden /> Junk Removal
+            </CardTitle>
+            <CardDescription>
+              Point at what needs to go — we load it and haul it away across
+              Metro Atlanta.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-sm text-slate-300">
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Furniture, appliances, and mattresses</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Garage, attic, and yard-debris cleanouts</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Eviction and move-out cleanouts</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Construction debris loading</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Same crew rates — 1 person {formatCents(settings.rate1Cents)}/hr, 2 for {formatCents(settings.rate2Cents)}/hr, 3 for {formatCents(settings.rate3Cents)}/hr, 2-hour minimum</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your pickup; disposal fees confirmed with you before work starts — never buried</p>
+            <Link
+              href="/book?service=junk"
+              className={cn(buttonVariants({ variant: "secondary" }), "mt-2 w-fit")}
+            >
+              Book a pickup
+            </Link>
           </CardContent>
         </Card>
       </section>

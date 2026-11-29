@@ -11,8 +11,14 @@ import { formatCents } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
 
-export default async function BookPage() {
+export default async function BookPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
   const settings = await getSettings();
+  const { service } = await searchParams;
+  const initialService = service === "junk" ? "junk" : "moving";
   const rates = {
     rate1Cents: settings.rate1Cents,
     rate2Cents: settings.rate2Cents,
@@ -22,13 +28,16 @@ export default async function BookPage() {
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <div className="grid gap-2 text-center">
-        <h1 className="text-3xl font-extrabold">Book moving labor</h1>
+        <h1 className="text-3xl font-extrabold">Book a crew</h1>
         <p className="text-slate-300">
-          Labor only — you provide the truck. 1 mover{" "}
-          {formatCents(settings.rate1Cents)}/hr · 2 movers{" "}
-          {formatCents(settings.rate2Cents)}/hr · 3 movers{" "}
+          Moving labor (you provide the truck) or junk removal pickups —
+          same crew, same honest rates. 1 person{" "}
+          {formatCents(settings.rate1Cents)}/hr · 2 people{" "}
+          {formatCents(settings.rate2Cents)}/hr · 3 people{" "}
           {formatCents(settings.rate3Cents)}/hr ·{" "}
-          {formatCents(settings.depositCents)} deposit to book.
+          {formatCents(settings.depositCents)} deposit to book. Junk removal
+          has a 2-hour minimum; disposal fees are always confirmed with you
+          before work starts.
         </p>
       </div>
       <Card>
@@ -41,7 +50,11 @@ export default async function BookPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <BookingForm rates={rates} payMovingUrl={settings.payMovingUrl} />
+          <BookingForm
+            rates={rates}
+            payMovingUrl={settings.payMovingUrl}
+            initialService={initialService}
+          />
         </CardContent>
       </Card>
     </div>

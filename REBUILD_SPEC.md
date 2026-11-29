@@ -132,6 +132,20 @@ first runtime request and applies versioned migrations
   reviews/insurance claims, Prisma/NextAuth swap). The real app,
   prices, and data model stand.
 
+## Junk Removal service line (added 2026-11-29, Marquez's order)
+- Third service (`service: "junk"`), built to match Moving: same crew
+  rates (1/$50, 2/$85, 3/$125 per hour, owner-editable), $50 booking
+  deposit collected through the existing moving deposit link, 2-hour
+  minimum (`junkQuote` in lib/pricing.ts).
+- Bookable from the homepage card, the intake service list, and the
+  booking form toggle — /book?service=junk opens the form on Junk
+  Removal (the shareable booking URL).
+- Same pipeline rules: owner approval gate, customer /account +
+  receipt views, dashboard Collect button.
+- Disposal/dump fees are never in the estimate; copy states they are
+  confirmed with the customer before work starts. No licensed/insured
+  or rating claims anywhere.
+
 ## Later milestones (not in milestone 1)
 - Milestone 5: Google intake-form sync, Clerk swap, review-request
   automation for Care clients.

@@ -129,7 +129,7 @@ export default async function AccountPage() {
                     </p>
                   </div>
                   <div className="flex flex-wrap items-center gap-3 text-sm">
-                    {lead.service === "moving" ? (
+                    {lead.service === "moving" || lead.service === "junk" ? (
                       <span className="text-slate-300">
                         Estimate:{" "}
                         <span className="font-semibold text-lime-300">

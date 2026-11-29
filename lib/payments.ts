@@ -31,7 +31,12 @@ export function collectionFor(
   links: PaymentLinks,
 ): Collection | null {
   const settled = input.stage === "live" || input.stage === "care";
-  if (input.service === "moving" || input.pkg === "moving") {
+  if (
+    input.service === "moving" ||
+    input.service === "junk" ||
+    input.pkg === "moving" ||
+    input.pkg === "junk"
+  ) {
     if (input.depositPaid) return null;
     return link(links.payMovingUrl, "Booking deposit", input.movingDepositCents);
   }

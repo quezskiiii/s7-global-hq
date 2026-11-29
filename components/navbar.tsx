@@ -30,7 +30,7 @@ export async function Navbar() {
             href="/book"
             className="hidden items-center gap-1 rounded-md px-3 py-2 text-slate-200 hover:bg-slate-800 sm:flex"
           >
-            <Truck className="h-4 w-4" aria-hidden /> Book Movers
+            <Truck className="h-4 w-4" aria-hidden /> Book a Crew
           </Link>
           {user ? (
             <>

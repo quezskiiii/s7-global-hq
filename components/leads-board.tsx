@@ -205,7 +205,7 @@ export function LeadsBoard({
                       Package:{" "}
                       <span className="text-slate-100">{PACKAGE_LABELS[pkg]}</span>
                     </span>
-                    {lead.service === "moving" ? (
+                    {lead.service === "moving" || lead.service === "junk" ? (
                       <span className="text-slate-400">
                         Estimate:{" "}
                         <span className="font-semibold text-lime-300">
