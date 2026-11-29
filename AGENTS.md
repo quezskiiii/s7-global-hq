@@ -26,8 +26,8 @@ Rules for every agent (Muse, Cursor, human) working on this rebuild.
   business phone (470) 866-0447.
 - Maps pricing: Full Setup $250 ($125 deposit / $125 when live); Basic Listing
   $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
-- Moving is labor-only (customer provides the truck): 2 movers $85/hr,
-  3 movers $125/hr, $50 booking deposit.
+- Moving is labor-only (customer provides the truck): 1 mover $50/hr,
+  2 movers $85/hr, 3 movers $125/hr, $50 booking deposit.
 - Client pipeline stages: Lead → Claimed → In Setup → Live → Care.
 - No profit or income guarantees anywhere in copy.
 

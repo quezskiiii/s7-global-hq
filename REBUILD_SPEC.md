@@ -19,7 +19,7 @@ business phone (470) 866-0447:
 ## Domain facts (source of truth — do not invent beyond these)
 - Maps pricing: Full Setup $250, split $125 deposit / $125 when live;
   Basic Listing $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
-- Moving pricing: 2 movers $85/hr; 3 movers $125/hr; $50 booking deposit.
+- Moving pricing: 1 mover $50/hr; 2 movers $85/hr; 3 movers $125/hr; $50 booking deposit.
 - Client tracker stages: Lead → Claimed → In Setup → Live → Care.
 - A Full Setup client owes a $125 balance from claim until the listing is
   Live; the deposit half is tracked separately (`depositPaid`).
