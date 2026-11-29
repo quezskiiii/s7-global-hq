@@ -24,7 +24,16 @@ export const leads = sqliteTable("leads", {
   depositPaid: integer("deposit_paid", { mode: "boolean" })
     .notNull()
     .default(false),
+  /** Owner approval gate: no order advances past "lead" until approved. */
+  approved: integer("approved", { mode: "boolean" }).notNull().default(false),
   estimateCents: integer("estimate_cents").notNull().default(0),
+  createdAt: integer("created_at").notNull(),
+});
+
+/** Team members invited by the owner: dashboard access, no settings access. */
+export const teamMembers = sqliteTable("team_members", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  email: text("email").notNull().unique(),
   createdAt: integer("created_at").notNull(),
 });
 
@@ -36,3 +45,4 @@ export const settings = sqliteTable("settings", {
 export type User = typeof users.$inferSelect;
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
+export type TeamMember = typeof teamMembers.$inferSelect;

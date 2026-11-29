@@ -22,13 +22,18 @@ Rules for every agent (Muse, Cursor, human) working on this rebuild.
 - Commits use Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
 
 ## Domain rules (do not weaken)
-- Brand is "S7 Maps & Moving" (S7 Global). Sole public contact: Marquez,
-  business phone (470) 866-0447.
+- Brand is "S7 Maps & Moving" (S7 Global). Sole contact: Marquez.
+  NO public phone number and no call option anywhere on the site
+  (Marquez's order, milestone 4): support is 24/7 through the owner
+  dashboard, and customers track orders from their own accounts.
 - Maps pricing: Full Setup $250 ($125 deposit / $125 when live); Basic Listing
   $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
 - Moving is labor-only (customer provides the truck): 1 mover $50/hr,
   2 movers $85/hr, 3 movers $125/hr, $50 booking deposit.
 - Client pipeline stages: Lead → Claimed → In Setup → Live → Care.
+  Orders cannot advance past Lead until owner/team approval
+  (`leads.approved`); team access is the Settings email allowlist,
+  and settings/team management stay owner-only.
 - No profit or income guarantees anywhere in copy.
 
 ## Commands

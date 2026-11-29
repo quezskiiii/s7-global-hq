@@ -107,7 +107,32 @@ first runtime request and applies versioned migrations
   app. Note: the Stripe connector's API write path returned 403 for
   payment-link creation, so links are created in the Stripe Dashboard.
 
+## Milestone 4 (orders, approval & accounts — done 2026-11-29)
+- No public phone number, no call option anywhere on the site. Support
+  is 24/7 through the owner dashboard; every request lands there and
+  customers track status from their own account.
+- Owner approval gate: leads carry `approved` (migration 0001). An
+  order cannot advance past "lead" until the owner/team approves it —
+  enforced in the PATCH API (`canAdvance` in lib/domain.ts), with an
+  Approve button and an "Awaiting approval" filter on the dashboard.
+- Customer accounts: anyone can register; a signed-in customer sees
+  ONLY the requests filed under their account email at /account, with
+  a plain-words status + progress bar (`customerStatus`), amounts
+  owed, pay buttons, and a printable order confirmation at
+  /receipt/[id] (owner/team or the owning customer only). Card
+  payments run through Stripe, which emails its own receipts.
+- Team invitations: owner keeps an email allowlist (`team_members`,
+  migration 0001) in Settings. Invited emails get dashboard access
+  (orders/approvals) on sign-in; settings and the team list stay
+  owner-only (`hasDashboardAccess` in lib/access.ts). The app sends
+  no invite email — the owner tells them to register with that email.
+- Deliberately NOT built from the Grok thread that prompted this
+  milestone: its replacement prototype (localStorage orders, invented
+  $95/hr + per-mile pricing, delivery/junk-removal services, fake
+  reviews/insurance claims, Prisma/NextAuth swap). The real app,
+  prices, and data model stand.
+
 ## Later milestones (not in milestone 1)
-- Milestone 4: Google intake-form sync, Clerk swap, review-request
+- Milestone 5: Google intake-form sync, Clerk swap, review-request
   automation for Care clients.
-- Milestone 5: crew scheduling calendar for moving jobs, SMS reminders.
+- Milestone 6: crew scheduling calendar for moving jobs, SMS reminders.

@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react";
+import { LayoutDashboard } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -19,7 +19,7 @@ export default async function IntakePage() {
         <h1 className="text-3xl font-extrabold">Start your request</h1>
         <p className="text-slate-300">
           Two minutes, no obligation. Marquez reviews every request personally
-          and follows up by phone or text.
+          in the owner dashboard and follows up through your account.
         </p>
       </div>
       <Card>
@@ -44,8 +44,8 @@ export default async function IntakePage() {
         </CardContent>
       </Card>
       <p className="flex items-center justify-center gap-2 text-sm text-slate-400">
-        <Phone className="h-4 w-4" aria-hidden /> Prefer to talk? Call or text{" "}
-        {settings.businessPhone}
+        <LayoutDashboard className="h-4 w-4" aria-hidden /> Support is 24/7
+        through the owner dashboard — this form lands there instantly.
       </p>
     </div>
   );

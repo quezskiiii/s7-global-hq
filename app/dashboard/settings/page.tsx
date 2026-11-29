@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SettingsForm } from "@/components/settings-form";
+import { TeamManager } from "@/components/team-manager";
 import { RestrictedNotice } from "@/components/restricted-notice";
 import { auth } from "@/lib/auth";
 import { isOwner } from "@/lib/owner";
@@ -47,6 +48,19 @@ export default async function SettingsPage() {
         </CardHeader>
         <CardContent>
           <SettingsForm initial={settings} />
+        </CardContent>
+      </Card>
+      <Card>
+        <CardHeader>
+          <CardTitle>Team members</CardTitle>
+          <CardDescription>
+            Invite people to work the dashboard with you. They can manage
+            orders and approvals, but settings and this list stay yours
+            alone.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <TeamManager />
         </CardContent>
       </Card>
     </div>
