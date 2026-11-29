@@ -22,6 +22,7 @@ export function getSettings(): BusinessSettings {
   const map = new Map(rows.map((r) => [r.key, r.value]));
   return {
     businessPhone: map.get("businessPhone") ?? DEFAULT_SETTINGS.businessPhone,
+    rate1Cents: parseCents(map.get("rate1Cents"), DEFAULT_SETTINGS.rate1Cents),
     rate2Cents: parseCents(map.get("rate2Cents"), DEFAULT_SETTINGS.rate2Cents),
     rate3Cents: parseCents(map.get("rate3Cents"), DEFAULT_SETTINGS.rate3Cents),
     depositCents: parseCents(
@@ -35,6 +36,7 @@ export function saveSettings(input: BusinessSettings): void {
   const db = getDb();
   const entries: Array<[string, string]> = [
     ["businessPhone", input.businessPhone],
+    ["rate1Cents", String(input.rate1Cents)],
     ["rate2Cents", String(input.rate2Cents)],
     ["rate3Cents", String(input.rate3Cents)],
     ["depositCents", String(input.depositCents)],

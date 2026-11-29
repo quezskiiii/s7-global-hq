@@ -3,16 +3,18 @@ import type { LeadStage, MapsPackage } from "./domain";
 /** Pure pricing functions for S7 Maps & Moving. All money is integer cents.
  * This is the ONLY place pricing math lives (see AGENTS.md). */
 
-export type CrewSize = 2 | 3;
+export type CrewSize = 1 | 2 | 3;
 
 export interface MovingRates {
+  rate1Cents: number;
   rate2Cents: number;
   rate3Cents: number;
   depositCents: number;
 }
 
-/** Domain defaults: 2 movers $85/hr, 3 movers $125/hr, $50 booking deposit. */
+/** Domain defaults: 1 mover $50/hr, 2 movers $85/hr, 3 movers $125/hr, $50 booking deposit. */
 export const DEFAULT_RATES: MovingRates = {
+  rate1Cents: 5000,
   rate2Cents: 8500,
   rate3Cents: 12500,
   depositCents: 5000,
@@ -41,13 +43,17 @@ export function movingQuote(
   hours: number,
   rates: MovingRates = DEFAULT_RATES,
 ): MovingQuote {
-  if (crew !== 2 && crew !== 3) {
-    throw new RangeError("Crew size must be 2 or 3 movers.");
+  if (crew !== 1 && crew !== 2 && crew !== 3) {
+    throw new RangeError("Crew size must be 1, 2 or 3 movers.");
   }
   if (!Number.isFinite(hours) || hours <= 0) {
     throw new RangeError("Hours must be a positive number.");
   }
-  const hourlyRateCents = crew === 2 ? rates.rate2Cents : rates.rate3Cents;
+  const hourlyRateCents = {
+    1: rates.rate1Cents,
+    2: rates.rate2Cents,
+    3: rates.rate3Cents,
+  }[crew];
   const laborCents = Math.round(hourlyRateCents * hours);
   const depositCents = Math.min(rates.depositCents, laborCents);
   return {

@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 export default function BookPage() {
   const settings = getSettings();
   const rates = {
+    rate1Cents: settings.rate1Cents,
     rate2Cents: settings.rate2Cents,
     rate3Cents: settings.rate3Cents,
     depositCents: settings.depositCents,
@@ -23,7 +24,8 @@ export default function BookPage() {
       <div className="grid gap-2 text-center">
         <h1 className="text-3xl font-extrabold">Book moving labor</h1>
         <p className="text-slate-300">
-          Labor only — you provide the truck. 2 movers{" "}
+          Labor only — you provide the truck. 1 mover{" "}
+          {formatCents(settings.rate1Cents)}/hr · 2 movers{" "}
           {formatCents(settings.rate2Cents)}/hr · 3 movers{" "}
           {formatCents(settings.rate3Cents)}/hr ·{" "}
           {formatCents(settings.depositCents)} deposit to book.

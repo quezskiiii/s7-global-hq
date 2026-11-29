@@ -20,6 +20,7 @@ function toCents(value: string): number {
 
 export function SettingsForm({ initial }: { initial: BusinessSettings }) {
   const [phone, setPhone] = useState(initial.businessPhone);
+  const [rate1, setRate1] = useState(dollars(initial.rate1Cents));
   const [rate2, setRate2] = useState(dollars(initial.rate2Cents));
   const [rate3, setRate3] = useState(dollars(initial.rate3Cents));
   const [deposit, setDeposit] = useState(dollars(initial.depositCents));
@@ -35,6 +36,7 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
     try {
       const payload = {
         businessPhone: phone,
+        rate1Cents: toCents(rate1),
         rate2Cents: toCents(rate2),
         rate3Cents: toCents(rate3),
         depositCents: toCents(deposit),
@@ -66,7 +68,11 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
         <Label htmlFor="sf-phone">Business phone</Label>
         <Input id="sf-phone" value={phone} onChange={(e) => setPhone(e.target.value)} required />
       </div>
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-2">
+          <Label htmlFor="sf-rate1">1 mover ($/hr)</Label>
+          <Input id="sf-rate1" type="number" min="0" step="1" value={rate1} onChange={(e) => setRate1(e.target.value)} required />
+        </div>
         <div className="grid gap-2">
           <Label htmlFor="sf-rate2">2 movers ($/hr)</Label>
           <Input id="sf-rate2" type="number" min="0" step="1" value={rate2} onChange={(e) => setRate2(e.target.value)} required />

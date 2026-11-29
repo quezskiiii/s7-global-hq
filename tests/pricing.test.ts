@@ -15,6 +15,13 @@ describe("movingQuote", () => {
     expect(q.totalCents).toBe(25500);
   });
 
+  it("prices 1 mover at the default $50/hr", () => {
+    const q = movingQuote(1, 2);
+    expect(q.hourlyRateCents).toBe(5000);
+    expect(q.laborCents).toBe(10000);
+    expect(q.totalCents).toBe(10000);
+  });
+
   it("splits the $50 booking deposit off the total", () => {
     const q = movingQuote(2, 3);
     expect(q.depositCents).toBe(5000);
@@ -34,6 +41,7 @@ describe("movingQuote", () => {
 
   it("respects custom rates from settings", () => {
     const rates: MovingRates = {
+      rate1Cents: 6000,
       rate2Cents: 10000,
       rate3Cents: 15000,
       depositCents: 7500,
@@ -60,6 +68,7 @@ describe("movingQuote", () => {
 
   it("uses the documented default rates", () => {
     expect(DEFAULT_RATES).toEqual({
+      rate1Cents: 5000,
       rate2Cents: 8500,
       rate3Cents: 12500,
       depositCents: 5000,

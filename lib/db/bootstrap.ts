@@ -33,6 +33,7 @@ export function ensureSeeded(db: Db): void {
 
   const defaults: Array<[string, string]> = [
     ["businessPhone", DEFAULT_SETTINGS.businessPhone],
+    ["rate1Cents", String(DEFAULT_SETTINGS.rate1Cents)],
     ["rate2Cents", String(DEFAULT_SETTINGS.rate2Cents)],
     ["rate3Cents", String(DEFAULT_SETTINGS.rate3Cents)],
     ["depositCents", String(DEFAULT_SETTINGS.depositCents)],

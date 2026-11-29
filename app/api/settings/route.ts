@@ -15,6 +15,7 @@ export async function GET(): Promise<NextResponse> {
 
 const schema = z.object({
   businessPhone: z.string().trim().min(1, "Business phone is required."),
+  rate1Cents: z.number().int().nonnegative(),
   rate2Cents: z.number().int().nonnegative(),
   rate3Cents: z.number().int().nonnegative(),
   depositCents: z.number().int().nonnegative(),

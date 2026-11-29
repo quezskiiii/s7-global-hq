@@ -108,8 +108,12 @@ export function BookingForm({ rates }: { rates: MovingRates }) {
           <Select
             id="bf-crew"
             value={String(crew)}
-            onChange={(e) => setCrew(Number(e.target.value) === 3 ? 3 : 2)}
+            onChange={(e) => {
+              const v = Number(e.target.value);
+              setCrew(v === 1 || v === 3 ? v : 2);
+            }}
           >
+            <option value="1">1 mover — {formatCents(rates.rate1Cents)}/hr</option>
             <option value="2">2 movers — {formatCents(rates.rate2Cents)}/hr</option>
             <option value="3">3 movers — {formatCents(rates.rate3Cents)}/hr</option>
           </Select>

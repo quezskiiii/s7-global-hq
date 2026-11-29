@@ -21,7 +21,7 @@ const bookingSchema = z.object({
   phone: z.string().trim().min(1, "Phone is required."),
   email: z.string().trim().email("Enter a valid email."),
   date: z.string().trim().min(1, "Pick a move date."),
-  crew: z.union([z.literal(2), z.literal(3)]),
+  crew: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   hours: z.number().positive("Hours must be positive."),
   addresses: z.string().trim().min(1, "Tell us the addresses and items."),
   message: z.string().trim().default(""),
@@ -66,7 +66,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     const quote = movingQuote(d.crew as CrewSize, d.hours, settings);
     const message = [
       `Move date: ${d.date}`,
-      `Crew: ${d.crew} movers, ~${d.hours} hrs`,
+      `Crew: ${d.crew} ${d.crew === 1 ? "mover" : "movers"}, ~${d.hours} hrs`,
       `Addresses/notes: ${d.addresses}`,
       d.message ? `Extra: ${d.message}` : "",
     ]

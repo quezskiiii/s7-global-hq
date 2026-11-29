@@ -37,8 +37,12 @@ export function QuoteCalculator({ rates }: { rates: MovingRates }) {
             <Select
               id="qc-crew"
               value={String(crew)}
-              onChange={(e) => setCrew(Number(e.target.value) === 3 ? 3 : 2)}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                setCrew(v === 1 || v === 3 ? v : 2);
+              }}
             >
+              <option value="1">1 mover — {formatCents(rates.rate1Cents)}/hr</option>
               <option value="2">2 movers — {formatCents(rates.rate2Cents)}/hr</option>
               <option value="3">3 movers — {formatCents(rates.rate3Cents)}/hr</option>
             </Select>
@@ -59,7 +63,7 @@ export function QuoteCalculator({ rates }: { rates: MovingRates }) {
           <div className="rounded-lg bg-slate-950 p-4 text-sm">
             <div className="flex justify-between py-1">
               <span className="text-slate-400">
-                Labor ({crew} movers × {parsedHours} hrs)
+                Labor ({crew} {crew === 1 ? "mover" : "movers"} × {parsedHours} hrs)
               </span>
               <span className="font-semibold">{formatCents(quote.laborCents)}</span>
             </div>

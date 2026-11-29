@@ -49,6 +49,7 @@ const MAPS_ROWS: Array<{ name: string; price: string; detail: string }> = [
 export default function HomePage() {
   const settings = getSettings();
   const rates = {
+    rate1Cents: settings.rate1Cents,
     rate2Cents: settings.rate2Cents,
     rate3Cents: settings.rate3Cents,
     depositCents: settings.depositCents,
@@ -118,6 +119,7 @@ export default function HomePage() {
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm text-slate-300">
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 1 mover — {formatCents(settings.rate1Cents)}/hr</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 2 movers — {formatCents(settings.rate2Cents)}/hr</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 3 movers — {formatCents(settings.rate3Cents)}/hr</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your date</p>
@@ -159,6 +161,7 @@ export default function HomePage() {
             actual time worked.
           </p>
           <ul className="grid gap-2 text-sm text-slate-300">
+            <li>· 1 mover — {formatCents(settings.rate1Cents)}/hr (small loads, single heavy items)</li>
             <li>· 2 movers — {formatCents(settings.rate2Cents)}/hr (most apartments)</li>
             <li>· 3 movers — {formatCents(settings.rate3Cents)}/hr (houses, heavy items, tight timelines)</li>
             <li>· You provide the truck — we load, unload, and place everything</li>
