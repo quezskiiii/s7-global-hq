@@ -17,8 +17,9 @@ function parseCents(value: string | undefined, fallback: number): number {
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
-export function getSettings(): BusinessSettings {
-  const rows = getDb().select().from(settings).all();
+export async function getSettings(): Promise<BusinessSettings> {
+  const db = await getDb();
+  const rows = await db.select().from(settings).all();
   const map = new Map(rows.map((r) => [r.key, r.value]));
   return {
     businessPhone: map.get("businessPhone") ?? DEFAULT_SETTINGS.businessPhone,
@@ -32,8 +33,8 @@ export function getSettings(): BusinessSettings {
   };
 }
 
-export function saveSettings(input: BusinessSettings): void {
-  const db = getDb();
+export async function saveSettings(input: BusinessSettings): Promise<void> {
+  const db = await getDb();
   const entries: Array<[string, string]> = [
     ["businessPhone", input.businessPhone],
     ["rate1Cents", String(input.rate1Cents)],
@@ -42,7 +43,8 @@ export function saveSettings(input: BusinessSettings): void {
     ["depositCents", String(input.depositCents)],
   ];
   for (const [key, value] of entries) {
-    db.insert(settings)
+    await db
+      .insert(settings)
       .values({ key, value })
       .onConflictDoUpdate({ target: settings.key, set: { value } })
       .run();

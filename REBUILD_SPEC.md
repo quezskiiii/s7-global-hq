@@ -80,7 +80,19 @@ first runtime request and applies versioned migrations
 - Moving booking is a request (lead), not a confirmed reservation — copy
   says so; confirmation is a manual follow-up by Marquez.
 
+## Milestone 2 (production hardening — done 2026-11-29)
+- Database moved from an ephemeral per-instance file to libSQL: local
+  `file:` URLs in dev, Turso (`libsql://` + `TURSO_AUTH_TOKEN`) in
+  production, so leads persist across serverless instances. Same schema,
+  same migrations, one driver (`drizzle-orm/libsql`); `getDb()` is async.
+- Owner gate: with `OWNER_EMAIL` set (production), only that account can
+  use the dashboard, the leads PATCH API, and the settings API. Customers
+  never need an account — intake and booking stay public.
+- Demo seed is gated: sample data is created only for local file
+  databases or deployments with `SEED_DEMO=1` (previews). Production
+  starts clean; the owner registers the first real account.
+
 ## Later milestones (not in milestone 1)
-- Milestone 2: payment links wired to deposit/balance collection, Google
+- Milestone 3: payment links wired to deposit/balance collection, Google
   intake-form sync, Clerk swap, review-request automation for Care clients.
-- Milestone 3: crew scheduling calendar for moving jobs, SMS reminders.
+- Milestone 4: crew scheduling calendar for moving jobs, SMS reminders.

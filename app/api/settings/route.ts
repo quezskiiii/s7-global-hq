@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
+import { isOwner } from "@/lib/owner";
 import { getSettings, saveSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -10,7 +11,10 @@ export async function GET(): Promise<NextResponse> {
   if (!user) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
-  return NextResponse.json({ settings: getSettings() });
+  if (!isOwner(user)) {
+    return NextResponse.json({ error: "Owner access only." }, { status: 403 });
+  }
+  return NextResponse.json({ settings: await getSettings() });
 }
 
 const schema = z.object({
@@ -26,6 +30,9 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!user) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
+  if (!isOwner(user)) {
+    return NextResponse.json({ error: "Owner access only." }, { status: 403 });
+  }
   let json: unknown;
   try {
     json = await req.json();
@@ -36,6 +43,6 @@ export async function POST(req: Request): Promise<NextResponse> {
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid settings." }, { status: 400 });
   }
-  saveSettings(parsed.data);
+  await saveSettings(parsed.data);
   return NextResponse.json({ ok: true, settings: parsed.data });
 }

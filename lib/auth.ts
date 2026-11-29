@@ -57,15 +57,15 @@ class LocalAuthProvider implements AuthProvider {
     email: string,
     password: string,
   ): Promise<SessionUser> {
-    const db = getDb();
-    const existing = db
+    const db = await getDb();
+    const existing = await db
       .select()
       .from(users)
       .where(eq(users.email, email))
       .get();
     if (existing) throw new Error("An account with that email already exists.");
     const passwordHash = await bcrypt.hash(password, 10);
-    const row = db
+    const row = await db
       .insert(users)
       .values({ email, name, passwordHash, createdAt: Date.now() })
       .returning()
@@ -76,8 +76,8 @@ class LocalAuthProvider implements AuthProvider {
   }
 
   async signIn(email: string, password: string): Promise<SessionUser> {
-    const db = getDb();
-    const row = db.select().from(users).where(eq(users.email, email)).get();
+    const db = await getDb();
+    const row = await db.select().from(users).where(eq(users.email, email)).get();
     if (!row) throw new Error("Invalid email or password.");
     const ok = await bcrypt.compare(password, row.passwordHash);
     if (!ok) throw new Error("Invalid email or password.");

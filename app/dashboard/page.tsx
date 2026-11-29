@@ -4,7 +4,9 @@ import { Settings as SettingsIcon } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { LeadsBoard } from "@/components/leads-board";
+import { RestrictedNotice } from "@/components/restricted-notice";
 import { auth } from "@/lib/auth";
+import { isOwner } from "@/lib/owner";
 import { toPackage, toStage } from "@/lib/domain";
 import { listLeads } from "@/lib/leads";
 import { mapsBalanceDue } from "@/lib/pricing";
@@ -15,8 +17,9 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
   const user = await auth.getSession();
   if (!user) redirect("/login");
+  if (!isOwner(user)) return <RestrictedNotice email={user.email} />;
 
-  const leads = listLeads();
+  const leads = await listLeads();
   const outstanding = leads.reduce(
     (sum, l) =>
       sum + mapsBalanceDue(toPackage(l.package), toStage(l.stage), l.depositPaid),

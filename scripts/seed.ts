@@ -8,16 +8,16 @@ const DEMO_EMAIL = "demo@s7maps.club";
 const DEMO_PASSWORD = "demo1234";
 
 async function main(): Promise<void> {
-  const db = getDb();
+  const db = await getDb();
 
-  const existing = db
+  const existing = await db
     .select()
     .from(users)
     .where(eq(users.email, DEMO_EMAIL))
     .get();
   if (!existing) {
     const passwordHash = await bcrypt.hash(DEMO_PASSWORD, 10);
-    db.insert(users)
+    await db.insert(users)
       .values({
         email: DEMO_EMAIL,
         name: "Marquez (Demo)",
@@ -30,10 +30,10 @@ async function main(): Promise<void> {
     console.log("Demo user already exists — skipping.");
   }
 
-  saveSettings(DEFAULT_SETTINGS);
+  await saveSettings(DEFAULT_SETTINGS);
   console.log("Settings seeded with defaults.");
 
-  const count = db.select().from(leads).all().length;
+  const count = (await db.select().from(leads).all()).length;
   if (count > 0) {
     console.log(`Leads table already has ${count} rows — skipping samples.`);
     return;
@@ -126,7 +126,7 @@ async function main(): Promise<void> {
 
   for (const s of samples) {
     const { daysAgo, ...row } = s;
-    db.insert(leads)
+    await db.insert(leads)
       .values({ ...row, createdAt: now - daysAgo * day })
       .run();
   }

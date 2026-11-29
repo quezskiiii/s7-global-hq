@@ -9,7 +9,9 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { SettingsForm } from "@/components/settings-form";
+import { RestrictedNotice } from "@/components/restricted-notice";
 import { auth } from "@/lib/auth";
+import { isOwner } from "@/lib/owner";
 import { getSettings } from "@/lib/settings";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +19,8 @@ export const dynamic = "force-dynamic";
 export default async function SettingsPage() {
   const user = await auth.getSession();
   if (!user) redirect("/login");
-  const settings = getSettings();
+  if (!isOwner(user)) return <RestrictedNotice email={user.email} />;
+  const settings = await getSettings();
 
   return (
     <div className="grid gap-6">
