@@ -1,0 +1,97 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { isService, packageForService } from "@/lib/domain";
+import { createLead } from "@/lib/leads";
+import { movingQuote, type CrewSize } from "@/lib/pricing";
+import { getSettings } from "@/lib/settings";
+
+const intakeSchema = z.object({
+  kind: z.literal("intake"),
+  name: z.string().trim().min(1, "Name is required."),
+  business: z.string().trim().default(""),
+  phone: z.string().trim().min(1, "Phone is required."),
+  email: z.string().trim().email("Enter a valid email."),
+  service: z.string().refine(isService, "Pick a service."),
+  message: z.string().trim().default(""),
+});
+
+const bookingSchema = z.object({
+  kind: z.literal("booking"),
+  name: z.string().trim().min(1, "Name is required."),
+  phone: z.string().trim().min(1, "Phone is required."),
+  email: z.string().trim().email("Enter a valid email."),
+  date: z.string().trim().min(1, "Pick a move date."),
+  crew: z.union([z.literal(2), z.literal(3)]),
+  hours: z.number().positive("Hours must be positive."),
+  addresses: z.string().trim().min(1, "Tell us the addresses and items."),
+  message: z.string().trim().default(""),
+});
+
+const bodySchema = z.discriminatedUnion("kind", [intakeSchema, bookingSchema]);
+
+export async function POST(req: Request): Promise<NextResponse> {
+  let json: unknown;
+  try {
+    json = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
+  }
+  const parsed = bodySchema.safeParse(json);
+  if (!parsed.success) {
+    const first = parsed.error.issues[0];
+    return NextResponse.json(
+      { error: first ? first.message : "Check the form and try again." },
+      { status: 400 },
+    );
+  }
+  try {
+    if (parsed.data.kind === "intake") {
+      const d = parsed.data;
+      const lead = createLead({
+        name: d.name,
+        business: d.business,
+        phone: d.phone,
+        email: d.email,
+        service: d.service,
+        message: d.message,
+        stage: "lead",
+        package: packageForService(d.service),
+        depositPaid: false,
+        estimateCents: 0,
+      });
+      return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
+    }
+    const d = parsed.data;
+    const settings = getSettings();
+    const quote = movingQuote(d.crew as CrewSize, d.hours, settings);
+    const message = [
+      `Move date: ${d.date}`,
+      `Crew: ${d.crew} movers, ~${d.hours} hrs`,
+      `Addresses/notes: ${d.addresses}`,
+      d.message ? `Extra: ${d.message}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const lead = createLead({
+      name: d.name,
+      business: "",
+      phone: d.phone,
+      email: d.email,
+      service: "moving",
+      message,
+      stage: "lead",
+      package: "moving",
+      depositPaid: false,
+      estimateCents: quote.totalCents,
+    });
+    return NextResponse.json(
+      { ok: true, id: lead.id, estimateCents: quote.totalCents },
+      { status: 201 },
+    );
+  } catch {
+    return NextResponse.json(
+      { error: "Something went wrong saving your request. Please call us." },
+      { status: 500 },
+    );
+  }
+}

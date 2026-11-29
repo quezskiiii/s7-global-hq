@@ -1,0 +1,193 @@
+import Link from "next/link";
+import {
+  BadgeCheck,
+  MapPin,
+  Phone,
+  Sparkles,
+  Truck,
+  Wrench,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { buttonVariants } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { QuoteCalculator } from "@/components/quote-calculator";
+import { MAPS_PRICES } from "@/lib/pricing";
+import { getSettings } from "@/lib/settings";
+import { cn, formatCents } from "@/lib/utils";
+
+export const dynamic = "force-dynamic";
+
+const MAPS_ROWS: Array<{ name: string; price: string; detail: string }> = [
+  {
+    name: "Full Setup",
+    price: `${formatCents(MAPS_PRICES.fullTotal)}`,
+    detail: "$125 deposit to start, $125 when your listing is live. Google Business Profile + Apple Maps, categories, photos, hours, and verification handled.",
+  },
+  {
+    name: "Basic Listing",
+    price: `${formatCents(MAPS_PRICES.basicTotal)}`,
+    detail: "Due when live. Core listing claimed and corrected on Google + Apple Maps.",
+  },
+  {
+    name: "Maps Care",
+    price: `${formatCents(MAPS_PRICES.careMonthly)}/mo`,
+    detail: "Monthly updates, review replies, photo refreshes, and listing protection.",
+  },
+  {
+    name: "Maps Care Pro",
+    price: `${formatCents(MAPS_PRICES.careProMonthly)}/mo`,
+    detail: "Everything in Care plus monthly posts, Q&A seeding, and priority changes.",
+  },
+];
+
+export default function HomePage() {
+  const settings = getSettings();
+  const rates = {
+    rate2Cents: settings.rate2Cents,
+    rate3Cents: settings.rate3Cents,
+    depositCents: settings.depositCents,
+  };
+
+  return (
+    <div className="grid gap-14">
+      <section className="grid gap-6 pt-4 text-center">
+        <div className="flex justify-center">
+          <Badge variant="cyan">S7 Global · Atlanta</Badge>
+        </div>
+        <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
+          Get found on the map.
+          <br />
+          <span className="text-lime-400">Get moving help by the hour.</span>
+        </h1>
+        <p className="mx-auto max-w-2xl text-lg text-slate-300">
+          We set up your Google Business Profile and Apple Maps listing the
+          right way — and when it&apos;s time to move, our crew brings the
+          muscle. You bring the truck.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link href="/intake" className={cn(buttonVariants({ size: "lg" }))}>
+            <MapPin className="h-5 w-5" aria-hidden /> Get on the Map
+          </Link>
+          <Link
+            href="/book"
+            className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
+          >
+            <Truck className="h-5 w-5" aria-hidden /> Book Movers
+          </Link>
+          <a
+            href={`tel:${settings.businessPhone}`}
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+          >
+            <Phone className="h-5 w-5" aria-hidden /> {settings.businessPhone}
+          </a>
+        </div>
+      </section>
+
+      <section className="grid gap-4 md:grid-cols-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-cyan-400" aria-hidden /> Maps Setup
+            </CardTitle>
+            <CardDescription>
+              For local shops that customers can&apos;t find — or find with the
+              wrong hours, wrong pin, or a competitor&apos;s name.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-sm text-slate-300">
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Google Business Profile claimed, built, and verified</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Apple Maps listing to match</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Categories, services, photos, and hours done for you</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Care plans keep it accurate month after month</p>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Wrench className="h-5 w-5 text-lime-400" aria-hidden /> Moving — Labor Only
+            </CardTitle>
+            <CardDescription>
+              You rent the truck, we do the heavy lifting: loading, unloading,
+              and in-home moves.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-2 text-sm text-slate-300">
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 2 movers — {formatCents(settings.rate2Cents)}/hr</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 3 movers — {formatCents(settings.rate3Cents)}/hr</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your date</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Furniture, appliances, storage units, load &amp; unload</p>
+          </CardContent>
+        </Card>
+      </section>
+
+      <section className="grid gap-4">
+        <h2 className="text-2xl font-bold">Maps pricing</h2>
+        <div className="grid gap-4 md:grid-cols-2">
+          {MAPS_ROWS.map((row) => (
+            <Card key={row.name}>
+              <CardHeader>
+                <CardTitle className="flex items-baseline justify-between">
+                  {row.name}
+                  <span className="text-lime-300">{row.price}</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-slate-300">{row.detail}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+        <p className="text-sm text-slate-400">
+          No long contracts on setup. Care plans are month-to-month — cancel
+          anytime.
+        </p>
+      </section>
+
+      <section className="grid items-start gap-4 md:grid-cols-2">
+        <div className="grid gap-3">
+          <h2 className="text-2xl font-bold">Moving pricing</h2>
+          <p className="text-slate-300">
+            Straight hourly labor, no surprises. The{" "}
+            {formatCents(settings.depositCents)} booking deposit comes off
+            your total — it&apos;s not an extra fee. Final labor is billed on
+            actual time worked.
+          </p>
+          <ul className="grid gap-2 text-sm text-slate-300">
+            <li>· 2 movers — {formatCents(settings.rate2Cents)}/hr (most apartments)</li>
+            <li>· 3 movers — {formatCents(settings.rate3Cents)}/hr (houses, heavy items, tight timelines)</li>
+            <li>· You provide the truck — we load, unload, and place everything</li>
+          </ul>
+          <Link href="/book" className={cn(buttonVariants({ variant: "secondary" }), "w-fit")}>
+            Request a crew
+          </Link>
+        </div>
+        <QuoteCalculator rates={rates} />
+      </section>
+
+      <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
+        <h2 className="text-2xl font-bold">Talk to Marquez directly</h2>
+        <p className="mx-auto mt-2 max-w-xl text-slate-300">
+          One person runs every job — no call center, no handoffs. Tell us
+          about your shop or your move and we&apos;ll take it from there.
+        </p>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Link href="/intake" className={cn(buttonVariants({ size: "lg" }))}>
+            Start with the intake form
+          </Link>
+          <a
+            href={`tel:${settings.businessPhone}`}
+            className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+          >
+            <Phone className="h-5 w-5" aria-hidden /> {settings.businessPhone}
+          </a>
+        </div>
+      </section>
+    </div>
+  );
+}
