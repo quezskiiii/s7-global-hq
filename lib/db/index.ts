@@ -4,6 +4,7 @@ import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 import fs from "fs";
 import path from "path";
 import * as schema from "./schema";
+import { ensureSeeded } from "./bootstrap";
 
 export type Db = BetterSQLite3Database<typeof schema>;
 
@@ -23,6 +24,7 @@ export function getDb(): Db {
   sqlite.pragma("journal_mode = WAL");
   const instance = drizzle(sqlite, { schema });
   migrate(instance, { migrationsFolder: path.join(process.cwd(), "drizzle") });
+  ensureSeeded(instance);
   cached = instance;
   return instance;
 }
