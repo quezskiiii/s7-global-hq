@@ -45,6 +45,12 @@ const MAPS_ROWS: Array<{ name: string; price: string; detail: string }> = [
   },
 ];
 
+const TRUST_POINTS = [
+  "Owner approves every order",
+  "Live status tracking in your account",
+  "Care plans month-to-month — cancel anytime",
+];
+
 export default async function HomePage() {
   const settings = await getSettings();
   const rates = {
@@ -61,14 +67,15 @@ export default async function HomePage() {
           <Badge variant="cyan">S7 Global · Atlanta</Badge>
         </div>
         <h1 className="mx-auto max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
-          Get found on the map.
+          Get found first.
           <br />
-          <span className="text-lime-400">Get moving help by the hour.</span>
+          <span className="text-lime-400">Get moved fast.</span>
         </h1>
         <p className="mx-auto max-w-2xl text-lg text-slate-300">
-          We set up your Google Business Profile and Apple Maps listing the
-          right way — and when it&apos;s time to move, our crew brings the
-          muscle. You bring the truck.
+          S7 puts your shop on Google and Apple Maps the right way — and
+          when it&apos;s time to move, our crew brings the muscle while you
+          bring the truck. One local team, run by the owner himself, with
+          every order tracked live from your account.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/intake" className={cn(buttonVariants({ size: "lg" }))}>
@@ -78,15 +85,23 @@ export default async function HomePage() {
             href="/book"
             className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
           >
-            <Truck className="h-5 w-5" aria-hidden /> Book Movers
+            <Truck className="h-5 w-5" aria-hidden /> Book My Crew
           </Link>
           <Link
             href="/account"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           >
-            Track your request
+            Track My Request
           </Link>
         </div>
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-sm text-slate-400">
+          {TRUST_POINTS.map((point) => (
+            <li key={point} className="flex items-center gap-1.5">
+              <BadgeCheck className="h-4 w-4 text-lime-400" aria-hidden />
+              {point}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
@@ -128,7 +143,7 @@ export default async function HomePage() {
       </section>
 
       <section className="grid gap-4">
-        <h2 className="text-2xl font-bold">Maps pricing</h2>
+        <h2 className="text-2xl font-bold">Simple Maps pricing</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {MAPS_ROWS.map((row) => (
             <Card key={row.name}>
@@ -152,9 +167,9 @@ export default async function HomePage() {
 
       <section className="grid items-start gap-4 md:grid-cols-2">
         <div className="grid gap-3">
-          <h2 className="text-2xl font-bold">Moving pricing</h2>
+          <h2 className="text-2xl font-bold">Moving pricing — no surprises</h2>
           <p className="text-slate-300">
-            Straight hourly labor, no surprises. The{" "}
+            Straight hourly labor, priced before you book. The{" "}
             {formatCents(settings.depositCents)} booking deposit comes off
             your total — it&apos;s not an extra fee. Final labor is billed on
             actual time worked.
@@ -166,7 +181,7 @@ export default async function HomePage() {
             <li>· You provide the truck — we load, unload, and place everything</li>
           </ul>
           <Link href="/book" className={cn(buttonVariants({ variant: "secondary" }), "w-fit")}>
-            Request a crew
+            Request my crew
           </Link>
         </div>
         <QuoteCalculator rates={rates} />
