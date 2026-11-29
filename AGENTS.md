@@ -30,6 +30,10 @@ Rules for every agent (Muse, Cursor, human) working on this rebuild.
   $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
 - Moving is labor-only (customer provides the truck): 1 mover $50/hr,
   2 movers $85/hr, 3 movers $125/hr, $50 booking deposit.
+- Junk Removal is the third service line (added 2026-11-29): same crew
+  rates and $50 deposit, 2-hour minimum, deposit collected through the
+  moving deposit link. Disposal/dump fees are never in the quote —
+  they are confirmed with the customer before work starts.
 - Client pipeline stages: Lead → Claimed → In Setup → Live → Care.
   Orders cannot advance past Lead until owner/team approval
   (`leads.approved`); team access is the Settings email allowlist,

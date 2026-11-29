@@ -65,6 +65,31 @@ export function movingQuote(
   };
 }
 
+/** Junk Removal minimum booking: 2 hours, same as the crew model. */
+export const JUNK_MIN_HOURS = 2;
+
+export interface JunkQuote extends MovingQuote {
+  /** Hours actually billed (never below the 2-hour minimum). */
+  billedHours: number;
+}
+
+/**
+ * Junk Removal quote: same crew rates and $50 deposit as Moving, with a
+ * 2-hour minimum. Disposal/dump fees are NOT in this number — they are
+ * confirmed with the customer before work starts.
+ */
+export function junkQuote(
+  crew: CrewSize,
+  hours: number,
+  rates: MovingRates = DEFAULT_RATES,
+): JunkQuote {
+  if (!Number.isFinite(hours) || hours <= 0) {
+    throw new RangeError("Hours must be a positive number.");
+  }
+  const billedHours = Math.max(JUNK_MIN_HOURS, hours);
+  return { ...movingQuote(crew, billedHours, rates), billedHours };
+}
+
 /**
  * Amount still to collect on a Maps package.
  * - Full Setup ($250): $125 deposit half + $125 balance half due until the
@@ -91,6 +116,7 @@ export function mapsBalanceDue(
     case "care":
     case "care-pro":
     case "moving":
+    case "junk":
       return 0;
   }
 }

@@ -114,7 +114,7 @@ export default async function ReceiptPage({
         </div>
 
         <div className="border-t border-slate-200 py-4">
-          {lead.service === "moving" ? (
+          {lead.service === "moving" || lead.service === "junk" ? (
             <>
               <Row
                 label="Estimated labor"

@@ -3,9 +3,9 @@
 
 export type LeadStage = "lead" | "claimed" | "in-setup" | "live" | "care";
 
-export type LeadService = "maps-full" | "maps-basic" | "maps-care" | "moving";
+export type LeadService = "maps-full" | "maps-basic" | "maps-care" | "moving" | "junk";
 
-export type MapsPackage = "full" | "basic" | "care" | "care-pro" | "moving";
+export type MapsPackage = "full" | "basic" | "care" | "care-pro" | "moving" | "junk";
 
 export const STAGES: LeadStage[] = ["lead", "claimed", "in-setup", "live", "care"];
 
@@ -22,6 +22,7 @@ export const SERVICE_LABELS: Record<LeadService, string> = {
   "maps-basic": "Maps Basic Listing",
   "maps-care": "Maps Care",
   moving: "Moving (labor only)",
+  junk: "Junk Removal",
 };
 
 export const PACKAGE_LABELS: Record<MapsPackage, string> = {
@@ -30,13 +31,14 @@ export const PACKAGE_LABELS: Record<MapsPackage, string> = {
   care: "Maps Care $99/mo",
   "care-pro": "Maps Care Pro $150/mo",
   moving: "Moving",
+  junk: "Junk Removal",
 };
 
 export function isStage(value: string): value is LeadStage {
   return (STAGES as string[]).includes(value);
 }
 
-const PACKAGES: MapsPackage[] = ["full", "basic", "care", "care-pro", "moving"];
+const PACKAGES: MapsPackage[] = ["full", "basic", "care", "care-pro", "moving", "junk"];
 
 /** Coerce a DB string to a known stage (defaults to "lead"). */
 export function toStage(value: string): LeadStage {
@@ -64,6 +66,8 @@ export function packageForService(service: LeadService): MapsPackage {
       return "care";
     case "moving":
       return "moving";
+    case "junk":
+      return "junk";
   }
 }
 
@@ -103,7 +107,7 @@ export function customerStatus(input: {
   approved: boolean;
   service: string;
 }): CustomerStatus {
-  const moving = input.service === "moving";
+  const labor = input.service === "moving" || input.service === "junk";
   switch (input.stage) {
     case "lead":
       return input.approved
@@ -112,11 +116,11 @@ export function customerStatus(input: {
     case "claimed":
       return { label: "Approved — being prepared", pct: 45 };
     case "in-setup":
-      return moving
+      return labor
         ? { label: "Crew being scheduled", pct: 65 }
         : { label: "In progress — setup underway", pct: 65 };
     case "live":
-      return moving
+      return labor
         ? { label: "Completed", pct: 100 }
         : { label: "Live — your listing is up", pct: 100 };
     case "care":
