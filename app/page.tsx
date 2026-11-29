@@ -173,21 +173,23 @@ export default async function HomePage() {
       </section>
 
       <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
-        <h2 className="text-2xl font-bold">Every request goes to Marquez&apos;s dashboard</h2>
+        <h2 className="text-2xl font-bold">One tap. One person. Zero runaround.</h2>
         <p className="mx-auto mt-2 max-w-xl text-slate-300">
-          One person runs every job — no call center, no handoffs, no phone
-          tag. Support is 24/7: send a request and it lands in the owner
-          dashboard instantly, and you track it from your account.
+          Skip the call centers and the phone tag. Your request lands
+          directly with Marquez — the owner — who personally approves and
+          runs every job. You follow it live from your account, day or
+          night. That&apos;s the S7 standard: personal, fast, and done
+          right.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link href="/intake" className={cn(buttonVariants({ size: "lg" }))}>
-            Start with the intake form
+            Start my request
           </Link>
           <Link
             href="/account"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           >
-            Track your request
+            Track my request
           </Link>
         </div>
       </section>
