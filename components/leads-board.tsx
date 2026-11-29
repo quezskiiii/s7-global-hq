@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { CheckCircle2, ExternalLink, Phone, Search, Truck } from "lucide-react";
+import { CheckCircle2, ExternalLink, Phone, Search, Trash2, Truck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -43,6 +43,7 @@ export function LeadsBoard({
   const [query, setQuery] = useState("");
   const [stageFilter, setStageFilter] = useState<"all" | LeadStage>("all");
   const [onlyAwaiting, setOnlyAwaiting] = useState(false);
+  const [confirmingId, setConfirmingId] = useState<number | null>(null);
   const [error, setError] = useState("");
 
   const awaitingCount = useMemo(
@@ -92,6 +93,18 @@ export function LeadsBoard({
     } catch {
       setLeads((prev) => prev.map((l) => (l.id === lead.id ? lead : l)));
       setError("That update did not save — check your connection and try again.");
+    }
+  }
+
+  async function removeLead(lead: Lead): Promise<void> {
+    setError("");
+    try {
+      const res = await fetch(`/api/leads/${lead.id}`, { method: "DELETE" });
+      if (!res.ok) throw new Error("Delete failed.");
+      setLeads((prev) => prev.filter((l) => l.id !== lead.id));
+      setConfirmingId(null);
+    } catch {
+      setError("That delete did not go through — try again.");
     }
   }
 
@@ -259,6 +272,30 @@ export function LeadsBoard({
                       Collect {formatCents(collection.amountCents)} —{" "}
                       {collection.label}
                     </a>
+                  )}
+                  {confirmingId === lead.id ? (
+                    <span className="flex items-center gap-2 text-sm">
+                      <span className="text-red-300">Delete this order for good?</span>
+                      <button
+                        onClick={() => void removeLead(lead)}
+                        className="rounded-lg bg-red-500 px-3 py-1.5 font-bold text-white transition hover:bg-red-400"
+                      >
+                        Yes, delete
+                      </button>
+                      <button
+                        onClick={() => setConfirmingId(null)}
+                        className="rounded-lg border border-slate-700 px-3 py-1.5 text-slate-300"
+                      >
+                        Keep it
+                      </button>
+                    </span>
+                  ) : (
+                    <button
+                      onClick={() => setConfirmingId(lead.id)}
+                      className="flex w-fit items-center gap-1.5 text-sm text-slate-500 transition hover:text-red-300"
+                    >
+                      <Trash2 className="h-4 w-4" aria-hidden /> Delete order
+                    </button>
                   )}
                 </CardContent>
               </Card>

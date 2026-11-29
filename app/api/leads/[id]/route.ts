@@ -3,7 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { hasDashboardAccess } from "@/lib/access";
 import { canAdvance, isStage, toStage } from "@/lib/domain";
-import { getLead, updateLead } from "@/lib/leads";
+import { deleteLead, getLead, updateLead } from "@/lib/leads";
 import { listTeamEmails } from "@/lib/team";
 
 const patchSchema = z.object({
@@ -60,5 +60,32 @@ export async function PATCH(
     }
   }
   await updateLead(leadId, parsed.data);
+  return NextResponse.json({ ok: true });
+}
+
+export async function DELETE(
+  _req: Request,
+  { params }: { params: Promise<{ id: string }> },
+): Promise<NextResponse> {
+  const user = await auth.getSession();
+  if (!user) {
+    return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  }
+  if (!hasDashboardAccess(user, await listTeamEmails())) {
+    return NextResponse.json(
+      { error: "Dashboard access only." },
+      { status: 403 },
+    );
+  }
+  const { id } = await params;
+  const leadId = Number.parseInt(id, 10);
+  if (!Number.isInteger(leadId)) {
+    return NextResponse.json({ error: "Invalid lead id." }, { status: 400 });
+  }
+  const lead = await getLead(leadId);
+  if (!lead) {
+    return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+  }
+  await deleteLead(leadId);
   return NextResponse.json({ ok: true });
 }

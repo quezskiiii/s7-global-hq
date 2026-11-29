@@ -52,3 +52,9 @@ export async function updateLead(
   const db = await getDb();
   await db.update(leads).set(set).where(eq(leads.id, id)).run();
 }
+
+/** Permanently remove a lead (owner cleanup of test/junk entries). */
+export async function deleteLead(id: number): Promise<void> {
+  const db = await getDb();
+  await db.delete(leads).where(eq(leads.id, id)).run();
+}
