@@ -66,3 +66,60 @@ export function packageForService(service: LeadService): MapsPackage {
       return "moving";
   }
 }
+
+/** Public order reference, e.g. lead 7 -> "S7-0007". */
+export function orderRef(id: number): string {
+  return `S7-${String(id).padStart(4, "0")}`;
+}
+
+/**
+ * Approval gate: an order may not advance past the "lead" stage until the
+ * owner (or a team member) approves it from the dashboard. Moving an order
+ * back to "lead" is always allowed.
+ */
+export function canAdvance(input: {
+  approved: boolean;
+  from: LeadStage;
+  to: LeadStage;
+}): boolean {
+  if (input.to === input.from) return true;
+  if (input.to === "lead") return true;
+  return input.approved;
+}
+
+export interface CustomerStatus {
+  label: string;
+  /** Progress-bar fill, 0-100. */
+  pct: number;
+}
+
+/**
+ * What a customer sees about their order: plain words + a status bar.
+ * Driven by the real pipeline stage and the approval flag — never by a
+ * timer or a guess.
+ */
+export function customerStatus(input: {
+  stage: LeadStage;
+  approved: boolean;
+  service: string;
+}): CustomerStatus {
+  const moving = input.service === "moving";
+  switch (input.stage) {
+    case "lead":
+      return input.approved
+        ? { label: "Approved — in the owner's queue", pct: 35 }
+        : { label: "Received — awaiting owner approval", pct: 15 };
+    case "claimed":
+      return { label: "Approved — being prepared", pct: 45 };
+    case "in-setup":
+      return moving
+        ? { label: "Crew being scheduled", pct: 65 }
+        : { label: "In progress — setup underway", pct: 65 };
+    case "live":
+      return moving
+        ? { label: "Completed", pct: 100 }
+        : { label: "Live — your listing is up", pct: 100 };
+    case "care":
+      return { label: "Active — Maps Care", pct: 100 };
+  }
+}

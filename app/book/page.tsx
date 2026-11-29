@@ -35,8 +35,9 @@ export default async function BookPage() {
         <CardHeader>
           <CardTitle>Booking request</CardTitle>
           <CardDescription>
-            This sends a request, not a confirmed reservation. We confirm
-            your crew and time by phone before anything is locked in.
+            This sends a request, not a confirmed reservation. The owner
+            approves it in the dashboard before anything is locked in, and
+            you track the status from your account.
           </CardDescription>
         </CardHeader>
         <CardContent>

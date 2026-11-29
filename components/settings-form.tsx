@@ -75,7 +75,7 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
         </p>
       )}
       <div className="grid gap-2">
-        <Label htmlFor="sf-phone">Business phone</Label>
+        <Label htmlFor="sf-phone">Business phone (internal only — never shown on the site)</Label>
         <Input id="sf-phone" value={phone} onChange={(e) => setPhone(e.target.value)} required />
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

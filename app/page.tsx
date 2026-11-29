@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   BadgeCheck,
   MapPin,
-  Phone,
   Sparkles,
   Truck,
   Wrench,
@@ -81,12 +80,12 @@ export default async function HomePage() {
           >
             <Truck className="h-5 w-5" aria-hidden /> Book Movers
           </Link>
-          <a
-            href={`tel:${settings.businessPhone}`}
+          <Link
+            href="/account"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           >
-            <Phone className="h-5 w-5" aria-hidden /> {settings.businessPhone}
-          </a>
+            Track your request
+          </Link>
         </div>
       </section>
 
@@ -174,21 +173,22 @@ export default async function HomePage() {
       </section>
 
       <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-8 text-center">
-        <h2 className="text-2xl font-bold">Talk to Marquez directly</h2>
+        <h2 className="text-2xl font-bold">Every request goes to Marquez&apos;s dashboard</h2>
         <p className="mx-auto mt-2 max-w-xl text-slate-300">
-          One person runs every job — no call center, no handoffs. Tell us
-          about your shop or your move and we&apos;ll take it from there.
+          One person runs every job — no call center, no handoffs, no phone
+          tag. Support is 24/7: send a request and it lands in the owner
+          dashboard instantly, and you track it from your account.
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link href="/intake" className={cn(buttonVariants({ size: "lg" }))}>
             Start with the intake form
           </Link>
-          <a
-            href={`tel:${settings.businessPhone}`}
+          <Link
+            href="/account"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
           >
-            <Phone className="h-5 w-5" aria-hidden /> {settings.businessPhone}
-          </a>
+            Track your request
+          </Link>
         </div>
       </section>
     </div>

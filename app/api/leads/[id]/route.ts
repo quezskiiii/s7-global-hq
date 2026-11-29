@@ -1,13 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { auth } from "@/lib/auth";
-import { isStage } from "@/lib/domain";
-import { updateLead } from "@/lib/leads";
-import { isOwner } from "@/lib/owner";
+import { hasDashboardAccess } from "@/lib/access";
+import { canAdvance, isStage, toStage } from "@/lib/domain";
+import { getLead, updateLead } from "@/lib/leads";
+import { listTeamEmails } from "@/lib/team";
 
 const patchSchema = z.object({
   stage: z.string().refine(isStage, "Invalid stage.").optional(),
   depositPaid: z.boolean().optional(),
+  approved: z.boolean().optional(),
 });
 
 export async function PATCH(
@@ -18,8 +20,11 @@ export async function PATCH(
   if (!user) {
     return NextResponse.json({ error: "Sign in required." }, { status: 401 });
   }
-  if (!isOwner(user)) {
-    return NextResponse.json({ error: "Owner access only." }, { status: 403 });
+  if (!hasDashboardAccess(user, await listTeamEmails())) {
+    return NextResponse.json(
+      { error: "Dashboard access only." },
+      { status: 403 },
+    );
   }
   const { id } = await params;
   const leadId = Number.parseInt(id, 10);
@@ -35,6 +40,24 @@ export async function PATCH(
   const parsed = patchSchema.safeParse(json);
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid update." }, { status: 400 });
+  }
+  if (parsed.data.stage !== undefined) {
+    const lead = await getLead(leadId);
+    if (!lead) {
+      return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+    }
+    const approvedAfter = parsed.data.approved ?? lead.approved;
+    const allowed = canAdvance({
+      approved: approvedAfter,
+      from: toStage(lead.stage),
+      to: toStage(parsed.data.stage),
+    });
+    if (!allowed) {
+      return NextResponse.json(
+        { error: "Approve this order before moving it forward." },
+        { status: 400 },
+      );
+    }
   }
   await updateLead(leadId, parsed.data);
   return NextResponse.json({ ok: true });

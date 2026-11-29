@@ -76,9 +76,10 @@ export function BookingForm({
         <CheckCircle2 className="h-10 w-10 text-lime-400" aria-hidden />
         <p className="text-lg font-bold">Booking request received!</p>
         <p className="max-w-md text-sm text-slate-300">
-          This is a request, not a confirmed reservation — Marquez will call
-          or text you to confirm the crew, the time, and the{" "}
-          {formatCents(rates.depositCents)} booking deposit.
+          This is a request, not a confirmed reservation — Marquez reviews it
+          in the owner dashboard and confirms the crew, the time, and the{" "}
+          {formatCents(rates.depositCents)} booking deposit. Watch your
+          account for the approval and status.
         </p>
         {payMovingUrl.trim() !== "" && (
           <a

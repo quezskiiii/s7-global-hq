@@ -80,7 +80,8 @@ export function LeadForm({
         <p className="text-lg font-bold">Request received!</p>
         <p className="max-w-md text-sm text-slate-300">
           Thanks — Marquez will reach out shortly to confirm the details and
-          next steps. Need it faster? Call or text (470) 866-0447.
+          next steps. Support is 24/7 through the owner dashboard, and your
+          request is already there.
         </p>
         {submittedService === "maps-basic" && (
           <p className="max-w-md text-sm text-slate-300">

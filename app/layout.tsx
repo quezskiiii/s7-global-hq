@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
-import { DEFAULT_SETTINGS } from "@/lib/settings";
 
 export const metadata: Metadata = {
   title: "S7 Maps & Moving — Get Found. Get Moving.",
@@ -20,8 +19,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 text-center text-sm text-slate-400">
             <p className="font-semibold text-slate-200">S7 Maps &amp; Moving</p>
             <p>
-              An S7 Global business · Sole contact: Marquez · Call or text{" "}
-              {DEFAULT_SETTINGS.businessPhone}
+              An S7 Global business · Sole contact: Marquez · Support is 24/7
+              through the owner dashboard — no calls, every request lands in
+              one place.
             </p>
             <p className="text-xs text-slate-500">
               Moving is labor-only — you provide the truck. Map listings are

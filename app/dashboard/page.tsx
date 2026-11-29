@@ -6,9 +6,11 @@ import { Card, CardContent } from "@/components/ui/card";
 import { LeadsBoard } from "@/components/leads-board";
 import { RestrictedNotice } from "@/components/restricted-notice";
 import { auth } from "@/lib/auth";
+import { hasDashboardAccess } from "@/lib/access";
 import { isOwner } from "@/lib/owner";
 import { toPackage, toStage } from "@/lib/domain";
 import { listLeads } from "@/lib/leads";
+import { listTeamEmails } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { mapsBalanceDue } from "@/lib/pricing";
 import { cn, formatCents } from "@/lib/utils";
@@ -18,7 +20,12 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
   const user = await auth.getSession();
   if (!user) redirect("/login");
-  if (!isOwner(user)) return <RestrictedNotice email={user.email} />;
+  if (!hasDashboardAccess(user, await listTeamEmails())) {
+    // Customers land on their own requests page, never a dead end.
+    if (!isOwner(user)) redirect("/account");
+    return <RestrictedNotice email={user.email} />;
+  }
+  const owner = isOwner(user);
 
   const leads = await listLeads();
   const settings = await getSettings();
@@ -38,12 +45,12 @@ export default async function DashboardPage() {
     const s = toStage(l.stage);
     return s === "live" || s === "care";
   }).length;
-  const movingCount = leads.filter((l) => l.service === "moving").length;
+  const awaitingApproval = leads.filter((l) => !l.approved).length;
 
   const stats: Array<{ label: string; value: string }> = [
     { label: "Total leads", value: String(leads.length) },
+    { label: "Awaiting approval", value: String(awaitingApproval) },
     { label: "Live / on Care", value: String(liveCount) },
-    { label: "Moving jobs", value: String(movingCount) },
     { label: "Balances outstanding", value: formatCents(outstanding) },
   ];
 
@@ -56,12 +63,14 @@ export default async function DashboardPage() {
             Signed in as {user.name} ({user.email})
           </p>
         </div>
-        <Link
-          href="/dashboard/settings"
-          className={cn(buttonVariants({ variant: "outline" }))}
-        >
-          <SettingsIcon className="h-4 w-4" aria-hidden /> Business settings
-        </Link>
+        {owner && (
+          <Link
+            href="/dashboard/settings"
+            className={cn(buttonVariants({ variant: "outline" }))}
+          >
+            <SettingsIcon className="h-4 w-4" aria-hidden /> Business settings
+          </Link>
+        )}
       </div>
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

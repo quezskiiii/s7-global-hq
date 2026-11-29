@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ExternalLink, Phone, Search, Truck } from "lucide-react";
+import { CheckCircle2, ExternalLink, Phone, Search, Truck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -42,7 +42,13 @@ export function LeadsBoard({
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [query, setQuery] = useState("");
   const [stageFilter, setStageFilter] = useState<"all" | LeadStage>("all");
+  const [onlyAwaiting, setOnlyAwaiting] = useState(false);
   const [error, setError] = useState("");
+
+  const awaitingCount = useMemo(
+    () => leads.filter((l) => !l.approved).length,
+    [leads],
+  );
 
   const counts = useMemo(() => {
     const map = new Map<LeadStage, number>();
@@ -56,6 +62,7 @@ export function LeadsBoard({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return leads.filter((lead) => {
+      if (onlyAwaiting && lead.approved) return false;
       if (stageFilter !== "all" && asStage(lead.stage) !== stageFilter)
         return false;
       if (!q) return true;
@@ -63,13 +70,13 @@ export function LeadsBoard({
         `${lead.name} ${lead.business} ${lead.email} ${lead.phone} ${lead.message}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [leads, query, stageFilter]);
+  }, [leads, query, stageFilter, onlyAwaiting]);
 
   const movingJobs = filtered.filter((l) => l.service === "moving");
 
   async function patch(
     lead: Lead,
-    body: { stage?: LeadStage; depositPaid?: boolean },
+    body: { stage?: LeadStage; depositPaid?: boolean; approved?: boolean },
   ): Promise<void> {
     setError("");
     setLeads((prev) =>
@@ -107,6 +114,12 @@ export function LeadsBoard({
             {STAGE_LABELS[s]} ({counts.get(s) ?? 0})
           </button>
         ))}
+        <button
+          onClick={() => setOnlyAwaiting((v) => !v)}
+          className={`rounded-full border px-3 py-1 text-sm ${onlyAwaiting ? "border-amber-400 bg-amber-950 text-amber-200" : "border-slate-700 text-slate-300"}`}
+        >
+          Awaiting approval ({awaitingCount})
+        </button>
         <div className="relative ml-auto w-full max-w-xs">
           <Search className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-500" aria-hidden />
           <Input
@@ -160,6 +173,9 @@ export function LeadsBoard({
                       <Badge variant={stage === "live" || stage === "care" ? "lime" : "default"}>
                         {STAGE_LABELS[stage]}
                       </Badge>
+                      {!lead.approved && (
+                        <Badge variant="amber">Awaiting approval</Badge>
+                      )}
                     </div>
                   </div>
                   <p className="flex items-center gap-2 text-sm text-slate-400">
@@ -205,6 +221,12 @@ export function LeadsBoard({
                     <Select
                       aria-label={`Stage for ${lead.name}`}
                       value={stage}
+                      disabled={!lead.approved}
+                      title={
+                        lead.approved
+                          ? undefined
+                          : "Approve this order before moving it forward"
+                      }
                       onChange={(e) => {
                         const v = e.target.value;
                         if (isStage(v)) void patch(lead, { stage: v });
@@ -217,6 +239,15 @@ export function LeadsBoard({
                       ))}
                     </Select>
                   </div>
+                  {!lead.approved && (
+                    <button
+                      onClick={() => void patch(lead, { approved: true })}
+                      className="flex w-fit items-center gap-2 rounded-lg bg-amber-500 px-3 py-2 text-sm font-bold text-slate-950 transition hover:bg-amber-400"
+                    >
+                      <CheckCircle2 className="h-4 w-4" aria-hidden />
+                      Approve this order
+                    </button>
+                  )}
                   {collection && (
                     <a
                       href={collection.url}

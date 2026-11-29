@@ -8,6 +8,13 @@
       "when": 1795972162495,
       "tag": "0000_striped_captain_cross",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795984488330,
+      "tag": "0001_dizzy_starhawk",
+      "breakpoints": true
     }
   ]
 }
