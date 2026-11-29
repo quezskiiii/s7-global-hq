@@ -1,0 +1,90 @@
+import type { LeadStage, MapsPackage } from "./domain";
+
+/** Pure pricing functions for S7 Maps & Moving. All money is integer cents.
+ * This is the ONLY place pricing math lives (see AGENTS.md). */
+
+export type CrewSize = 2 | 3;
+
+export interface MovingRates {
+  rate2Cents: number;
+  rate3Cents: number;
+  depositCents: number;
+}
+
+/** Domain defaults: 2 movers $85/hr, 3 movers $125/hr, $50 booking deposit. */
+export const DEFAULT_RATES: MovingRates = {
+  rate2Cents: 8500,
+  rate3Cents: 12500,
+  depositCents: 5000,
+};
+
+export const MAPS_PRICES = {
+  fullTotal: 25000,
+  fullHalf: 12500,
+  basicTotal: 15000,
+  careMonthly: 9900,
+  careProMonthly: 15000,
+} as const;
+
+export interface MovingQuote {
+  hourlyRateCents: number;
+  laborCents: number;
+  depositCents: number;
+  /** Total job estimate (labor). The deposit is part of it, not on top. */
+  totalCents: number;
+  /** What remains to pay on the day, after the booking deposit. */
+  dueDayOfCents: number;
+}
+
+export function movingQuote(
+  crew: CrewSize,
+  hours: number,
+  rates: MovingRates = DEFAULT_RATES,
+): MovingQuote {
+  if (crew !== 2 && crew !== 3) {
+    throw new RangeError("Crew size must be 2 or 3 movers.");
+  }
+  if (!Number.isFinite(hours) || hours <= 0) {
+    throw new RangeError("Hours must be a positive number.");
+  }
+  const hourlyRateCents = crew === 2 ? rates.rate2Cents : rates.rate3Cents;
+  const laborCents = Math.round(hourlyRateCents * hours);
+  const depositCents = Math.min(rates.depositCents, laborCents);
+  return {
+    hourlyRateCents,
+    laborCents,
+    depositCents,
+    totalCents: laborCents,
+    dueDayOfCents: laborCents - depositCents,
+  };
+}
+
+/**
+ * Amount still to collect on a Maps package.
+ * - Full Setup ($250): $125 deposit half + $125 balance half due until the
+ *   listing goes Live; at Live/Care the balance half is settled, so only an
+ *   unpaid deposit could remain.
+ * - Basic Listing ($150): due in full until Live.
+ * - Care plans: monthly subscriptions — no setup balance.
+ * - Moving: priced per job via movingQuote, no package balance.
+ */
+export function mapsBalanceDue(
+  pkg: MapsPackage,
+  stage: LeadStage,
+  depositPaid: boolean,
+): number {
+  const settled = stage === "live" || stage === "care";
+  switch (pkg) {
+    case "full": {
+      const depositOwed = depositPaid ? 0 : MAPS_PRICES.fullHalf;
+      const balanceOwed = settled ? 0 : MAPS_PRICES.fullHalf;
+      return depositOwed + balanceOwed;
+    }
+    case "basic":
+      return settled ? 0 : MAPS_PRICES.basicTotal;
+    case "care":
+    case "care-pro":
+    case "moving":
+      return 0;
+  }
+}
