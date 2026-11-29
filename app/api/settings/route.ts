@@ -23,6 +23,11 @@ const schema = z.object({
   rate2Cents: z.number().int().nonnegative(),
   rate3Cents: z.number().int().nonnegative(),
   depositCents: z.number().int().nonnegative(),
+  payDepositUrl: z.string().trim().max(500),
+  payBalanceUrl: z.string().trim().max(500),
+  payBasicUrl: z.string().trim().max(500),
+  payCareUrl: z.string().trim().max(500),
+  payMovingUrl: z.string().trim().max(500),
 });
 
 export async function POST(req: Request): Promise<NextResponse> {

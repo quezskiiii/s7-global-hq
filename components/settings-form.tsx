@@ -24,6 +24,11 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
   const [rate2, setRate2] = useState(dollars(initial.rate2Cents));
   const [rate3, setRate3] = useState(dollars(initial.rate3Cents));
   const [deposit, setDeposit] = useState(dollars(initial.depositCents));
+  const [payDepositUrl, setPayDepositUrl] = useState(initial.payDepositUrl);
+  const [payBalanceUrl, setPayBalanceUrl] = useState(initial.payBalanceUrl);
+  const [payBasicUrl, setPayBasicUrl] = useState(initial.payBasicUrl);
+  const [payCareUrl, setPayCareUrl] = useState(initial.payCareUrl);
+  const [payMovingUrl, setPayMovingUrl] = useState(initial.payMovingUrl);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -40,6 +45,11 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
         rate2Cents: toCents(rate2),
         rate3Cents: toCents(rate3),
         depositCents: toCents(deposit),
+        payDepositUrl: payDepositUrl.trim(),
+        payBalanceUrl: payBalanceUrl.trim(),
+        payBasicUrl: payBasicUrl.trim(),
+        payCareUrl: payCareUrl.trim(),
+        payMovingUrl: payMovingUrl.trim(),
       };
       const res = await fetch("/api/settings", {
         method: "POST",
@@ -86,6 +96,35 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
           <Input id="sf-deposit" type="number" min="0" step="1" value={deposit} onChange={(e) => setDeposit(e.target.value)} required />
         </div>
       </div>
+      <fieldset className="grid gap-4">
+        <legend className="text-sm font-semibold text-slate-200">
+          Payment links (Stripe)
+        </legend>
+        <p className="text-sm text-slate-400">
+          Customers see these after submitting a request, and each lead card
+          gets a Collect button for the amount owed. Leave one blank to hide it.
+        </p>
+        <div className="grid gap-2">
+          <Label htmlFor="sf-pay-deposit">Full Setup deposit — $125</Label>
+          <Input id="sf-pay-deposit" type="url" placeholder="https://buy.stripe.com/…" value={payDepositUrl} onChange={(e) => setPayDepositUrl(e.target.value)} />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="sf-pay-balance">Full Setup balance — $125 when live</Label>
+          <Input id="sf-pay-balance" type="url" placeholder="https://buy.stripe.com/…" value={payBalanceUrl} onChange={(e) => setPayBalanceUrl(e.target.value)} />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="sf-pay-basic">Basic Listing — $150 when live</Label>
+          <Input id="sf-pay-basic" type="url" placeholder="https://buy.stripe.com/…" value={payBasicUrl} onChange={(e) => setPayBasicUrl(e.target.value)} />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="sf-pay-care">Maps Care — $99/mo subscription</Label>
+          <Input id="sf-pay-care" type="url" placeholder="https://buy.stripe.com/…" value={payCareUrl} onChange={(e) => setPayCareUrl(e.target.value)} />
+        </div>
+        <div className="grid gap-2">
+          <Label htmlFor="sf-pay-moving">Moving booking deposit — $50</Label>
+          <Input id="sf-pay-moving" type="url" placeholder="https://buy.stripe.com/…" value={payMovingUrl} onChange={(e) => setPayMovingUrl(e.target.value)} />
+        </div>
+      </fieldset>
       <Button type="submit" disabled={busy} className="w-fit">
         {busy ? "Saving…" : "Save settings"}
       </Button>

@@ -92,7 +92,22 @@ first runtime request and applies versioned migrations
   databases or deployments with `SEED_DEMO=1` (previews). Production
   starts clean; the owner registers the first real account.
 
+## Milestone 3 (payment collection — done 2026-11-29)
+- Stripe payment links are wired in as owner-editable settings
+  (`lib/settings.ts` PaymentLinks; defaults are the live links in
+  Marquez's Stripe account). `lib/payments.ts` `collectionFor` decides
+  which link collects the next dollar owed on a lead (deposit first,
+  then balance; Basic only around go-live; Care Pro has no link and is
+  never pointed at the $99 link).
+- Customers see the matching pay button on the intake/booking success
+  panels; every lead card on the dashboard gets a Collect button for
+  the amount owed. The two links that did not exist (Full Setup
+  balance $125, Basic Listing $150) were created in Stripe on
+  2026-11-29; the deposit, Care, and moving-deposit links predate the
+  app. Note: the Stripe connector's API write path returned 403 for
+  payment-link creation, so links are created in the Stripe Dashboard.
+
 ## Later milestones (not in milestone 1)
-- Milestone 3: payment links wired to deposit/balance collection, Google
-  intake-form sync, Clerk swap, review-request automation for Care clients.
-- Milestone 4: crew scheduling calendar for moving jobs, SMS reminders.
+- Milestone 4: Google intake-form sync, Clerk swap, review-request
+  automation for Care clients.
+- Milestone 5: crew scheduling calendar for moving jobs, SMS reminders.

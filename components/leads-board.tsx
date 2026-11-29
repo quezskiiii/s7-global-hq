@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Phone, Search, Truck } from "lucide-react";
+import { ExternalLink, Phone, Search, Truck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -18,6 +18,8 @@ import {
   type LeadStage,
 } from "@/lib/domain";
 import { mapsBalanceDue } from "@/lib/pricing";
+import { collectionFor } from "@/lib/payments";
+import type { PaymentLinks } from "@/lib/settings";
 import { formatCents } from "@/lib/utils";
 import type { Lead } from "@/lib/db/schema";
 
@@ -28,7 +30,15 @@ function serviceLabel(value: string): string {
   return (SERVICE_LABELS as Record<string, string>)[value] ?? value;
 }
 
-export function LeadsBoard({ initialLeads }: { initialLeads: Lead[] }) {
+export function LeadsBoard({
+  initialLeads,
+  links,
+  movingDepositCents,
+}: {
+  initialLeads: Lead[];
+  links: PaymentLinks;
+  movingDepositCents: number;
+}) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [query, setQuery] = useState("");
   const [stageFilter, setStageFilter] = useState<"all" | LeadStage>("all");
@@ -125,6 +135,16 @@ export function LeadsBoard({ initialLeads }: { initialLeads: Lead[] }) {
             const stage = asStage(lead.stage);
             const pkg = asPackage(lead.package);
             const balance = mapsBalanceDue(pkg, stage, lead.depositPaid);
+            const collection = collectionFor(
+              {
+                service: lead.service,
+                pkg,
+                stage,
+                depositPaid: lead.depositPaid,
+                movingDepositCents,
+              },
+              links,
+            );
             return (
               <Card key={lead.id}>
                 <CardContent className="grid gap-3 pt-5">
@@ -197,6 +217,18 @@ export function LeadsBoard({ initialLeads }: { initialLeads: Lead[] }) {
                       ))}
                     </Select>
                   </div>
+                  {collection && (
+                    <a
+                      href={collection.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="flex w-fit items-center gap-2 rounded-lg bg-lime-500 px-3 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-400"
+                    >
+                      <ExternalLink className="h-4 w-4" aria-hidden />
+                      Collect {formatCents(collection.amountCents)} —{" "}
+                      {collection.label}
+                    </a>
+                  )}
                 </CardContent>
               </Card>
             );
