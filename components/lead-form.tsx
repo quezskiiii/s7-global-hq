@@ -1,20 +1,32 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, ExternalLink } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
-import { SERVICE_LABELS, type LeadService } from "@/lib/domain";
+import { SERVICE_LABELS, packageForService, type LeadService } from "@/lib/domain";
+import { collectionFor } from "@/lib/payments";
+import { MAPS_PRICES } from "@/lib/pricing";
+import type { PaymentLinks } from "@/lib/settings";
+import { cn, formatCents } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function LeadForm() {
+export function LeadForm({
+  links,
+  movingDepositCents,
+}: {
+  links: PaymentLinks;
+  movingDepositCents: number;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
+  const [submittedService, setSubmittedService] =
+    useState<LeadService>("maps-full");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
@@ -29,6 +41,7 @@ export function LeadForm() {
       service: String(data.get("service") ?? "maps-full") as LeadService,
       message: String(data.get("message") ?? ""),
     };
+    setSubmittedService(payload.service);
     try {
       const res = await fetch("/api/leads", {
         method: "POST",
@@ -51,6 +64,16 @@ export function LeadForm() {
   }
 
   if (status === "success") {
+    const collection = collectionFor(
+      {
+        service: submittedService,
+        pkg: packageForService(submittedService),
+        stage: "lead",
+        depositPaid: false,
+        movingDepositCents,
+      },
+      links,
+    );
     return (
       <div className="flex flex-col items-center gap-3 rounded-xl border border-lime-800 bg-lime-950/40 p-8 text-center">
         <CheckCircle2 className="h-10 w-10 text-lime-400" aria-hidden />
@@ -59,6 +82,25 @@ export function LeadForm() {
           Thanks — Marquez will reach out shortly to confirm the details and
           next steps. Need it faster? Call or text (470) 866-0447.
         </p>
+        {submittedService === "maps-basic" && (
+          <p className="max-w-md text-sm text-slate-300">
+            Your {formatCents(MAPS_PRICES.basicTotal)} is due only when your
+            listing goes live — nothing to pay today.
+          </p>
+        )}
+        {collection && submittedService !== "maps-basic" && (
+          <a
+            href={collection.url}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ size: "lg" }))}
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden />
+            {submittedService === "maps-care"
+              ? `Start Maps Care — ${formatCents(collection.amountCents)}/mo`
+              : `Pay your ${formatCents(collection.amountCents)} ${collection.label.toLowerCase()} now`}
+          </a>
+        )}
         <Button variant="outline" onClick={() => setStatus("idle")}>
           Send another request
         </Button>

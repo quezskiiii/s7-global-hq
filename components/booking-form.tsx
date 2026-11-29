@@ -1,19 +1,25 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
-import { CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CheckCircle2, ExternalLink } from "lucide-react";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
 import { movingQuote, type CrewSize, type MovingRates } from "@/lib/pricing";
-import { formatCents } from "@/lib/utils";
+import { cn, formatCents } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-export function BookingForm({ rates }: { rates: MovingRates }) {
+export function BookingForm({
+  rates,
+  payMovingUrl,
+}: {
+  rates: MovingRates;
+  payMovingUrl: string;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
   const [crew, setCrew] = useState<CrewSize>(2);
@@ -74,6 +80,17 @@ export function BookingForm({ rates }: { rates: MovingRates }) {
           or text you to confirm the crew, the time, and the{" "}
           {formatCents(rates.depositCents)} booking deposit.
         </p>
+        {payMovingUrl.trim() !== "" && (
+          <a
+            href={payMovingUrl}
+            target="_blank"
+            rel="noreferrer"
+            className={cn(buttonVariants({ size: "lg" }))}
+          >
+            <ExternalLink className="h-4 w-4" aria-hidden />
+            Pay your {formatCents(rates.depositCents)} booking deposit now
+          </a>
+        )}
         <Button variant="outline" onClick={() => setStatus("idle")}>
           Make another request
         </Button>

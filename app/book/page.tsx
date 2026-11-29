@@ -40,7 +40,7 @@ export default async function BookPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <BookingForm rates={rates} />
+          <BookingForm rates={rates} payMovingUrl={settings.payMovingUrl} />
         </CardContent>
       </Card>
     </div>

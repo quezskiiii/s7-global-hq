@@ -9,6 +9,7 @@ import { auth } from "@/lib/auth";
 import { isOwner } from "@/lib/owner";
 import { toPackage, toStage } from "@/lib/domain";
 import { listLeads } from "@/lib/leads";
+import { getSettings } from "@/lib/settings";
 import { mapsBalanceDue } from "@/lib/pricing";
 import { cn, formatCents } from "@/lib/utils";
 
@@ -20,6 +21,14 @@ export default async function DashboardPage() {
   if (!isOwner(user)) return <RestrictedNotice email={user.email} />;
 
   const leads = await listLeads();
+  const settings = await getSettings();
+  const links = {
+    payDepositUrl: settings.payDepositUrl,
+    payBalanceUrl: settings.payBalanceUrl,
+    payBasicUrl: settings.payBasicUrl,
+    payCareUrl: settings.payCareUrl,
+    payMovingUrl: settings.payMovingUrl,
+  };
   const outstanding = leads.reduce(
     (sum, l) =>
       sum + mapsBalanceDue(toPackage(l.package), toStage(l.stage), l.depositPaid),
@@ -66,7 +75,11 @@ export default async function DashboardPage() {
         ))}
       </div>
 
-      <LeadsBoard initialLeads={leads} />
+      <LeadsBoard
+        initialLeads={leads}
+        links={links}
+        movingDepositCents={settings.depositCents}
+      />
     </div>
   );
 }

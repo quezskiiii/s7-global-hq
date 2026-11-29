@@ -31,7 +31,16 @@ export default async function IntakePage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <LeadForm />
+          <LeadForm
+            links={{
+              payDepositUrl: settings.payDepositUrl,
+              payBalanceUrl: settings.payBalanceUrl,
+              payBasicUrl: settings.payBasicUrl,
+              payCareUrl: settings.payCareUrl,
+              payMovingUrl: settings.payMovingUrl,
+            }}
+            movingDepositCents={settings.depositCents}
+          />
         </CardContent>
       </Card>
       <p className="flex items-center justify-center gap-2 text-sm text-slate-400">
