@@ -1,0 +1,86 @@
+# REBUILD_SPEC.md — S7 Maps & Moving rebuild
+
+## Why a rebuild
+S7 Global's Local Maps Setup service and labor-only moving division currently
+live in a static tracker page and a GitHub Pages HQ site. This rebuild
+re-implements the business as a standalone Next.js 15 application with real
+persistence: public marketing + intake, and an auth-gated admin tracker.
+Nothing here deploys until Marquez approves it.
+
+## Product summary
+"S7 Maps & Moving" — two services under S7 Global, sole contact Marquez,
+business phone (470) 866-0447:
+
+1. **Maps Setup** — Google Business Profile + Apple Maps setup for local
+   shops, with monthly care plans.
+2. **Moving** — labor-only moving help (customer provides the truck):
+   load/unload and in-home labor by the hour.
+
+## Domain facts (source of truth — do not invent beyond these)
+- Maps pricing: Full Setup $250, split $125 deposit / $125 when live;
+  Basic Listing $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
+- Moving pricing: 2 movers $85/hr; 3 movers $125/hr; $50 booking deposit.
+- Client tracker stages: Lead → Claimed → In Setup → Live → Care.
+- A Full Setup client owes a $125 balance from claim until the listing is
+  Live; the deposit half is tracked separately (`depositPaid`).
+- No profit or income guarantees in any copy.
+
+## Milestone 1 scope (this build)
+All features working end to end with SQLite persistence:
+
+1. Public homepage: hero, services overview, Maps + Moving pricing tables,
+   moving quote calculator (crew × hours → estimate with $50 deposit note),
+   CTA to the intake form.
+2. Lead intake form (public): name, business name, phone, email, service
+   (Maps Full Setup / Maps Basic / Maps Care / Moving), message →
+   `POST /api/leads` → `leads` table → success state.
+3. Moving booking request (public form): date, crew size, estimated hours,
+   addresses note → saved as a lead with service `Moving` and a computed
+   estimate from `lib/pricing.ts`.
+4. Auth: local email/password (bcryptjs) + jose session cookie behind
+   `lib/auth.ts`; Google button renders "not configured" until OAuth env
+   vars are set. Demo user: `demo@s7maps.club` / `demo1234`.
+5. Admin dashboard (auth only): leads list with stage pipeline
+   (Lead/Claimed/In Setup/Live/Care), client cards showing package,
+   deposit paid?, balance due, moving jobs list, search/filter on leads,
+   stage + deposit updates.
+6. Pricing lib: `lib/pricing.ts` pure functions (`movingQuote`,
+   `mapsBalanceDue`) + Vitest coverage, plus one component smoke test.
+7. Settings page (auth only): business phone, moving rates, booking deposit
+   amount — stored in the `settings` table and used by the quote/booking
+   flows.
+8. `.env.example` + README with full run instructions.
+
+## Data model (Drizzle, SQLite)
+- `users`(id, email, name, passwordHash, createdAt)
+- `leads`(id, name, business, phone, email, service, message, stage,
+  package, depositPaid, estimateCents, createdAt)
+  - `service`: maps-full | maps-basic | maps-care | moving
+  - `package`: full | basic | care | care-pro | moving
+  - `stage`: lead | claimed | in-setup | live | care
+- `settings`(key, value) — businessPhone, rate2, rate3, bookingDepositCents
+
+Pages that read the DB are `force-dynamic`; the DB initializes lazily on
+first runtime request and applies versioned migrations
+(`drizzle-orm/better-sqlite3/migrator`).
+
+## Honest substitutions / deviations
+- Auth provider: Clerk/Supabase need account keys we do not put in the repo.
+  Milestone 1 ships a working local provider behind `lib/auth.ts`; swapping
+  to Clerk is a one-file change once keys exist. Google sign-in renders a
+  "not configured" state until `GOOGLE_CLIENT_ID/SECRET` are set.
+- shadcn/ui components are hand-authored in `components/ui` following
+  shadcn conventions (cva + clsx + tailwind-merge) instead of CLI-generated,
+  so the build is reproducible from a clean clone.
+- `SESSION_SECRET` falls back to a clearly labeled dev-only placeholder when
+  unset so local dev runs out of the box; production must set the env var
+  (listed in `.env.example`).
+- No payments are taken in milestone 1: deposits/balances are tracked as
+  amounts and paid flags only. Stripe/Cash App links are a later milestone.
+- Moving booking is a request (lead), not a confirmed reservation — copy
+  says so; confirmation is a manual follow-up by Marquez.
+
+## Later milestones (not in milestone 1)
+- Milestone 2: payment links wired to deposit/balance collection, Google
+  intake-form sync, Clerk swap, review-request automation for Care clients.
+- Milestone 3: crew scheduling calendar for moving jobs, SMS reminders.

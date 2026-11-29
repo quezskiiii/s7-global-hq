@@ -1,0 +1,43 @@
+# AGENTS.md — S7 Maps & Moving (Next.js rebuild)
+
+Rules for every agent (Muse, Cursor, human) working on this rebuild.
+
+## Stack (do not substitute)
+- Next.js 15 (App Router) + React 19 + TypeScript strict
+- Tailwind CSS v4 + shadcn-style components (`components/ui`) + Lucide icons
+- Drizzle ORM + SQLite (better-sqlite3); PostgreSQL only via a later milestone
+- Auth: local email/password sessions behind `lib/auth.ts` provider interface;
+  Clerk/Supabase swap happens at that interface only (see REBUILD_SPEC.md)
+- Pricing math lives only in `lib/pricing.ts`. No copies in components.
+- Tests: Vitest + React Testing Library
+
+## Hard rules
+- Files under 250 lines. Split before you exceed it.
+- TypeScript strict: no `any`, no unchecked casts, no `@ts-ignore`.
+- Every data surface has explicit Loading, Empty, and Error states.
+- Database changes only through versioned Drizzle migrations (`drizzle/`).
+  Never hand-edit a generated migration; never edit the schema without one.
+- No hardcoded secrets. Config comes from env; `.env.example` lists every key.
+- Never push to `main` or deploy without Marquez's explicit approval.
+- Commits use Conventional Commits (`feat:`, `fix:`, `refactor:`, `test:`, `docs:`, `chore:`).
+
+## Domain rules (do not weaken)
+- Brand is "S7 Maps & Moving" (S7 Global). Sole public contact: Marquez,
+  business phone (470) 866-0447.
+- Maps pricing: Full Setup $250 ($125 deposit / $125 when live); Basic Listing
+  $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
+- Moving is labor-only (customer provides the truck): 2 movers $85/hr,
+  3 movers $125/hr, $50 booking deposit.
+- Client pipeline stages: Lead → Claimed → In Setup → Live → Care.
+- No profit or income guarantees anywhere in copy.
+
+## Commands
+- Dev: `npm run dev`
+- Lint: `npm run lint` · Typecheck: `npm run typecheck`
+- Test: `npm run test` · Build: `npm run build`
+- Migrations: `npm run db:generate` then `npm run db:migrate`
+- Seed demo data: `npm run db:seed`
+
+## Verification gate (before any PR or handoff)
+Lint, typecheck, tests, and production build must all pass with zero errors.
+Report the exact command output summary — never claim a pass you did not run.
