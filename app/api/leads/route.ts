@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { isService, packageForService } from "@/lib/domain";
+import { isBookableDate, isService, packageForService, todayEastern } from "@/lib/domain";
 import { createLead } from "@/lib/leads";
 import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
@@ -21,7 +21,14 @@ const bookingSchema = z.object({
   name: z.string().trim().min(1, "Name is required."),
   phone: z.string().trim().min(1, "Phone is required."),
   email: z.string().trim().email("Enter a valid email."),
-  date: z.string().trim().min(1, "Pick a date."),
+  date: z
+    .string()
+    .trim()
+    .min(1, "Pick a date.")
+    .refine(
+      (d) => isBookableDate(d, todayEastern()),
+      "Pick a date that isn't in the past.",
+    ),
   crew: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   hours: z.number().positive("Hours must be positive."),
   addresses: z.string().trim().min(1, "Tell us the address and items."),

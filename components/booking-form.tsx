@@ -161,7 +161,13 @@ export function BookingForm({
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="grid gap-2">
           <Label htmlFor="bf-date">{junk ? "Pickup date" : "Move date"} *</Label>
-          <Input id="bf-date" name="date" type="date" required />
+          <Input
+            id="bf-date"
+            name="date"
+            type="date"
+            required
+            min={new Date().toLocaleDateString("en-CA")}
+          />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="bf-crew">Crew size *</Label>

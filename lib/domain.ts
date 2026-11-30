@@ -98,6 +98,32 @@ export interface CustomerStatus {
 }
 
 /**
+ * Today's date (YYYY-MM-DD) in the business timezone, America/New_York.
+ * en-CA formats as YYYY-MM-DD, so string comparison is chronological.
+ */
+export function todayEastern(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/**
+ * A booking date is bookable when it is a real YYYY-MM-DD date and is not
+ * before today (business timezone). Past dates are rejected so a pickup
+ * can never be scheduled in the past.
+ */
+export function isBookableDate(date: string, today: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const parsed = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return false;
+  if (parsed.toISOString().slice(0, 10) !== date) return false;
+  return date >= today;
+}
+
+/**
  * What a customer sees about their order: plain words + a status bar.
  * Driven by the real pipeline stage and the approval flag — never by a
  * timer or a guess.
