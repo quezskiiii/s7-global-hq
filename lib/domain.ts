@@ -3,7 +3,7 @@
 
 export type LeadStage = "lead" | "claimed" | "in-setup" | "live" | "care";
 
-export type LeadService = "maps-full" | "maps-basic" | "maps-care" | "moving" | "junk";
+export type LeadService = "maps-full" | "maps-basic" | "maps-care" | "maps-care-pro" | "moving" | "junk";
 
 export type MapsPackage = "full" | "basic" | "care" | "care-pro" | "moving" | "junk";
 
@@ -21,6 +21,7 @@ export const SERVICE_LABELS: Record<LeadService, string> = {
   "maps-full": "Maps Full Setup",
   "maps-basic": "Maps Basic Listing",
   "maps-care": "Maps Care",
+  "maps-care-pro": "Maps Care Pro",
   moving: "Moving (labor only)",
   junk: "Junk Removal",
 };
@@ -64,6 +65,8 @@ export function packageForService(service: LeadService): MapsPackage {
       return "basic";
     case "maps-care":
       return "care";
+    case "maps-care-pro":
+      return "care-pro";
     case "moving":
       return "moving";
     case "junk":

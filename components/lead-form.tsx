@@ -1,14 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
-import { SERVICE_LABELS, packageForService, type LeadService } from "@/lib/domain";
+import { SERVICE_LABELS, isService, packageForService, type LeadService } from "@/lib/domain";
 import { collectionFor } from "@/lib/payments";
 import { MAPS_PRICES } from "@/lib/pricing";
 import type { PaymentLinks } from "@/lib/settings";
@@ -25,6 +26,7 @@ export function LeadForm({
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
+  const [service, setService] = useState<LeadService>("maps-full");
   const [submittedService, setSubmittedService] =
     useState<LeadService>("maps-full");
 
@@ -132,13 +134,35 @@ export function LeadForm({
       </div>
       <div className="grid gap-2">
         <Label htmlFor="lf-service">Service *</Label>
-        <Select id="lf-service" name="service" defaultValue="maps-full">
+        <Select
+          id="lf-service"
+          name="service"
+          defaultValue="maps-full"
+          onChange={(e) => {
+            if (isService(e.target.value)) setService(e.target.value);
+          }}
+        >
           {Object.entries(SERVICE_LABELS).map(([value, label]) => (
             <option key={value} value={value}>
               {label}
             </option>
           ))}
         </Select>
+        {(service === "moving" || service === "junk") && (
+          <div className="flex flex-wrap items-center gap-3 rounded-lg border border-cyan-900 bg-cyan-950/40 p-3">
+            <p className="text-sm text-slate-300">
+              {service === "junk" ? "Junk pickups" : "Moves"} get an instant
+              estimate on the booking form — crew size, date, and price up
+              front.
+            </p>
+            <Link
+              href={service === "junk" ? "/book?service=junk" : "/book"}
+              className={cn(buttonVariants({ size: "sm" }))}
+            >
+              Go to booking <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Link>
+          </div>
+        )}
       </div>
       <div className="grid gap-2">
         <Label htmlFor="lf-message">Anything we should know?</Label>
