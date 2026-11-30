@@ -15,6 +15,7 @@ const other: SessionUser = {
 
 afterEach(() => {
   delete process.env.OWNER_EMAIL;
+  delete process.env.DATABASE_URL;
 });
 
 describe("owner gate", () => {
@@ -22,10 +23,17 @@ describe("owner gate", () => {
     expect(isOwner(null)).toBe(false);
   });
 
-  it("allows any signed-in user when OWNER_EMAIL is unset", () => {
+  it("allows any signed-in user when OWNER_EMAIL is unset on a local file DB", () => {
     delete process.env.OWNER_EMAIL;
+    process.env.DATABASE_URL = "file:/tmp/maps.db";
     expect(ownerEmail()).toBeNull();
     expect(isOwner(other)).toBe(true);
+  });
+
+  it("fails closed when OWNER_EMAIL is unset on a remote DB", () => {
+    delete process.env.OWNER_EMAIL;
+    process.env.DATABASE_URL = "libsql://db.turso.io";
+    expect(isOwner(other)).toBe(false);
   });
 
   it("allows only the owner when OWNER_EMAIL is set", () => {
