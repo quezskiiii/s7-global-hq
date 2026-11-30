@@ -6,7 +6,7 @@ import { Navbar } from "@/components/navbar";
 export const metadata: Metadata = {
   title: "S7 Maps & Moving — Get Found. Get Moving.",
   description:
-    "Google Business Profile + Apple Maps setup for local shops, labor-only moving help, and junk removal in Metro Atlanta. An S7 Global business.",
+    "Google Business Profile + Apple Maps setup for local shops nationwide, plus labor-only moving help and junk removal in Metro Atlanta. An S7 Global business.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

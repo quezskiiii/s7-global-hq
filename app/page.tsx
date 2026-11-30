@@ -73,10 +73,11 @@ export default async function HomePage() {
           <span className="text-lime-400">Get moved fast.</span>
         </h1>
         <p className="mx-auto max-w-2xl text-lg text-slate-300">
-          S7 puts your shop on Google and Apple Maps the right way — and
-          when it&apos;s time to move, our crew brings the muscle while you
-          bring the truck. One local team, run by the owner himself, with
-          every order tracked live from your account.
+          S7 puts your shop on Google and Apple Maps the right way — for
+          local shops nationwide, set up remotely by the owner himself.
+          When it&apos;s time to move here in Metro Atlanta, our crew
+          brings the muscle while you bring the truck — with every order
+          tracked live from your account.
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           <Link href="/intake" className={cn(buttonVariants({ size: "lg" }))}>
@@ -112,8 +113,9 @@ export default async function HomePage() {
               <Sparkles className="h-5 w-5 text-cyan-400" aria-hidden /> Maps Setup
             </CardTitle>
             <CardDescription>
-              For local shops that customers can&apos;t find — or find with the
-              wrong hours, wrong pin, or a competitor&apos;s name.
+              For local shops nationwide that customers can&apos;t find — or
+              find with the wrong hours, wrong pin, or a competitor&apos;s
+              name. Set up remotely, wherever your shop is.
             </CardDescription>
           </CardHeader>
           <CardContent className="grid gap-2 text-sm text-slate-300">
