@@ -73,7 +73,9 @@ export function LeadsBoard({
     });
   }, [leads, query, stageFilter, onlyAwaiting]);
 
-  const movingJobs = filtered.filter((l) => l.service === "moving");
+  const crewJobs = filtered.filter(
+    (l) => l.service === "moving" || l.service === "junk",
+  );
 
   async function patch(
     lead: Lead,
@@ -306,21 +308,22 @@ export function LeadsBoard({
 
       <section className="grid gap-3">
         <h2 className="flex items-center gap-2 text-xl font-bold">
-          <Truck className="h-5 w-5 text-lime-400" aria-hidden /> Moving jobs
+          <Truck className="h-5 w-5 text-lime-400" aria-hidden /> Crew jobs — moving &amp; junk pickups
         </h2>
-        {movingJobs.length === 0 ? (
+        {crewJobs.length === 0 ? (
           <EmptyState
-            title="No moving jobs in this view"
-            body="Booking requests from the moving form will appear here with their estimates."
+            title="No crew jobs in this view"
+            body="Booking requests from the moving and junk removal forms will appear here with their estimates."
           />
         ) : (
           <ul className="grid gap-2">
-            {movingJobs.map((job) => (
+            {crewJobs.map((job) => (
               <li
                 key={job.id}
                 className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-4 py-3 text-sm"
               >
                 <span className="font-semibold">{job.name}</span>
+                <Badge>{serviceLabel(job.service)}</Badge>
                 <span className="text-slate-400">{job.phone}</span>
                 <span className="font-semibold text-lime-300">
                   {formatCents(job.estimateCents)}

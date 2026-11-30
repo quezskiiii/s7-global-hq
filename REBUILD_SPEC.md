@@ -145,6 +145,11 @@ first runtime request and applies versioned migrations
 - Disposal/dump fees are never in the estimate; copy states they are
   confirmed with the customer before work starts. No licensed/insured
   or rating claims anywhere.
+- Synced everywhere the other services live: the homepage quote
+  calculator has a Moving/Junk toggle, the dashboard jobs section is
+  "Crew jobs — moving & junk pickups", Settings rate labels read
+  "person/people — moving & junk", the footer covers junk, and the
+  demo seed includes a sample junk pickup.
 
 ## Later milestones (not in milestone 1)
 - Milestone 5: Google intake-form sync, Clerk swap, review-request

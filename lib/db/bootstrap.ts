@@ -144,6 +144,20 @@ export async function ensureSeeded(db: Db): Promise<void> {
       estimateCents: 37500,
       daysAgo: 3,
     },
+    {
+      name: "Marcus Reed",
+      business: "",
+      phone: "(678) 555-0147",
+      email: "marcus@example.com",
+      service: "junk",
+      message:
+        "Pickup date: 2026-12-08\nCrew: 2 people, ~2 hrs (2-hr minimum)\nPickup address/items: Garage cleanout in Decatur — old couch, treadmill, boxes. Driveway access.\nDisposal/dump fees to be confirmed with the customer before work starts.",
+      stage: "lead",
+      package: "junk",
+      depositPaid: false,
+      estimateCents: 17000,
+      daysAgo: 1,
+    },
   ];
 
   for (const s of samples) {
