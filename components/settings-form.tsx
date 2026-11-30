@@ -80,15 +80,15 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
       </div>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="grid gap-2">
-          <Label htmlFor="sf-rate1">1 mover ($/hr)</Label>
+          <Label htmlFor="sf-rate1">1 person ($/hr) — moving &amp; junk</Label>
           <Input id="sf-rate1" type="number" min="0" step="1" value={rate1} onChange={(e) => setRate1(e.target.value)} required />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="sf-rate2">2 movers ($/hr)</Label>
+          <Label htmlFor="sf-rate2">2 people ($/hr) — moving &amp; junk</Label>
           <Input id="sf-rate2" type="number" min="0" step="1" value={rate2} onChange={(e) => setRate2(e.target.value)} required />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="sf-rate3">3 movers ($/hr)</Label>
+          <Label htmlFor="sf-rate3">3 people ($/hr) — moving &amp; junk</Label>
           <Input id="sf-rate3" type="number" min="0" step="1" value={rate3} onChange={(e) => setRate3(e.target.value)} required />
         </div>
         <div className="grid gap-2">
@@ -121,7 +121,7 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
           <Input id="sf-pay-care" type="url" placeholder="https://buy.stripe.com/…" value={payCareUrl} onChange={(e) => setPayCareUrl(e.target.value)} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="sf-pay-moving">Moving booking deposit — $50</Label>
+          <Label htmlFor="sf-pay-moving">Crew booking deposit — $50 (moving &amp; junk)</Label>
           <Input id="sf-pay-moving" type="url" placeholder="https://buy.stripe.com/…" value={payMovingUrl} onChange={(e) => setPayMovingUrl(e.target.value)} />
         </div>
       </fieldset>

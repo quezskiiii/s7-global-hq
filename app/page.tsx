@@ -193,18 +193,19 @@ export default async function HomePage() {
 
       <section className="grid items-start gap-4 md:grid-cols-2">
         <div className="grid gap-3">
-          <h2 className="text-2xl font-bold">Moving pricing — no surprises</h2>
+          <h2 className="text-2xl font-bold">Crew pricing — no surprises</h2>
           <p className="text-slate-300">
-            Straight hourly labor, priced before you book. The{" "}
-            {formatCents(settings.depositCents)} booking deposit comes off
-            your total — it&apos;s not an extra fee. Final labor is billed on
-            actual time worked.
+            Straight hourly labor for moving and junk removal, priced before
+            you book. The {formatCents(settings.depositCents)} booking deposit
+            comes off your total — it&apos;s not an extra fee. Final labor is
+            billed on actual time worked.
           </p>
           <ul className="grid gap-2 text-sm text-slate-300">
-            <li>· 1 mover — {formatCents(settings.rate1Cents)}/hr (small loads, single heavy items)</li>
-            <li>· 2 movers — {formatCents(settings.rate2Cents)}/hr (most apartments)</li>
-            <li>· 3 movers — {formatCents(settings.rate3Cents)}/hr (houses, heavy items, tight timelines)</li>
-            <li>· You provide the truck — we load, unload, and place everything</li>
+            <li>· 1 person — {formatCents(settings.rate1Cents)}/hr (small loads, single heavy items)</li>
+            <li>· 2 people — {formatCents(settings.rate2Cents)}/hr (most apartments and pickups)</li>
+            <li>· 3 people — {formatCents(settings.rate3Cents)}/hr (houses, cleanouts, tight timelines)</li>
+            <li>· Moving: you provide the truck — we load, unload, and place everything</li>
+            <li>· Junk removal: 2-hour minimum; disposal fees confirmed with you before work starts</li>
           </ul>
           <Link href="/book" className={cn(buttonVariants({ variant: "secondary" }), "w-fit")}>
             Request my crew

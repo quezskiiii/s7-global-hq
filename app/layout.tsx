@@ -24,9 +24,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               one place.
             </p>
             <p className="text-xs text-slate-500">
-              Moving is labor-only — you provide the truck. Map listings are
-              set up and verified by hand; timelines depend on Google/Apple
-              review.
+              Moving is labor-only — you provide the truck. Junk removal
+              includes the hauling; disposal fees are confirmed before work
+              starts. Map listings are set up and verified by hand; timelines
+              depend on Google/Apple review.
             </p>
           </div>
         </footer>
