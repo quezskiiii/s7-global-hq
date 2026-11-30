@@ -4,6 +4,7 @@ import { isBookableDate, isService, packageForService, todayEastern } from "@/li
 import { createLead } from "@/lib/leads";
 import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
+import { notifyNewLead } from "@/lib/notify";
 
 const intakeSchema = z.object({
   kind: z.literal("intake"),
@@ -67,6 +68,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         depositPaid: false,
         estimateCents: 0,
       });
+      await notifyNewLead(lead);
       return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
     }
     const d = parsed.data;
@@ -100,6 +102,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       depositPaid: false,
       estimateCents: quote.totalCents,
     });
+    await notifyNewLead(lead);
     return NextResponse.json(
       { ok: true, id: lead.id, estimateCents: quote.totalCents },
       { status: 201 },
