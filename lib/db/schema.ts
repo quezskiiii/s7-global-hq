@@ -42,7 +42,18 @@ export const settings = sqliteTable("settings", {
   value: text("value").notNull(),
 });
 
+/** Community chat: members-only board. Author name is snapshotted at post
+ * time so the board renders without a join. */
+export const communityMessages = sqliteTable("community_messages", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  userId: integer("user_id").notNull(),
+  authorName: text("author_name").notNull(),
+  body: text("body").notNull(),
+  createdAt: integer("created_at").notNull(),
+});
+
 export type User = typeof users.$inferSelect;
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
 export type TeamMember = typeof teamMembers.$inferSelect;
+export type CommunityMessage = typeof communityMessages.$inferSelect;
