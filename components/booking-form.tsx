@@ -144,6 +144,11 @@ export function BookingForm({
           ))}
         </div>
       </div>
+      <p className="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-sm text-slate-300">
+        {junk
+          ? "What's included: we lift, load, and haul it away — furniture, appliances, mattresses, and cleanouts. 2-hour minimum; disposal fees are confirmed with you before work starts."
+          : "What's included: crew labor for loading, unloading, and in-home placement — furniture, appliances, storage units. You provide the truck; your deposit comes off the total."}
+      </p>
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="grid gap-2">
           <Label htmlFor="bf-name">Your name *</Label>

@@ -17,6 +17,20 @@ import { cn, formatCents } from "@/lib/utils";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+const SERVICE_INCLUDES: Record<LeadService, string> = {
+  "maps-full":
+    "What's included: your Google Business Profile claimed, built, and verified, plus a matching Apple Maps listing — categories, services, photos, and hours done for you, set up remotely. $125 to start, $125 when your listing is live.",
+  "maps-basic":
+    "What's included: your core listing claimed and corrected on Google and Apple Maps — right name, pin, hours, and contact route. The $150 is due only when your listing goes live.",
+  "maps-care":
+    "What's included: monthly listing updates, review replies, photo refreshes, and listing protection so your info stays right. Month-to-month — cancel anytime.",
+  "maps-care-pro":
+    "What's included: everything in Maps Care, plus monthly posts, Q&A seeding, and priority changes. Month-to-month — cancel anytime.",
+  moving:
+    "What's included: crew labor for loading, unloading, and in-home moves — furniture, appliances, storage units. You provide the truck; the $50 deposit comes off your total and you're billed on actual time worked.",
+  junk: "What's included: we lift, load, and haul it away — furniture, appliances, mattresses, and cleanouts. 2-hour minimum; disposal fees are confirmed with you before work starts, never buried in the quote.",
+};
+
 export function LeadForm({
   links,
   movingDepositCents,
@@ -148,6 +162,9 @@ export function LeadForm({
             </option>
           ))}
         </Select>
+        <p className="rounded-lg border border-slate-800 bg-slate-900/60 p-3 text-sm text-slate-300">
+          {SERVICE_INCLUDES[service]}
+        </p>
         {(service === "moving" || service === "junk") && (
           <div className="flex flex-wrap items-center gap-3 rounded-lg border border-cyan-900 bg-cyan-950/40 p-3">
             <p className="text-sm text-slate-300">
