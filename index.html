@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#060B14" />
+<meta name="description" content="S7 Global LLC — Maps & Moving. Get found on Google & Apple Maps ($250 flat Maps setup) and book labor-only moving help in Metro Atlanta (2 movers $85/hr, 3 movers $125/hr, Pack & Prep $75/hr)." />
+<link id="pwaManifest" rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/svg+xml" href="icon.svg" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="S7 Global" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>S7 Global LLC | Maps & Moving — Get Found on Google & Apple Maps + Book Moving Help in Metro Atlanta</title>
+<style>
+:root { --bg: #060B14; --card: #0F172A; --border: #1E293B; --cyan: #00E5FF; --lime: #84CC16; --text: #F8FAFC; --muted: #94A3B8; --danger:#F87171; }
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+header { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: 0.5px; }
+.badge { background: rgba(132, 204, 22, 0.15); color: var(--lime); border: 1px solid var(--lime); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.container { padding: 16px; max-width: 680px; margin: 0 auto; }
+.view { display: none; }
+.view.active { display: block; }
+.tab-view { display: none; }
+.tab-view.active { display: block; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.card h2 { font-size: 16px; font-weight: 700; color: var(--cyan); margin-bottom: 10px; }
+input, textarea, select { width: 100%; background: #060B14; border: 1px solid var(--border); color: var(--text); padding: 11px 12px; border-radius: 9px; font-size: 14px; margin-bottom: 10px; }
+label.fld { display:block; font-size:12px; color:var(--muted); margin-bottom:4px; text-transform:uppercase; letter-spacing:.4px; }
+.btn { display:block; width: 100%; padding: 12px; border: none; border-radius: 9px; font-weight: 700; font-size: 14px; cursor: pointer; margin-bottom: 8px; text-align:center; text-decoration:none; }
+.btn-cyan { background: var(--cyan); color: #060B14; }
+.btn-lime { background: var(--lime); color: #060B14; }
+.btn-outline { background: transparent; border: 1px solid var(--cyan); color: var(--cyan); }
+.btn-danger { background: transparent; border: 1px solid var(--danger); color: var(--danger); }
+.btn-small { width:auto; display:inline-block; padding:7px 12px; font-size:12px; margin:0 4px 4px 0; }
+.stats-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px 0; }
+.stat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+.stat-val { font-size: 18px; font-weight: 800; color: var(--cyan); }
+.stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+.client-item { background: #060B14; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+.status-pill { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; display:inline-block; }
+.st-deposit { background: rgba(0,229,255,0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+.st-setup { background: rgba(250,204,21,0.12); color: #FACC15; border: 1px solid #FACC15; }
+.st-live { background: rgba(132,204,22,0.15); color: var(--lime); border: 1px solid var(--lime); }
+pre { background: #060B14; border: 1px solid var(--border); padding: 12px; border-radius: 9px; font-size: 12px; color: #E2E8F0; white-space: pre-wrap; margin-bottom: 10px; max-height: 220px; overflow-y: auto; }
+nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px; z-index: 50; }
+nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 6px 0; }
+nav button.active { color: var(--cyan); }
+.hq-tabs { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.hq-tabs button { background:var(--card); border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:8px 13px; font-size:12px; font-weight:700; cursor:pointer; }
+.hq-tabs button.active { color:#060B14; background:var(--cyan); border-color:var(--cyan); }
+.hero { text-align:center; padding:26px 18px; }
+.hero h1 { font-size:26px; line-height:1.2; margin-bottom:10px; }
+.hero h1 span { color: var(--cyan); }
+.hero p { color: var(--muted); font-size:14px; line-height:1.55; margin-bottom:16px; }
+.plan-card { border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; background:#060B14; }
+.plan-card.featured { border-color: var(--lime); }
+.plan-price { font-size:30px; font-weight:900; color:var(--cyan); }
+.plan-card ul, .checklist { list-style:none; margin:10px 0; }
+.plan-card li, .checklist li { padding:5px 0; font-size:13.5px; color:#E2E8F0; }
+.plan-card li.no { color: var(--muted); }
+table.compare { width:100%; border-collapse:collapse; font-size:12.5px; }
+table.compare th, table.compare td { border:1px solid var(--border); padding:8px; text-align:left; }
+table.compare th { color: var(--cyan); background:#060B14; }
+.step-row { display:flex; gap:12px; margin-bottom:12px; }
+.step-num { flex:0 0 34px; height:34px; border-radius:50%; background:rgba(0,229,255,.15); border:1px solid var(--cyan); color:var(--cyan); font-weight:800; display:flex; align-items:center; justify-content:center; }
+details.faq { border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:8px; background:#060B14; }
+details.faq summary { font-weight:700; font-size:14px; cursor:pointer; }
+details.faq p { color:var(--muted); font-size:13px; line-height:1.5; margin-top:8px; }
+#toast { position:fixed; left:50%; transform:translateX(-50%); bottom:96px; background:var(--lime); color:#060B14; font-weight:700; font-size:13px; padding:10px 18px; border-radius:999px; display:none; z-index:99; box-shadow:0 4px 18px rgba(0,0,0,.5); }
+.small { font-size:12.5px; color:var(--muted); line-height:1.5; }
+
+.div-filters { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+.div-filters button { background:#060B14; border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:8px 14px; font-size:12.5px; font-weight:700; cursor:pointer; }
+.div-filters button.active { color:#060B14; background:var(--lime); border-color:var(--lime); }
+header { flex-wrap:wrap; gap:8px; }
+.div-card { border:1px solid var(--border); border-radius:14px; padding:16px; margin-bottom:12px; background:#060B14; }
+.div-card h3 { font-size:16px; margin-bottom:4px; }
+
+/* ---------- V5: menu drawer, scroll-spy, track modal ---------- */
+html { scroll-behavior: smooth; }
+#view-home .card { scroll-margin-top: 92px; }
+.nav-pills { display:flex; gap:6px; flex-wrap:wrap; }
+.nav-pills button { background:#060B14; border:1px solid var(--border); color:var(--muted); border-radius:999px; padding:8px 12px; font-size:12px; font-weight:700; cursor:pointer; min-height:44px; }
+.nav-pills button.active { color:#060B14; background:var(--cyan); border-color:var(--cyan); }
+nav button { min-height:44px; }
+#navDrawerBackdrop { position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:80; display:none; }
+#navDrawerBackdrop.open { display:block; }
+#navDrawer { position:fixed; top:0; right:0; height:100%; width:88%; max-width:360px; background:var(--card); border-left:1px solid var(--border); z-index:81; transform:translateX(105%); transition:transform .25s ease; overflow-y:auto; padding:16px; }
+#navDrawer.open { transform:translateX(0); }
+#navDrawer h3 { font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.6px; margin:16px 0 8px; }
+.drawer-link { display:block; width:100%; text-align:left; background:#060B14; border:1px solid var(--border); color:var(--text); border-radius:10px; padding:12px; font-size:14px; font-weight:600; cursor:pointer; margin-bottom:8px; min-height:44px; }
+.modal-wrap { position:fixed; inset:0; background:rgba(0,0,0,.65); z-index:90; display:none; align-items:flex-start; justify-content:center; padding:22px 14px; overflow-y:auto; }
+.modal-wrap.open { display:flex; }
+.modal-box { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; width:100%; max-width:520px; }
+.track-steps { display:flex; gap:6px; margin:12px 0 4px; }
+.track-step { flex:1; text-align:center; font-size:11px; font-weight:700; color:var(--muted); }
+.track-step .dot { height:10px; border-radius:999px; background:var(--border); margin-bottom:6px; }
+.track-step.done { color:var(--cyan); }
+.track-step.done .dot { background:var(--cyan); }
+.track-step.current { color:var(--lime); }
+.track-step.current .dot { background:var(--lime); }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brandHome" onclick="goHome()" style="cursor:pointer;" title="S7 Global LLC — Home">
+    <svg width="28" height="28" viewBox="0 0 60 60" fill="none"><rect x="2" y="2" width="56" height="56" rx="14" fill="#060B14" stroke="#00E5FF" stroke-width="3"/><text x="15" y="37" fill="#84CC16" font-family="sans-serif" font-weight="900" font-size="22">S7</text></svg>
+    S7 GLOBAL LLC
+  </div>
+  <span class="badge">MAPS • MOVING</span>
+  <div class="nav-pills" id="topPills">
+    <button data-navpill="home" class="active" onclick="navigateTo('home')">Home</button>
+    <button data-navpill="divisions" onclick="navigateTo('divisions')">Divisions</button>
+    <button data-navpill="process" onclick="navigateTo('process')">How It Works</button>
+    <button data-navpill="track" onclick="openTrackModal()">Track Order</button>
+  </div>
+  <button id="menuBtn" class="btn btn-cyan btn-small" style="margin:0;min-height:44px;" aria-expanded="false" onclick="openNavMenu()">☰ Menu</button>
+  <button id="installBtn" class="btn btn-outline btn-small" style="margin:0;" onclick="triggerInstall()">⬇️ Install App</button>
+</header>
+
+<!-- ================= PUBLIC BUYER FRONT ================= -->
+<div id="view-home" class="view active">
+  <div class="container">
+    <div class="card hero" id="sec-home">
+      <div style="font-size:34px;">📍</div>
+      <h1>S7 Global LLC — <span>Maps &amp; Moving.</span></h1>
+      <p>Two ways we help Metro Atlanta: <strong style="color:var(--text);">📍 Maps</strong> — we set up and verify your shop on Google Search, Google Maps &amp; Apple Maps so nearby customers find you. <strong style="color:var(--text);">🚚 Moving</strong> — S7 Moving &amp; Logistics brings the crew: you rent the truck, we load, unload &amp; pack, from $85/hr.</p>
+      <a class="btn btn-lime" href="#get-started" onclick="goSection('get-started');return false;">Get Started — $125 Down</a>
+      <a class="btn btn-outline" href="#plans" onclick="goSection('plans');return false;">See Plans &amp; Pricing</a>
+      <a class="btn btn-cyan" href="moving.html">🚚 Book Moving Help — From $85/hr</a>
+      <p class="small" style="margin:0;">Flat pricing. No monthly fee required. You keep 100% ownership of your listings — S7 Global is manager only.</p>
+      <p class="small" id="iosInstallHint" style="display:none;margin-top:10px;">📲 To install this app on iPhone: tap the Share button, then “Add to Home Screen.”</p>
+    </div>
+
+    <div class="card" id="whatsNew" style="padding:12px 16px;">
+      <p class="small" style="margin:0;"><strong style="color:var(--lime);">🆕 What's new — V6.6:</strong> This site is now focused on exactly what S7 Global does here — Maps &amp; Moving, nothing else — so Google shows the right business. Book labor-only moving help on the <a href="moving.html" style="color:var(--cyan);">Moving page</a> (2 movers $85/hr, 3 movers $125/hr, $50 deposit locks your date), and Maps Care keeps your listing working for $99/mo after you go live.</p>
+    </div>
+
+    <div class="card" id="sec-process">
+      <h2>How It Works</h2>
+      <div id="stepsList"></div>
+      <p class="small">Timelines depend on Google's verification process — we handle the setup and verification steps with you, and your balance is only due when your listing is live.</p>
+    </div>
+
+    <div class="card" id="divisions">
+      <h2>Our Divisions</h2>
+      <p class="small" style="margin-bottom:12px;">One company, two divisions — pick your path. Everything below is run by S7 Global LLC in Metro Atlanta.</p>
+      <div class="div-filters" id="divisionFilters"></div>
+      <div id="divisionCards"></div>
+    </div>
+
+    <div class="card division-section" data-division="maps" id="plans">
+      <h2>Plans &amp; Pricing</h2>
+      <div id="planCards"></div>
+      <div id="careCard"></div>
+      <h2 style="margin-top:6px;">Compare Plans</h2>
+      <div id="compareWrap"></div>
+      <p class="small" style="margin-top:10px;">Refer a neighboring business and get a <strong style="color:var(--lime);">$25 credit</strong> when they sign up.</p>
+    </div>
+
+    <div class="card division-section" data-division="maps">
+      <h2>What's Included</h2>
+      <ul class="checklist" id="servicesList"></ul>
+    </div>
+
+    <div class="card">
+      <h2>Questions</h2>
+      <div id="faqList"></div>
+    </div>
+
+    <div class="card" id="get-started">
+      <h2>Get Started</h2>
+      <p class="small" style="margin-bottom:12px;">Tell us about your business. Submitting saves your request on this device — then tap <strong>Text</strong> or <strong>Email</strong> to send it to S7 Global so we can start.</p>
+      <label class="fld" for="leadDivision">Division *</label>
+      <select id="leadDivision" onchange="onLeadDivisionChange()"></select>
+      <label class="fld" for="leadBiz">Your Name / Business Name *</label>
+      <input type="text" id="leadBiz" placeholder="e.g., East Point Cuts — or your name for a house sale" />
+      <label class="fld" for="leadOwner">Your Name</label>
+      <input type="text" id="leadOwner" placeholder="Owner name" />
+      <label class="fld" for="leadPhone">Phone *</label>
+      <input type="tel" id="leadPhone" placeholder="e.g., 470-555-0199" />
+      <label class="fld" for="leadCity">City / Neighborhood</label>
+      <input type="text" id="leadCity" placeholder="e.g., East Point, GA" />
+      <div id="leadMapsFields">
+        <label class="fld" for="leadPlan">Plan</label>
+        <select id="leadPlan"></select>
+      </div>
+      <div id="leadMovingFields" style="display:none;">
+        <p class="small" style="margin:4px 0 10px;">🚚 Moving bookings live on the <a href="moving.html" style="color:var(--cyan);">S7 Moving &amp; Logistics page</a> — rates, a price estimator, and the $50 deposit link are all there. You can still save a request here and text it to us, or book in one tap:</p>
+        <a class="btn btn-cyan" href="moving.html">Open the Moving Page — Book &amp; Pay Deposit</a>
+      </div>
+      <label class="fld" for="leadMsg">Anything we should know? (optional)</label>
+      <textarea id="leadMsg" rows="2" placeholder="Business details — or your move date, place size and stairs for moving..."></textarea>
+      <button class="btn btn-lime" onclick="submitLead()">Save My Request</button>
+      <div id="leadConfirm" style="display:none;"></div>
+    </div>
+
+    <div class="card division-section" data-division="moving" id="moving">
+      <h2>🚚 S7 Moving &amp; Logistics</h2>
+      <p class="small" style="margin-bottom:10px;">Labor-only moving help in Metro Atlanta — you rent the truck or PODS, we bring the muscle. Load / unload, furniture moving, and Pack &amp; Prep crews.</p>
+      <ul class="checklist">
+        <li>✅ 2 movers — $85/hr &nbsp;•&nbsp; 3 movers — $125/hr &nbsp;•&nbsp; Pack &amp; Prep (2 packers) — $75/hr</li>
+        <li>✅ 2-hour minimum &nbsp;•&nbsp; $50 deposit locks your date</li>
+        <li>✅ East Point • College Park • Decatur • Downtown Atlanta • Metro Atlanta</li>
+        <li>✅ $25 referral bonus per booked move</li>
+      </ul>
+      <a class="btn btn-lime" href="moving.html">Book Moving Help — Rates, Estimator &amp; Deposit</a>
+      <a class="btn btn-cyan" href="sms:+14704945855?&amp;body=MOVE">Text MOVE to 470-494-5855 (Text Only)</a>
+      <a class="btn btn-outline" href="https://buy.stripe.com/aFa3cx40xglFauz3z7cEw12" target="_blank" rel="noopener">Pay $50 Moving Deposit</a>
+    </div>
+
+    <div class="card">
+      <h2>Contact S7 Global LLC</h2>
+      <p style="font-size:14px;line-height:1.7;">
+        📱 <strong>470-494-5855 — TEXT ONLY — DO NOT CALL</strong><br/>
+        <span class="small">Text "MAPS" and we'll reply with next steps.</span><br/>
+        ✉️ <a href="mailto:marquezspencervip@gmail.com" style="color:var(--cyan);">marquezspencervip@gmail.com</a> <span class="small">(fastest response)</span><br/>
+        📸 Instagram DM: <strong>@s7globalhq</strong> — DM "MAPS" or "MOVE"<br/>
+        🚚 Moving: <a href="moving.html" style="color:var(--cyan);">S7 Moving &amp; Logistics — book &amp; pay the $50 deposit</a><br/>
+        <span class="small">S7 Global LLC • Marquez Spencer • Metro Atlanta / East Point, GA • Open 24 hours</span>
+      </p>
+      <a class="btn btn-cyan" href="sms:+14704945855?&amp;body=MAPS">Text MAPS to 470-494-5855 (Text Only)</a>
+      <a class="btn btn-outline" href="sms:+14704945855?&amp;body=MOVE">Text MOVE to 470-494-5855 (Text Only)</a>
+      <a class="btn btn-outline" href="mailto:marquezspencervip@gmail.com?subject=MAPS%20Setup%20Request">Email for a Faster Response</a>
+      <div id="buyerPaySlot"></div>
+    </div>
+    <p class="small" style="text-align:center;">Business owner? This page is the public S7 Global offer. S7 Global staff: open Menu → Owner HQ.</p>
+  </div>
+</div>
+
+<!-- ================= OWNER HQ ================= -->
+<div id="view-hq" class="view">
+  <div class="container">
+    <div class="card" style="text-align:center;padding:18px 16px;">
+      <div style="font-weight:800;font-size:19px;letter-spacing:0.5px;margin-top:6px;">S7 GLOBAL <span style="color:var(--cyan);">HQ</span> — OWNER ONLY</div>
+      <div style="color:var(--muted);font-size:12px;">LOCAL SHOPS NATIONWIDE • LIVE LEAD TRACKING</div>
+      <div id="markerLine" style="color:var(--lime);font-size:12px;font-weight:700;margin-top:6px;">0 CLIENT MARKERS LIVE</div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-val" id="statCollected">$0</div><div class="stat-lbl">Collected</div></div>
+      <div class="stat-box"><div class="stat-val" id="statPending">$0</div><div class="stat-lbl">Pending</div></div>
+      <div class="stat-box"><div class="stat-val" id="statClients">0</div><div class="stat-lbl">Clients</div></div>
+    </div>
+
+    <div class="hq-tabs">
+      <button id="hqtab-clients" class="active" onclick="hqTab('clients')">Clients</button>
+      <button id="hqtab-leads" onclick="hqTab('leads')">Leads</button>
+      <button id="hqtab-scripts" onclick="hqTab('scripts')">Scripts</button>
+      <button id="hqtab-muse" onclick="hqTab('muse')">Muse AI</button>
+      <button id="hqtab-data" onclick="hqTab('data')">Data</button>
+      <button id="hqtab-settings" onclick="hqTab('settings')">Settings</button>
+    </div>
+
+    <!-- HQ: CLIENTS -->
+    <div id="tab-clients" class="tab-view active">
+      <div class="card">
+        <h2 id="clientFormTitle">+ Add New Client</h2>
+        <label class="fld" for="cName">Business Name *</label>
+        <input type="text" id="cName" placeholder="Business Name (e.g., East Point Cuts)" />
+        <label class="fld" for="cOwner">Owner Name</label>
+        <input type="text" id="cOwner" placeholder="Owner name" />
+        <label class="fld" for="cEmail">Owner Email</label>
+        <input type="email" id="cEmail" placeholder="owner@example.com" />
+        <label class="fld" for="cPhone">Owner Phone</label>
+        <input type="tel" id="cPhone" placeholder="e.g., 470-555-0199" />
+        <label class="fld" for="cCity">Neighborhood / City</label>
+        <input type="text" id="cCity" placeholder="e.g., East Point, GA" />
+        <label class="fld" for="cPlan">Plan</label>
+        <select id="cPlan"></select>
+        <label class="fld" for="cStage">Stage</label>
+        <select id="cStage">
+          <option value="deposit">Step 1 — Claimed / Deposit In</option>
+          <option value="setup">Step 2 — In Setup / Verification</option>
+          <option value="live">Step 3 — Live</option>
+        </select>
+        <button class="btn btn-cyan" id="clientSaveBtn" onclick="addClient()">Add Client</button>
+        <button class="btn btn-outline" id="clientCancelBtn" style="display:none;" onclick="cancelEdit()">Cancel Edit</button>
+      </div>
+      <div class="card">
+        <h2>Client Pipeline (tap stage pill to advance)</h2>
+        <div id="clientList"></div>
+      </div>
+    </div>
+
+    <!-- HQ: LEADS -->
+    <div id="tab-leads" class="tab-view">
+      <div class="card">
+        <h2>Public Intake Leads (this device)</h2>
+        <p class="small" style="margin-bottom:10px;">Leads saved from the public Get Started form on this device — Maps and Moving. Convert a Maps lead to a client when the deposit lands.</p>
+        <label class="fld" for="leadFilter">Filter Leads by Division</label>
+        <select id="leadFilter" onchange="renderLeads()">
+          <option value="all">All divisions</option>
+          <option value="maps">Maps only</option>
+        </select>
+        <div id="leadsList"></div>
+      </div>
+    </div>
+
+    <!-- HQ: SCRIPTS -->
+    <div id="tab-scripts" class="tab-view">
+      <div class="card">
+        <h2>1-Tap Pitch &amp; Receipt Generator</h2>
+        <input type="text" id="sBiz" placeholder="Target Business Name" oninput="updateTemplates()" />
+        <input type="text" id="sOwner" placeholder="Owner Name" oninput="updateTemplates()" />
+        <label class="fld" for="sPlan">Plan</label>
+        <select id="sPlan" onchange="updateTemplates()"></select>
+        <pre id="pitchBox"></pre>
+        <button class="btn btn-cyan" onclick="copyText('pitchBox')">Copy Cold Call / DM Pitch</button>
+        <pre id="receiptBox"></pre>
+        <button class="btn btn-lime" onclick="copyText('receiptBox')">Copy Receipt</button>
+      </div>
+    </div>
+
+    <!-- HQ: MUSE -->
+    <div id="tab-muse" class="tab-view">
+      <div class="card">
+        <h2>Meta Muse Business Brain Prompt</h2>
+        <pre id="museBrain">Save these rules for S7 Global LLC (Marquez Spencer — Metro Atlanta / East Point, GA):
+• Offer: Full Setup $250 flat — Google Business Profile setup + verification help, Google Maps + Apple Maps, photos/hours/services, starter website, review QR code. $125 down, $125 ONLY when live. Basic Listing $150, due when live (Google listing only — no Apple Maps, no starter website). $25 referral credit.
+• Ownership: Client keeps 100% ownership; S7 Global is manager only.
+• Contact: 470-494-5855 TEXT ONLY — DO NOT CALL | marquezspencervip@gmail.com (faster response) | DM "MAPS" on Instagram @s7globalhq.
+• Moving: S7 Moving & Logistics is the labor-only moving division of S7 Global LLC — customer rents their own truck/PODS, S7 provides the crew. 2 movers $85/hr, 3 movers $125/hr, Pack & Prep $75/hr, all 2-hour minimum; $50 deposit (Stripe: https://buy.stripe.com/aFa3cx40xglFauz3z7cEw12) locks the date. Booking page: https://quezskiiii.github.io/s7-global-hq/moving.html — text "MOVE" to 470-494-5855.
+• Honesty: No guaranteed rankings or guaranteed verification — timelines depend on Google.
+• Rule: Never send messages without my approval first.</pre>
+        <button class="btn btn-cyan" onclick="copyText('museBrain')">Copy Business Brain Prompt</button>
+      </div>
+      <div class="card">
+        <h2>Meta Muse 25-Lead Scraper Prompt</h2>
+        <pre id="museScrape">Search local directories, Instagram, and Facebook for 25 active local businesses in East Point, College Park, and Southwest Atlanta (barbershops, salons, auto repair, detailers, HVAC, restaurants) that lack a verified Google Business Profile or website. Output Business Name, Neighborhood, Phone, and Social Handle in a table.</pre>
+        <button class="btn btn-lime" onclick="copyText('museScrape')">Copy Lead Scraper Prompt</button>
+      </div>
+    </div>
+
+    <!-- HQ: DATA -->
+    <div id="tab-data" class="tab-view">
+      <div class="card">
+        <h2>Database — Export &amp; Backup</h2>
+        <p class="small" style="margin-bottom:10px;">Two local stores on this device: <strong>s7_clients</strong> (HQ pipeline) and <strong>s7_leads</strong> (public intake). Export regularly — localStorage is per-device. Optional Firebase sync is built in but DISABLED (no config set); the app works fully without it.</p>
+        <button class="btn btn-cyan" onclick="exportData('clients','json')">Export Clients (JSON)</button>
+        <button class="btn btn-cyan" onclick="exportData('clients','csv')">Export Clients (CSV)</button>
+        <button class="btn btn-lime" onclick="exportData('leads','json')">Export Leads (JSON)</button>
+        <button class="btn btn-lime" onclick="exportData('leads','csv')">Export Leads (CSV)</button>
+      </div>
+    </div>
+
+    <!-- HQ: SETTINGS (owner only) -->
+    <div id="tab-settings" class="tab-view">
+      <div class="card">
+        <h2>⚙️ Brand Settings — Owner Only</h2>
+        <p class="small" style="margin-bottom:10px;">Saved on this device only (localStorage: s7_brand_settings). These never appear as a prompt to public visitors. The public Pay Deposit button uses the built-in default Maps payment link unless you save an override below. Lead alerts likewise POST to the built-in default Formspree endpoint unless you save an override. The Maps Care Subscribe button likewise uses its built-in default link unless you save an override.</p>
+        <label class="fld" for="setPhone">Business Phone (reference)</label>
+        <input type="tel" id="setPhone" placeholder="470-494-5855 (TEXT ONLY)" />
+        <label class="fld" for="setMapPay">Maps Deposit Payment Link — Override (optional)</label>
+        <input type="url" id="setMapPay" placeholder="Leave blank to use the built-in default link" />
+        <p class="small" style="margin-bottom:10px;">Built-in default (live now): <strong>https://buy.stripe.com/5kQ3cxdB72uPgSXb1zcEw10</strong> — "S7 Maps — Full Setup Deposit", $125 one-time. Paste a different link above only to override it; clear the field and save to go back to the default.</p>
+        <label class="fld" for="setRePay">Real Estate Link (optional)</label>
+        <input type="url" id="setRePay" placeholder="https://… (stored for owner reference)" />
+        <label class="fld" for="setWebhook">Lead Alert Webhook URL — Override (optional)</label>
+        <input type="url" id="setWebhook" placeholder="Leave blank to use the built-in default endpoint" />
+        <p class="small" style="margin-bottom:10px;">Built-in default (live now): <strong>https://formspree.io/f/mppdbovg</strong> — Formspree form "S7 HQ Leads", lead alerts emailed to marquezspencervip@gmail.com. Each new public request POSTs a copy (tracking ID, division, name, phone, plan) to the effective endpoint. Paste a different endpoint above only to override it; clear the field and save to go back to the default.</p>
+        <label class="fld" for="setCarePay">Maps Care Subscribe Link — Override (optional)</label>
+        <input type="url" id="setCarePay" placeholder="Leave blank to use the built-in default link" />
+        <p class="small" style="margin-bottom:10px;">Built-in default (live now): <strong>https://buy.stripe.com/14A8wR54B6L56ej7PncEw11</strong> — "S7 Maps Care — Monthly Management", $99/month recurring. This link powers the public Maps Care Subscribe button and the per-client Send Care Link text in Owner HQ. Paste a different link above only to override it; clear the field and save to go back to the default.</p>
+        <button class="btn btn-lime" onclick="saveBrandSettings()">Save Settings to This Device</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ================= V5: MENU DRAWER ================= -->
+<div id="navDrawerBackdrop" onclick="closeNavMenu()"></div>
+<aside id="navDrawer" aria-hidden="true">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div style="font-weight:800;font-size:15px;">S7 GLOBAL LLC<br/><span style="font-size:11px;color:var(--muted);font-weight:600;">Navigation &amp; Order Lookup</span></div>
+    <button class="btn btn-outline btn-small" style="min-height:44px;" onclick="closeNavMenu()" aria-label="Close menu">✕ Close</button>
+  </div>
+  <h3>🔍 Track Your Order</h3>
+  <label class="fld" for="drawerLookupInput">Order ID (S7-XXXXX) or Phone</label>
+  <input type="text" id="drawerLookupInput" placeholder="e.g., S7-12345 or your phone number" />
+  <button class="btn btn-cyan" onclick="handleDrawerLookup()">Check Status</button>
+  <div id="drawerLookupResult" style="display:none;"></div>
+  <h3>Platform Navigation</h3>
+  <button class="drawer-link" onclick="drawerGo('sec-home')">🏠 Home Overview</button>
+  <button class="drawer-link" onclick="drawerGo('divisions')">🏢 All Divisions (3 Active)</button>
+  <button class="drawer-link" onclick="drawerGo('sec-process')">⚡ How It Works — 3 Steps</button>
+  <button class="drawer-link" onclick="drawerGo('plans')">💲 Plans &amp; Pricing</button>
+  <h3>Direct Division Booking</h3>
+  <button class="drawer-link" onclick="drawerBook('maps')">📍 Map Verification — $250 Flat<br/><span style="font-size:12px;color:var(--muted);font-weight:600;">Google Search, Google Maps &amp; Apple Maps (50/50 split)</span></button>
+  <a class="drawer-link" href="moving.html" style="display:block;text-decoration:none;">🚚 Moving &amp; Logistics — Book Moving Help<br/><span style="font-size:12px;color:var(--muted);font-weight:600;">2 movers $85/hr, 3 movers $125/hr — $50 deposit locks your date</span></a>
+  <h3>Your Order &amp; S7 Global</h3>
+  <button class="drawer-link" onclick="drawerTrack()">🔍 Track Order Status</button>
+  <button class="drawer-link" onclick="drawerHQ()">🔐 Owner HQ</button>
+  <h3>Contact — Text Only</h3>
+  <div id="drawerContactFooter"></div>
+</aside>
+
+<!-- ================= V5: TRACK ORDER MODAL ================= -->
+<div id="trackModal" class="modal-wrap" onclick="if(event.target===this)closeTrackModal()">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+      <div style="font-weight:800;font-size:16px;">🔍 Client Order Status Tracker</div>
+      <button class="btn btn-outline btn-small" style="min-height:44px;" onclick="closeTrackModal()" aria-label="Close tracker">✕</button>
+    </div>
+    <p class="small" style="margin-bottom:10px;">Enter your S7 Order ID (e.g., S7-12345) or the phone number you used. Tracking looks up requests saved in this app on this device.</p>
+    <label class="fld" for="trackInput">Order ID or Phone</label>
+    <input type="text" id="trackInput" placeholder="S7-XXXXX or phone number" />
+    <button class="btn btn-lime" onclick="handleModalLookup()">Track</button>
+    <div id="trackResult"><p class="small">Your milestone tracker (Claimed → In Setup / Verified → Live) will appear here.</p></div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<nav>
+  <button id="nav-home" class="active" onclick="navHome(this)">🏠 Home</button>
+  <button id="nav-divisions" onclick="navDivisions(this)">🏢 Divisions</button>
+  <button id="nav-track" onclick="openTrackModal()">🔍 Track</button>
+  <button id="nav-menu" onclick="openNavMenu()">☰ Menu</button>
+</nav>
+
+<script>
+/* ============================================================
+   S7 GLOBAL HQ — V6.4 (Maps Care $99/mo plan wired in: default Stripe
+   subscribe link hardcoded with Settings override, public Maps Care upsell
+   card, per-client care status + one-tap Send Care Link text. Builds on
+   V6.3 — default Formspree lead-alert webhook hardcoded,
+   mirroring the V6.2 default-pay-link pattern. Builds on V6.2 — default
+   Stripe pay link hardcoded + non-Maps/RE app content removed. Builds on
+   V6 — owner playbook: Maps fulfillment checklist
+   + live-proof gate, one-tap welcome text, RE deal fields, lead-alert webhook
+   hook. Builds on V5 — menu drawer, scroll-spy, real order tracking, no demo data)
+   1) CATALOG: single source of truth for plans/services/steps/FAQs.
+      All buyer-facing pricing, checklists, comparisons and steps
+      are RENDERED from this object — never hard-code prices in HTML.
+   2) DATABASE: two localStorage stores (s7_clients = HQ pipeline,
+      s7_leads = public intake). Optional Firebase sync stub below
+      is DISABLED — the app works fully without it.
+   ============================================================ */
+const CATALOG = {
+  business: {
+    name: 'S7 Global LLC',
+    owner: 'Marquez Spencer',
+    area: 'Metro Atlanta / East Point, GA',
+    phoneDisplay: '470-494-5855',
+    phoneLabel: 'TEXT ONLY — DO NOT CALL',
+    phoneSms: '+14704945855',
+    email: 'marquezspencervip@gmail.com',
+    instagram: '@s7globalhq',
+    hours: 'Open 24 hours'
+  },
+  divisions: [
+    {
+      id: 'maps', name: 'S7 Global LLC \u2014 Map Verification', short: 'Maps', icon: '\uD83D\uDCCD',
+      tagline: 'Get found on Google & Apple Maps',
+      text: 'We set up and verify local shops on Google Search, Google Maps & Apple Maps \u2014 photos, hours, services, a starter website, and a review QR code. Flat pricing, balance only when live, and you keep 100% ownership.'
+    },
+    {
+      id: 'moving', name: 'S7 Moving & Logistics', short: 'Moving', icon: '\uD83D\uDE9A',
+      tagline: 'You rent the truck. We bring the muscle.',
+      text: 'Labor-only moving help in Metro Atlanta: load / unload, furniture moving, and Pack & Prep crews. 2 movers $85/hr, 3 movers $125/hr, Pack & Prep $75/hr — 2-hour minimum, $50 deposit locks your date.',
+      url: 'moving.html', cta: 'Book Moving Help — See Rates & Deposit',
+      includes: [
+        'Load / unload + furniture moving',
+        'Pack & Prep crews',
+        'East Point, College Park, Decatur, Downtown Atlanta & Metro Atlanta',
+        '$50 deposit locks your date',
+        '$25 referral bonus per booked move'
+      ]
+    },
+  ],
+  plans: [
+    {
+      id: 'full', name: 'Full Setup', featured: true,
+      price: 250, deposit: 125, balance: 125, balanceWhen: 'only when live',
+      tagline: 'Everything you need to get found — Google + Apple + your starter website.',
+      includes: [
+        'Google Business Profile setup + verification help',
+        'Google Maps listing',
+        'Apple Maps listing',
+        'Photos, hours & services setup',
+        'Starter website',
+        'Review QR code',
+        'You keep 100% ownership — S7 Global is manager only'
+      ]
+    },
+    {
+      id: 'basic', name: 'Basic Listing', featured: false,
+      price: 150, deposit: 0, balance: 150, balanceWhen: 'due when live',
+      tagline: 'Just the Google listing, done right. Nothing due until you are live.',
+      includes: [
+        'Google Business Profile setup + verification help',
+        'Google Maps listing',
+        'Photos, hours & services setup',
+        'Review QR code',
+        'You keep 100% ownership — S7 Global is manager only'
+      ]
+    }
+  ],
+  carePlan: {
+    id: 'care', name: 'Maps Care', price: 99,
+    tagline: 'After you are live, we keep your listings working — monthly management, and you keep 100% ownership.',
+    includes: [
+      'Monthly profile checks & updates',
+      'Google posts',
+      'Review-response assistance',
+      'Monthly performance report',
+      'You keep 100% ownership — S7 Global is manager only'
+    ]
+  },
+  compareRows: [
+    { label: 'Price', full: '$250 flat', basic: '$150 flat' },
+    { label: 'Due to start', full: '$125 down', basic: '$0 — due when live' },
+    { label: 'Balance', full: '$125 only when live', basic: '$150 when live' },
+    { label: 'Google Business Profile + Maps', full: '✓', basic: '✓' },
+    { label: 'Apple Maps', full: '✓', basic: '—' },
+    { label: 'Photos / hours / services setup', full: '✓', basic: '✓' },
+    { label: 'Starter website', full: '✓', basic: '—' },
+    { label: 'Review QR code', full: '✓', basic: '✓' },
+    { label: 'You keep 100% ownership', full: '✓', basic: '✓' }
+  ],
+  services: [
+    'Google Business Profile setup + verification help',
+    'Google Maps + Apple Maps listings (Full Setup)',
+    'Photos, hours & services set up for you',
+    'Starter website (Full Setup)',
+    'Review QR code for your counter',
+    'Honest timelines — verification depends on Google, balance due only when live'
+  ],
+  steps: [
+    { n: 1, title: 'Step 1 — Claimed / Deposit In', text: 'Pick your plan and start: $125 down on Full Setup, $0 down on Basic Listing. We collect your business info, photos and hours.' },
+    { n: 2, title: 'Step 2 — In Setup / Verification', text: 'We build your listings and work through Google verification with you, then set up Apple Maps and your starter website (Full Setup).' },
+    { n: 3, title: 'Step 3 — Live', text: 'Your business shows on the map. Only now is your balance due — $125 on Full Setup, $150 on Basic Listing. You get your review QR code and full ownership.' }
+  ],
+  faqs: [
+    { q: 'How much is it, total?', a: 'Full Setup is $250 flat: $125 down to start and $125 only when your listing is live. Basic Listing is $150, due when live — nothing upfront. No required monthly fee.' },
+    { q: 'Do I keep ownership of my listing?', a: 'Yes — 100%. Your Google and Apple listings are created under your ownership. S7 Global is added as manager only to do the setup work.' },
+    { q: 'How long does verification take?', a: 'It depends on Google — verification can take a few days and Google controls the timeline. We handle the setup and verification steps with you, and your balance is not due until you are live.' },
+    { q: 'What do you need from me?', a: 'Your business name, address, hours, phone, and a few good photos. We handle the rest and tell you exactly when a verification step needs you.' },
+    { q: 'What if my business is not in Atlanta?', a: 'We are based in Metro Atlanta / East Point, GA and set up local shops nationwide — the whole process works by text and email.' },
+    { q: 'How do I reach you?', a: 'Text 470-494-5855 (TEXT ONLY — do not call) or email marquezspencervip@gmail.com for a faster response. You can also DM "MAPS" to @s7globalhq on Instagram.' }
+  ],
+  referral: '$25 credit when a business you refer signs up.'
+};
+
+/* OPTIONAL Firebase sync — DISABLED.
+   To enable later, paste YOUR OWN Firebase web config here and
+   wire sync functions to it. No keys are bundled with this app,
+   no network sync is attempted, and everything works without it. */
+const FIREBASE_CONFIG = { apiKey: '', authDomain: '', projectId: '', appId: '' };
+const firebaseEnabled = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+
+
+/* ---------- brand settings (OWNER ONLY, localStorage s7_brand_settings) ----------
+   Public visitors never see a settings prompt. V6.2: a built-in DEFAULT Maps
+   payment link (real Stripe link, created by the owner) is hardcoded below, so
+   the public Pay button shows out of the box. An owner-saved mapPayLink in
+   Settings OVERRIDES the default; clearing the field falls back to the default.
+   V6.3: same pattern for the lead-alert webhook — a built-in DEFAULT Formspree
+   endpoint (owner's "S7 HQ Leads" form) is hardcoded, so lead alerts fire out
+   of the box; an owner-saved leadWebhookUrl overrides it, clearing restores it.
+   V6.4: same pattern again for Maps Care — a built-in DEFAULT Stripe subscribe
+   link for the $99/mo plan is hardcoded, so the public Subscribe button shows
+   out of the box; an owner-saved carePayLink overrides it, clearing restores it. */
+const DEFAULT_MAP_PAY_LINK = 'https://buy.stripe.com/5kQ3cxdB72uPgSXb1zcEw10';
+const DEFAULT_LEAD_WEBHOOK = 'https://formspree.io/f/mppdbovg';
+const DEFAULT_CARE_PAY_LINK = 'https://buy.stripe.com/14A8wR54B6L56ej7PncEw11';
+const SETTINGS_KEY = 's7_brand_settings';
+function loadSettings() {
+  try { const v = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; }
+  catch (e) { return {}; }
+}
+let brandSettings = loadSettings();
+function persistSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(brandSettings)); } catch (e) {} }
+/* The pay link actually used everywhere: owner-saved override wins,
+   otherwise the built-in default. Never empty — Pay no longer hides. */
+function effectiveMapPayLink() {
+  const saved = String(brandSettings.mapPayLink || '').trim();
+  return /^https?:\/\//i.test(saved) ? saved : DEFAULT_MAP_PAY_LINK;
+}
+/* The lead-alert webhook actually used: owner-saved override wins,
+   otherwise the built-in default Formspree endpoint. */
+function effectiveLeadWebhook() {
+  const saved = String(brandSettings.leadWebhookUrl || '').trim();
+  return /^https?:\/\//i.test(saved) ? saved : DEFAULT_LEAD_WEBHOOK;
+}
+/* V6.4: the Maps Care subscribe link actually used: owner-saved override
+   wins, otherwise the built-in default Stripe link. Never empty. */
+function effectiveCarePayLink() {
+  const saved = String(brandSettings.carePayLink || '').trim();
+  return /^https?:\/\//i.test(saved) ? saved : DEFAULT_CARE_PAY_LINK;
+}
+function renderSettingsPublic() {
+  const slot = document.getElementById('buyerPaySlot');
+  if (slot) {
+    const link = effectiveMapPayLink();
+    slot.innerHTML = '<a class="btn btn-lime" href="' + esc(link) + '" target="_blank" rel="noopener">Pay Maps Deposit ($125)</a>';
+  }
+  const cb = document.getElementById('careSubscribeBtn'); if (cb) cb.href = effectiveCarePayLink();
+  const sf = document.getElementById('setPhone'); if (sf) sf.value = brandSettings.phone || '';
+  const sm = document.getElementById('setMapPay'); if (sm) sm.value = brandSettings.mapPayLink || '';
+  const sr = document.getElementById('setRePay'); if (sr) sr.value = brandSettings.rePayLink || '';
+  const sw = document.getElementById('setWebhook'); if (sw) sw.value = brandSettings.leadWebhookUrl || '';
+  const sc = document.getElementById('setCarePay'); if (sc) sc.value = brandSettings.carePayLink || '';
+}
+function saveBrandSettings() {
+  brandSettings = {
+    phone: document.getElementById('setPhone').value.trim(),
+    mapPayLink: document.getElementById('setMapPay').value.trim(),
+    rePayLink: document.getElementById('setRePay').value.trim(),
+    leadWebhookUrl: document.getElementById('setWebhook').value.trim(),
+    carePayLink: document.getElementById('setCarePay').value.trim()
+  };
+  persistSettings(); renderSettingsPublic();
+  toast('Settings saved on this device');
+}
+
+/* ---------- lead-alert webhook (best-effort) ----------
+   V6: fired only when the owner saved a webhook URL. V6.3: fires to the
+   EFFECTIVE webhook — owner-saved override, else the built-in default
+   Formspree endpoint — so alerts fire out of the box. A failed webhook
+   must NEVER block or error the public submit flow. */
+function fireLeadWebhook(lead) {
+  try {
+    const url = effectiveLeadWebhook();
+    if (!/^https?:\/\//i.test(url)) return;
+    const payload = {
+      trackId: lead.trackId || '', division: lead.division || '', name: lead.biz || lead.name || '',
+      phone: lead.phone || '', plan: lead.plan || '', leadType: lead.leadType || '',
+      submittedAt: lead.createdAt || new Date().toISOString(), source: 'S7 Global HQ app'
+    };
+    const p = fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) });
+    if (p && typeof p.catch === 'function') p.catch(function() {});
+  } catch (e) { /* best-effort only — never break submit */ }
+}
+
+/* ---------- V6: speed-to-lead welcome text (OWNER HQ, one tap) ----------
+   Builds an sms: link addressed to the LEAD/CLIENT's own phone with the
+   welcome message + their tracking ID. V6.2: the payment URL is the effective
+   Maps pay link (owner override, else the built-in default Stripe link). */
+function welcomeHref(rec, isRE) {
+  const phone = digitsOf(rec && rec.phone ? rec.phone : '');
+  if (!phone) return '';
+  const name = rec.owner || rec.biz || rec.name || 'there';
+  const what = isRE ? 'Real Estate' : planOf(rec.plan || 'full').name;
+  let next = "Reply here and we'll get you started.";
+  if (!isRE) {
+    const p = planOf(rec.plan || 'full');
+    const link = effectiveMapPayLink();
+    if (p.deposit > 0 && /^https?:\/\//i.test(link)) next = 'Your $' + p.deposit + ' deposit link to kick off Step 1: ' + link;
+    else if (p.deposit > 0) next = 'Your $' + p.deposit + ' deposit link comes next to kick off Step 1.';
+  }
+  const body = 'Hi ' + name + ', this is S7 Global LLC \u2014 got your request for ' + what + '. Your tracking ID is ' + (rec.trackId || '') + '. ' + next;
+  return 'sms:' + phone + '?&body=' + encodeURIComponent(body);
+}
+function welcomeBtnHTML(rec, isRE) {
+  const href = welcomeHref(rec, isRE);
+  if (href) return '<a class="btn btn-cyan btn-small" href="' + href + '">\uD83D\uDCAC Welcome Text</a>';
+  return '<button class="btn btn-outline btn-small" disabled title="No phone number on this record">\uD83D\uDCAC Welcome Text</button>';
+}
+
+/* ---------- V6.4: Maps Care — per-client status + one-tap Send Care Link ----------
+   careStatus lives on each client record ('none' | 'active'); legacy records
+   without the field normalize to 'none'. Send Care Link follows the Welcome
+   Text pattern: an sms: link to the CLIENT's own phone carrying the care
+   subscribe link (effective link: owner override, else built-in default). */
+function careStatusOf(c) { return c && c.careStatus === 'active' ? 'active' : 'none'; }
+function toggleCareStatus(id) {
+  clients = clients.map(function(c) {
+    if (c.id !== id) return c;
+    return Object.assign({}, c, { careStatus: careStatusOf(c) === 'active' ? 'none' : 'active' });
+  });
+  saveRender();
+}
+function careHref(rec) {
+  const phone = digitsOf(rec && rec.phone ? rec.phone : '');
+  if (!phone) return '';
+  const name = rec.owner || rec.name || 'there';
+  const body = 'Hi ' + name + ', this is S7 Global LLC \u2014 your listing is live. Keep it working with Maps Care: monthly profile checks & updates, Google posts, review-response help and a monthly performance report for $99/mo. Subscribe here: ' + effectiveCarePayLink() + ' You keep 100% ownership \u2014 S7 Global is manager only.';
+  return 'sms:' + phone + '?&body=' + encodeURIComponent(body);
+}
+function careBtnHTML(rec) {
+  const href = careHref(rec);
+  if (href) return '<a class="btn btn-lime btn-small" href="' + href + '">\uD83C\uDF3F Send Care Link</a>';
+  return '<button class="btn btn-outline btn-small" disabled title="No phone number on this record">\uD83C\uDF3F Send Care Link</button>';
+}
+
+/* ---------- PWA: data-URI manifest + install prompt ---------- */
+const PWA_MANIFEST = {
+  name: 'S7 Global LLC \u2014 Maps & Moving', short_name: 'S7 Global',
+  description: 'S7 Global LLC \u2014 Map Verification & S7 Moving & Logistics, Metro Atlanta.',
+  start_url: '.', scope: '.', display: 'standalone',
+  background_color: '#060B14', theme_color: '#060B14',
+  icons: [{ src: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2060%2060%22%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2256%22%20height%3D%2256%22%20rx%3D%2214%22%20fill%3D%22%23060B14%22%20stroke%3D%22%2300E5FF%22%20stroke-width%3D%223%22%2F%3E%3Ctext%20x%3D%2215%22%20y%3D%2237%22%20fill%3D%22%2384CC16%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2222%22%3ES7%3C%2Ftext%3E%3C%2Fsvg%3E', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }]
+};
+let deferredInstallPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e) { e.preventDefault(); deferredInstallPrompt = e; });
+function setupPWA() {
+  try {
+    const link = document.getElementById('pwaManifest');
+    if (link) link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(PWA_MANIFEST));
+  } catch (e) {}
+  try {
+    if ('serviceWorker' in navigator && window.Blob && window.URL && window.URL.createObjectURL) {
+      const swUrl = URL.createObjectURL(new Blob(["self.addEventListener('fetch',function(e){});"], { type: 'text/javascript' }));
+      navigator.serviceWorker.register(swUrl).catch(function() {});
+    }
+  } catch (e) {}
+}
+function triggerInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    if (deferredInstallPrompt.userChoice) deferredInstallPrompt.userChoice.then(function() { deferredInstallPrompt = null; });
+    return;
+  }
+  const hint = document.getElementById('iosInstallHint');
+  if (hint) { hint.style.display = 'block'; if (hint.scrollIntoView) hint.scrollIntoView({ behavior: 'smooth' }); }
+  toast('To install: Share \u2192 Add to Home Screen');
+}
+
+/* ---------- divisions (buyer front) ---------- */
+let activeDivision = 'all';
+function setDivisionFilter(f, el) {
+  activeDivision = f;
+  document.querySelectorAll('#divisionFilters button').forEach(function(b) { b.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.division-section').forEach(function(s) {
+    s.style.display = (f === 'all' || s.getAttribute('data-division') === f) ? 'block' : 'none';
+  });
+}
+function renderDivisions() {
+  const filters = [{ id: 'all', short: 'All' }].concat(CATALOG.divisions);
+  document.getElementById('divisionFilters').innerHTML = filters.map(function(d) {
+    return '<button id="divfilter-' + d.id + '"' + (d.id === 'all' ? ' class="active"' : '') + ' onclick="setDivisionFilter(\'' + d.id + '\', this)">' + esc(d.short) + '</button>';
+  }).join('');
+  document.getElementById('divisionCards').innerHTML = CATALOG.divisions.map(function(d) {
+    return '<div class="div-card"><div style="font-size:26px;">' + d.icon + '</div><h3>' + esc(d.name) + '</h3>' +
+      '<div style="color:var(--lime);font-weight:700;font-size:13px;">' + esc(d.tagline) + '</div>' +
+      '<p class="small" style="margin:8px 0 12px;">' + esc(d.text) + '</p>' +
+      (d.url
+        ? '<a class="btn btn-cyan" href="' + esc(d.url) + '">' + esc(d.cta || 'Open') + '</a></div>'
+        : '<button class="btn ' + (d.id === 'maps' ? 'btn-lime' : 'btn-cyan') + '" onclick="chooseDivision(\'' + d.id + '\')">' + (d.id === 'maps' ? 'See Maps Plans & Get Started' : 'Request a Cash Offer / Join Buyers List') + '</button></div>');
+  }).join('');
+  const re = CATALOG.divisions.find(function(d) { return d.id === 'real-estate'; });
+  const reEl = document.getElementById('reDetails');
+  if (re && reEl) {
+    reEl.innerHTML =
+      '<p class="small" style="margin-bottom:10px;">' + esc(re.text) + '</p><ul class="checklist">' +
+      re.includes.map(function(i) { return '<li>\u2705 ' + esc(i) + '</li>'; }).join('') + '</ul>' +
+      '<p class="small" style="margin-bottom:12px;">Cash offer intake \u2014 tell us about the property and we will take it from there. Sellers and buyers reach us the same way: text (text only) or email.</p>';
+  }
+}
+function setLeadDivision(id) {
+  const sel = document.getElementById('leadDivision');
+  if (sel) sel.value = id;
+  onLeadDivisionChange();
+}
+function onLeadDivisionChange() {
+  const sel = document.getElementById('leadDivision');
+  const isRE = Boolean(sel && sel.value === 'real-estate');
+  const isMoving = Boolean(sel && sel.value === 'moving');
+  document.getElementById('leadMapsFields').style.display = (isRE || isMoving) ? 'none' : 'block';
+  const rf = document.getElementById('leadReFields'); if (rf) rf.style.display = isRE ? 'block' : 'none';
+  const mv = document.getElementById('leadMovingFields'); if (mv) mv.style.display = isMoving ? 'block' : 'none';
+}
+function chooseDivision(id) {
+  const btn = document.getElementById('divfilter-' + id);
+  setDivisionFilter(id, btn);
+  setLeadDivision(id);
+  goSection('get-started');
+}
+
+/* ---------- helpers ---------- */
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+  });
+}
+function loadStore(key) {
+  try { const v = JSON.parse(localStorage.getItem(key) || '[]'); return Array.isArray(v) ? v : []; }
+  catch (e) { return []; }
+}
+function saveStore(key, arr) { try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {} }
+function planOf(id) { return CATALOG.plans.find(function(p) { return p.id === id; }) || CATALOG.plans[0]; }
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.innerText = msg; t.style.display = 'block';
+  setTimeout(function() { t.style.display = 'none'; }, 2200);
+}
+function copyText(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = el.innerText;
+  function done() { toast('Copied to clipboard'); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(function() { legacyCopy(text); done(); });
+  } else { legacyCopy(text); done(); }
+}
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+function download(filename, text, mime) {
+  const blob = new Blob([text], { type: mime || 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(function() { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+
+/* ---------- V5: order tracking (REAL records only — no demo seed) ---------- */
+function digitsOf(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+function trackIdSet() {
+  const s = {};
+  leads.concat(clients).forEach(function(r) { if (r && r.trackId) s[r.trackId] = true; });
+  return s;
+}
+function genTrackId() {
+  const used = trackIdSet();
+  for (let i = 0; i < 500; i++) {
+    const cand = 'S7-' + (10000 + Math.floor(Math.random() * 90000));
+    if (!used[cand]) return cand;
+  }
+  for (let n = 10000; n <= 99999; n++) { if (!used['S7-' + n]) return 'S7-' + n; }
+  return 'S7-' + Date.now();
+}
+function ensureTrackIds() {
+  let changed = false;
+  leads.forEach(function(l) { if (!l.trackId) { l.trackId = genTrackId(); changed = true; } });
+  clients.forEach(function(c) { if (!c.trackId) { c.trackId = genTrackId(); changed = true; } });
+  if (changed) { saveStore('s7_leads', leads); saveStore('s7_clients', clients); }
+}
+function findOrderByQuery(raw) {
+  const q = String(raw == null ? '' : raw).trim();
+  if (!q) return null;
+  const qu = q.toUpperCase();
+  const pools = [
+    { kind: 'lead', rows: leads },
+    { kind: 'client', rows: clients }
+  ];
+  let i, j, rows, r;
+  // 1) exact tracking-ID match
+  for (i = 0; i < pools.length; i++) { rows = pools[i].rows; for (j = 0; j < rows.length; j++) { r = rows[j]; if (r.trackId && r.trackId.toUpperCase() === qu) return { kind: pools[i].kind, rec: r }; } }
+  // 2) partial tracking-ID match (query must look like an ID fragment, 4+ chars)
+  if (qu.replace(/[^A-Z0-9]/g, '').length >= 4) {
+    for (i = 0; i < pools.length; i++) { rows = pools[i].rows; for (j = 0; j < rows.length; j++) { r = rows[j]; if (r.trackId && r.trackId.toUpperCase().indexOf(qu) >= 0) return { kind: pools[i].kind, rec: r }; } }
+  }
+  // 3) phone match — requires >= 7 digits. AI Mode used >= 4, which false-matches
+  //    short fragments (area-code pieces, prices, ZIP fragments) against many records;
+  //    7 digits is the smallest locally-unique phone fragment.
+  const dq = digitsOf(q);
+  if (dq.length >= 7) {
+    for (i = 0; i < pools.length; i++) { rows = pools[i].rows; for (j = 0; j < rows.length; j++) { r = rows[j]; if (r.phone && digitsOf(r.phone).indexOf(dq) >= 0) return { kind: pools[i].kind, rec: r }; } }
+  }
+  return null;
+}
+function trackStepOf(found) {
+  const r = found.rec;
+  if ((r.division || (found.kind === 'client' ? 'maps' : 'maps')) === 'real-estate') return 1;
+  if (found.kind === 'client') return r.stage === 'live' ? 3 : (r.stage === 'setup' ? 2 : 1);
+  return 1; // a saved lead = Claimed (1/3) until converted and advanced in the pipeline
+}
+function buildStatusCardHTML(found, queryText) {
+  if (!found) {
+    return '<div style="background:rgba(248,113,113,.12);border:1px solid var(--danger);border-radius:10px;padding:12px;margin-top:8px;">' +
+      '<div style="font-weight:800;color:var(--danger);">No order found for \u201C' + esc(queryText) + '\u201D</div>' +
+      '<p class="small" style="margin-top:4px;">Double-check your S7-XXXXX ID or the phone number you used. Tracking looks up requests saved in this app on this device.</p></div>';
+  }
+  const r = found.rec;
+  const isRE = (r.division || (found.kind === 'client' ? 'maps' : 'maps')) === 'real-estate';
+  const name = r.biz || r.name || 'Request';
+  const date = (r.createdAt || '').slice(0, 10);
+  let head = '<div style="background:#060B14;border:1px solid var(--cyan);border-radius:10px;padding:12px;margin-top:8px;">' +
+    '<div style="font-weight:900;font-size:17px;color:var(--cyan);letter-spacing:.5px;">' + esc(r.trackId || '') + '</div>' +
+    '<div style="font-weight:700;font-size:14px;">' + esc(name) + '</div>' +
+    '<div style="font-size:12px;color:var(--muted);">' + (isRE ? 'S7 Global Real Estate' : 'S7 Global LLC \u2014 Map Verification') + (date ? ' \u2022 ' + esc(date) : '') + '</div>';
+  if (!isRE) {
+    const p = planOf(r.plan || 'full');
+    head += '<div style="font-size:12px;color:var(--muted);">' + esc(p.name) + ' \u2014 $' + p.price + ' flat</div>';
+  }
+  if (isRE) {
+    return head +
+      '<div class="track-steps"><div class="track-step current"><div class="dot"></div>Intake Received</div></div>' +
+      '<p class="small">Intake received \u2014 S7 Global Real Estate has your request in this app. For a live update, text us (text only) or email \u2014 fastest response.</p></div>';
+  }
+  const step = trackStepOf(found);
+  const labels = ['Claimed', 'In Setup / Verified', 'Live'];
+  const steps = labels.map(function(lbl, i) {
+    const n = i + 1;
+    const cls = n < step ? 'done' : (n === step ? 'current' : '');
+    return '<div class="track-step ' + cls + '"><div class="dot"></div>' + (n) + '. ' + lbl + '</div>';
+  }).join('');
+  return head + '<div class="track-steps">' + steps + '</div>' +
+    '<p class="small">Step ' + step + ' of 3 \u2014 ' + labels[step - 1] + '.</p></div>';
+}
+function runLookup(inputId, resultId) {
+  const input = document.getElementById(inputId);
+  const out = document.getElementById(resultId);
+  if (!input || !out) return;
+  const q = input.value;
+  out.style.display = 'block';
+  out.innerHTML = buildStatusCardHTML(findOrderByQuery(q), q);
+}
+function handleDrawerLookup() { runLookup('drawerLookupInput', 'drawerLookupResult'); }
+function handleModalLookup() { runLookup('trackInput', 'trackResult'); }
+function openTrackModal(prefillId) {
+  const m = document.getElementById('trackModal');
+  if (m) m.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (prefillId) {
+    const input = document.getElementById('trackInput');
+    if (input) input.value = prefillId;
+    handleModalLookup();
+  }
+}
+function closeTrackModal() {
+  const m = document.getElementById('trackModal');
+  if (m) m.classList.remove('open');
+  if (!document.getElementById('navDrawer').classList.contains('open')) document.body.style.overflow = '';
+}
+
+/* ---------- V5: slide-out menu drawer ---------- */
+function renderDrawerContact() {
+  const f = document.getElementById('drawerContactFooter');
+  if (!f) return;
+  f.innerHTML = '<p class="small" style="margin-bottom:8px;">\uD83D\uDCF1 <strong style="color:var(--text);">' + esc(CATALOG.business.phoneDisplay) + ' \u2014 ' + esc(CATALOG.business.phoneLabel) + '</strong></p>' +
+    '<a class="btn btn-cyan" href="sms:' + CATALOG.business.phoneSms + '?&amp;body=' + encodeURIComponent('Hi S7 Global LLC, I would like to get started.') + '">Text S7 Global (Text Only)</a>' +
+    '<a class="btn btn-outline" href="mailto:' + CATALOG.business.email + '">Email \u2014 Faster Response</a>';
+}
+function openNavMenu() {
+  renderDrawerContact();
+  document.getElementById('navDrawer').classList.add('open');
+  document.getElementById('navDrawer').setAttribute('aria-hidden', 'false');
+  document.getElementById('navDrawerBackdrop').classList.add('open');
+  const btn = document.getElementById('menuBtn');
+  if (btn) btn.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeNavMenu() {
+  const d = document.getElementById('navDrawer');
+  if (d) { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
+  const b = document.getElementById('navDrawerBackdrop');
+  if (b) b.classList.remove('open');
+  const btn = document.getElementById('menuBtn');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (!document.getElementById('trackModal').classList.contains('open')) document.body.style.overflow = '';
+}
+function drawerGo(id) { closeNavMenu(); goSection(id); }
+function drawerBook(division) { closeNavMenu(); chooseDivision(division); }
+function drawerTrack() { closeNavMenu(); openTrackModal(); }
+function drawerHQ() { closeNavMenu(); showView('hq', null); }
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' || e.keyCode === 27) { closeNavMenu(); closeTrackModal(); }
+});
+
+/* ---------- V5: scroll-spy + nav ---------- */
+function setActiveNav(section) {
+  document.querySelectorAll('[data-navpill]').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-navpill') === section);
+  });
+  const home = document.getElementById('nav-home');
+  const divs = document.getElementById('nav-divisions');
+  if (home) home.classList.toggle('active', section === 'home');
+  if (divs) divs.classList.toggle('active', section === 'divisions');
+}
+const SPY_SECTIONS = [ ['home', 'sec-home'], ['divisions', 'divisions'], ['process', 'sec-process'] ];
+function onScrollSpy() {
+  const hv = document.getElementById('view-home');
+  if (!hv || !hv.classList.contains('active')) return;
+  const y = (window.scrollY || 0) + 140;
+  let current = 'home';
+  SPY_SECTIONS.forEach(function(pair) {
+    const el = document.getElementById(pair[1]);
+    if (!el) return;
+    let top = 0, node = el;
+    while (node) { top += node.offsetTop || 0; node = node.offsetParent; }
+    if (top <= y) current = pair[0];
+  });
+  setActiveNav(current);
+}
+function setupScrollSpy() { window.addEventListener('scroll', onScrollSpy); onScrollSpy(); }
+function navigateTo(section) {
+  const map = { home: 'sec-home', divisions: 'divisions', process: 'sec-process' };
+  goSection(map[section] || 'sec-home');
+  setActiveNav(section);
+}
+function goHome() {
+  showView('home', document.getElementById('nav-home'));
+  window.scrollTo(0, 0);
+  setActiveNav('home');
+}
+function navHome(el) { showView('home', el); setActiveNav('home'); }
+function navDivisions(el) {
+  goSection('divisions');
+  document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  setActiveNav('divisions');
+}
+
+/* ---------- navigation ---------- */
+function showView(view, el) {
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+  document.querySelectorAll('nav button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('view-' + view).classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+function goSection(id) {
+  showView('home', document.getElementById('nav-home'));
+  const t = document.getElementById(id);
+  if (t && t.scrollIntoView) setTimeout(function() { t.scrollIntoView({ behavior: 'smooth' }); }, 60);
+}
+function navPlans(el) { goSection('plans'); document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');}); el.classList.add('active'); }
+function navStart(el) { goSection('get-started'); document.querySelectorAll('nav button').forEach(function(b){b.classList.remove('active');}); el.classList.add('active'); }
+function hqTab(id) {
+  document.querySelectorAll('#view-hq .tab-view').forEach(function(t) { t.classList.remove('active'); });
+  document.querySelectorAll('.hq-tabs button').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  document.getElementById('hqtab-' + id).classList.add('active');
+}
+
+/* ---------- catalog rendering (buyer front) ---------- */
+function planOptions(selected) {
+  return CATALOG.plans.map(function(p) {
+    return '<option value="' + p.id + '"' + (p.id === selected ? ' selected' : '') + '>' +
+      esc(p.name) + ' — $' + p.price + (p.deposit ? ' ($' + p.deposit + ' down, $' + p.balance + ' when live)' : ' (due when live)') + '</option>';
+  }).join('');
+}
+function renderCatalog() {
+  document.getElementById('stepsList').innerHTML = CATALOG.steps.map(function(s) {
+    return '<div class="step-row"><div class="step-num">' + s.n + '</div><div><div style="font-weight:700;font-size:14px;">' + esc(s.title) + '</div><div class="small">' + esc(s.text) + '</div></div></div>';
+  }).join('');
+  document.getElementById('planCards').innerHTML = CATALOG.plans.map(function(p) {
+    const lis = p.includes.map(function(i) { return '<li>✅ ' + esc(i) + '</li>'; }).join('');
+    const excluded = CATALOG.plans[0].includes.filter(function(i) {
+      return p.includes.indexOf(i) === -1 && i.indexOf('ownership') === -1;
+    }).map(function(i) { return '<li class="no">— ' + esc(i.replace(' (Full Setup)', '')) + '</li>'; }).join('');
+    return '<div class="plan-card' + (p.featured ? ' featured' : '') + '">' +
+      (p.featured ? '<div style="color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.6px;">MOST POPULAR</div>' : '') +
+      '<div style="font-weight:800;font-size:17px;">' + esc(p.name) + '</div>' +
+      '<div class="plan-price">$' + p.price + ' <span style="font-size:13px;color:var(--muted);font-weight:600;">flat</span></div>' +
+      '<div class="small">' + (p.deposit ? '$' + p.deposit + ' down • $' + p.balance + ' ' + esc(p.balanceWhen) : '$0 down • $' + p.balance + ' ' + esc(p.balanceWhen)) + '</div>' +
+      '<p class="small" style="margin-top:6px;">' + esc(p.tagline) + '</p><ul>' + lis + excluded + '</ul>' +
+      '<button class="btn ' + (p.featured ? 'btn-lime' : 'btn-cyan') + '" onclick="choosePlan(\'' + p.id + '\')">Choose ' + esc(p.name) + '</button></div>';
+  }).join('');
+  const care = CATALOG.carePlan;
+  document.getElementById('careCard').innerHTML = '<div class="plan-card">' +
+    '<div style="color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.6px;">AFTER YOU ARE LIVE — OPTIONAL MONTHLY</div>' +
+    '<div style="font-weight:800;font-size:17px;">' + esc(care.name) + ' — Monthly Management</div>' +
+    '<div class="plan-price">$' + care.price + ' <span style="font-size:13px;color:var(--muted);font-weight:600;">/month</span></div>' +
+    '<p class="small" style="margin-top:6px;">' + esc(care.tagline) + '</p><ul>' +
+    care.includes.map(function(i) { return '<li>✅ ' + esc(i) + '</li>'; }).join('') + '</ul>' +
+    '<a class="btn btn-lime" id="careSubscribeBtn" href="' + esc(effectiveCarePayLink()) + '" target="_blank" rel="noopener">Subscribe — Maps Care $99/mo</a></div>';
+  document.getElementById('compareWrap').innerHTML = '<table class="compare"><tr><th></th>' +
+    CATALOG.plans.map(function(p) { return '<th>' + esc(p.name) + '</th>'; }).join('') + '</tr>' +
+    CATALOG.compareRows.map(function(r) {
+      return '<tr><td style="color:var(--muted);">' + esc(r.label) + '</td><td>' + esc(r.full) + '</td><td>' + esc(r.basic) + '</td></tr>';
+    }).join('') + '</table>';
+  document.getElementById('servicesList').innerHTML = CATALOG.services.map(function(s) { return '<li>✅ ' + esc(s) + '</li>'; }).join('');
+  document.getElementById('faqList').innerHTML = CATALOG.faqs.map(function(f) {
+    return '<details class="faq"><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+  }).join('');
+  document.getElementById('leadDivision').innerHTML = CATALOG.divisions.map(function(d) {
+    return '<option value="' + d.id + '">' + esc(d.name) + '</option>';
+  }).join('');
+  renderDivisions();
+  onLeadDivisionChange();
+  renderSettingsPublic();
+  document.getElementById('leadPlan').innerHTML = planOptions('full');
+  document.getElementById('cPlan').innerHTML = planOptions('full');
+  document.getElementById('sPlan').innerHTML = planOptions('full');
+}
+function choosePlan(id) {
+  document.getElementById('leadPlan').value = id;
+  goSection('get-started');
+  toast(planOf(id).name + ' selected');
+}
+
+/* ---------- leads DB (public intake) ---------- */
+let leads = loadStore('s7_leads');
+function submitLead() {
+  const division = (document.getElementById('leadDivision') && document.getElementById('leadDivision').value) || 'maps';
+  const biz = document.getElementById('leadBiz').value.trim();
+  const owner = document.getElementById('leadOwner').value.trim();
+  const phone = document.getElementById('leadPhone').value.trim();
+  const city = document.getElementById('leadCity').value.trim();
+  const msg = document.getElementById('leadMsg').value.trim();
+  if (!biz) { toast('Enter your name or business name'); return; }
+  if (!phone) { toast('Enter a phone number so we can text you back'); return; }
+  let lead, body, subject;
+  if (division === 'real-estate') {
+    const leadType = document.getElementById('leadType').value;
+    const address = document.getElementById('leadAddr').value.trim();
+    const timeline = document.getElementById('leadTimeline').value.trim();
+    const askingPrice = document.getElementById('leadAsk').value.trim();
+    const repairLevel = document.getElementById('leadRepairs').value;
+    lead = { id: Date.now(), trackId: genTrackId(), division: 'real-estate', leadType: leadType, biz: biz, owner: owner, phone: phone, city: city, plan: '', address: address, timeline: timeline, askingPrice: askingPrice, repairLevel: repairLevel, msg: msg, status: 'new', createdAt: new Date().toISOString() };
+    body = 'REAL ESTATE \u2014 New ' + leadType + ' request: ' + biz + (owner ? ' (' + owner + ')' : '') + ', Phone: ' + phone + (address ? ', Property: ' + address : '') + (city ? ', Area: ' + city : '') + (timeline ? ', Timeline: ' + timeline : '') + (askingPrice ? ', Asking: ' + askingPrice : '') + (repairLevel ? ', Repairs: ' + repairLevel : '') + (msg ? ', Details: ' + msg : '');
+    subject = 'Real Estate Request \u2014 ' + biz;
+  } else if (division === 'moving') {
+    lead = { id: Date.now(), trackId: genTrackId(), division: 'moving', leadType: '', biz: biz, owner: owner, phone: phone, city: city, plan: '', address: '', timeline: '', askingPrice: '', repairLevel: '', msg: msg, status: 'new', createdAt: new Date().toISOString() };
+    body = 'MOVE \u2014 New moving request: ' + biz + (owner ? ' (' + owner + ')' : '') + ', Phone: ' + phone + (city ? ', Area: ' + city : '') + (msg ? ', Details: ' + msg : '') + ' \u2014 Book & pay the $50 deposit: https://buy.stripe.com/aFa3cx40xglFauz3z7cEw12';
+    subject = 'Moving Request \u2014 ' + biz;
+  } else {
+    const plan = document.getElementById('leadPlan').value;
+    const p = planOf(plan);
+    lead = { id: Date.now(), trackId: genTrackId(), division: 'maps', leadType: '', biz: biz, owner: owner, phone: phone, city: city, plan: plan, address: '', timeline: '', askingPrice: '', repairLevel: '', msg: msg, status: 'new', createdAt: new Date().toISOString() };
+    body = 'MAPS \u2014 New request: ' + biz + (owner ? ' (' + owner + ')' : '') + ', ' + (city || 'Metro Atlanta') + ', Phone: ' + phone + ', Plan: ' + p.name + ' $' + p.price + (msg ? ', Note: ' + msg : '');
+    subject = 'MAPS Setup Request \u2014 ' + biz;
+  }
+  leads.unshift(lead); saveStore('s7_leads', leads); renderLeads();
+  fireLeadWebhook(lead);
+  const box = document.getElementById('leadConfirm');
+  box.style.display = 'block';
+  box.innerHTML = '<div style="background:rgba(132,204,22,.12);border:1px solid var(--lime);border-radius:10px;padding:12px;margin-top:6px;">' +
+    '<div style="font-weight:800;color:var(--lime);margin-bottom:6px;">\u2705 Request saved on this device</div>' +
+    '<div style="font-size:21px;font-weight:900;color:var(--cyan);letter-spacing:1px;">' + esc(lead.trackId) + '</div>' +
+    '<p class="small" style="margin-bottom:8px;">Your tracking ID \u2014 save it. Check your status anytime from Menu \u2192 Track Order.</p>' +
+    '<p class="small" style="margin-bottom:10px;">Last step \u2014 send it to S7 Global so we actually receive it:</p>' +
+    '<a class="btn btn-lime" href="sms:' + CATALOG.business.phoneSms + '?&amp;body=' + encodeURIComponent(body) + '">Text It \u2014 470-494-5855 (Text Only)</a>' +
+    '<a class="btn btn-outline" href="mailto:' + CATALOG.business.email + '?subject=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(body) + '">Email It \u2014 Faster Response</a>' +
+    '<button class="btn btn-cyan" onclick="openTrackModal(\'' + lead.trackId + '\')">\uD83D\uDD0D Track My Order</button></div>';
+  toast('Request saved');
+  if (box.scrollIntoView) box.scrollIntoView({ behavior: 'smooth' });
+}
+function renderLeads() {
+  const list = document.getElementById('leadsList');
+  const filterEl = document.getElementById('leadFilter');
+  const filter = filterEl ? filterEl.value : 'all';
+  const shown = leads.filter(function(l) { return filter === 'all' || (l.division || 'maps') === filter; });
+  if (!shown.length) { list.innerHTML = '<p class="small">No leads in this view yet.</p>'; return; }
+  list.innerHTML = shown.map(function(l) {
+    const isRE = (l.division || 'maps') === 'real-estate';
+    const detail = isRE
+      ? esc(l.leadType || 'Seller') + ' \u2022 Real Estate' + (l.address ? ' \u2022 ' + esc(l.address) : '') + (l.timeline ? ' \u2022 ' + esc(l.timeline) : '') + (l.askingPrice ? ' \u2022 Asking ' + esc(l.askingPrice) : '') + (l.repairLevel ? ' \u2022 Repairs: ' + esc(l.repairLevel) : '')
+      : esc(planOf(l.plan).name) + ' $' + planOf(l.plan).price + ' \u2022 Maps';
+    return '<div class="client-item"><div style="font-weight:700;font-size:14px;">' + esc(l.biz) + '</div>' +
+      '<div style="font-size:12px;color:var(--muted);">' + esc(l.owner || 'Name n/a') + ' \u2022 ' + esc(l.city || 'City n/a') + ' \u2022 ' + esc(l.phone) + '</div>' +
+      '<div style="font-size:12px;color:var(--muted);">' + detail + ' \u2022 ' + esc((l.createdAt || '').slice(0, 10)) + (l.trackId ? ' \u2022 ID ' + esc(l.trackId) : '') + (l.msg ? ' \u2022 ' + esc(l.msg) : '') + '</div>' +
+      '<div style="margin-top:8px;">' + (isRE ? '' : '<button class="btn btn-lime btn-small" onclick="leadToClient(' + l.id + ')">Convert to Client</button>') +
+      welcomeBtnHTML(l, isRE) +
+      '<button class="btn btn-danger btn-small" onclick="deleteLead(' + l.id + ')">Delete</button></div></div>';
+  }).join('');
+}
+function deleteLead(id) {
+  if (!confirm('Delete this lead?')) return;
+  leads = leads.filter(function(l) { return l.id !== id; });
+  saveStore('s7_leads', leads); renderLeads(); toast('Lead deleted');
+}
+function leadToClient(id) {
+  const l = leads.find(function(x) { return x.id === id; });
+  if (!l) return;
+  if ((l.division || 'maps') === 'real-estate') { toast('Real Estate leads stay in Leads \u2014 clients are Maps only'); return; }
+  clients.unshift({ id: Date.now(), trackId: l.trackId || genTrackId(), name: l.biz, owner: l.owner || '', email: '', phone: l.phone || '', city: l.city || 'Atlanta, GA', plan: l.plan || 'full', stage: 'deposit', careStatus: 'none', fulfill: defaultFulfill(), createdAt: new Date().toISOString() });
+  leads = leads.filter(function(x) { return x.id !== id; });
+  saveStore('s7_leads', leads); saveRender(); renderLeads();
+  hqTab('clients'); toast('Lead converted to client');
+}
+
+/* ---------- clients DB (HQ pipeline, key s7_clients — legacy compatible) ---------- */
+/* ---------- V6: Maps fulfillment checklist (stored on each client record) ----------
+   The live-proof item is a GATE: while a balance is outstanding and proof
+   has not been sent, the client card shows a warning — send live proof
+   before requesting the final payment. */
+const FULFILL_ITEMS = [
+  { key: 'nameMatch', label: 'Exact business name confirmed (matches storefront signage)' },
+  { key: 'address', label: 'Physical address confirmed (or service-area ZIPs for mobile businesses)' },
+  { key: 'media', label: 'Storefront video/photos received (sign/door logo + unlocked interior)' },
+  { key: 'details', label: 'Hours, phone & 3-5 services collected' },
+  { key: 'proofSent', label: 'Live proof sent to client (screenshot or live Maps link)' }
+];
+function defaultFulfill() { return { nameMatch: false, address: false, media: false, details: false, proofSent: false }; }
+function normalizeFulfill(f) {
+  const d = defaultFulfill();
+  if (f && typeof f === 'object') FULFILL_ITEMS.forEach(function(it) { d[it.key] = Boolean(f[it.key]); });
+  return d;
+}
+function toggleFulfill(id, key) {
+  clients = clients.map(function(c) {
+    if (c.id !== id) return c;
+    const f = normalizeFulfill(c.fulfill); f[key] = !f[key];
+    return Object.assign({}, c, { fulfill: f });
+  });
+  saveRender();
+}
+function normalizeClient(c) {
+  const stage = c.stage || (c.status === 'live' ? 'live' : 'deposit');
+  return {
+    id: c.id || Date.now(), name: c.name || 'Unnamed', owner: c.owner || '', email: c.email || '',
+    phone: c.phone || '', city: c.city || 'Atlanta, GA', plan: c.plan || 'full',
+    stage: ['deposit', 'setup', 'live'].indexOf(stage) >= 0 ? stage : 'deposit',
+    careStatus: c.careStatus === 'active' ? 'active' : 'none',
+    trackId: c.trackId || '',
+    fulfill: normalizeFulfill(c.fulfill),
+    createdAt: c.createdAt || ''
+  };
+}
+let clients = loadStore('s7_clients').map(normalizeClient);
+let editingId = null;
+const STAGES = ['deposit', 'setup', 'live'];
+const STAGE_LABEL = { deposit: 'Step 1 — Deposit', setup: 'Step 2 — In Setup', live: 'Step 3 — LIVE' };
+function collectedOf(c) { const p = planOf(c.plan); return c.stage === 'live' ? p.price : p.deposit; }
+function pendingOf(c) { const p = planOf(c.plan); return p.price - collectedOf(c); }
+
+function addClient() {
+  const name = document.getElementById('cName').value.trim();
+  const owner = document.getElementById('cOwner').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const city = document.getElementById('cCity').value.trim() || 'Atlanta, GA';
+  const plan = document.getElementById('cPlan').value;
+  const stage = document.getElementById('cStage').value;
+  if (!name) { toast('Enter a business name'); return; }
+  if (email && email.indexOf('@') < 1) { toast('That email looks incomplete'); return; }
+  if (editingId) {
+    clients = clients.map(function(c) {
+      return c.id === editingId ? Object.assign({}, c, { name: name, owner: owner, email: email, phone: phone, city: city, plan: plan, stage: stage }) : c;
+    });
+    toast('Client updated');
+  } else {
+    clients.unshift({ id: Date.now(), trackId: genTrackId(), name: name, owner: owner, email: email, phone: phone, city: city, plan: plan, stage: stage, careStatus: 'none', fulfill: defaultFulfill(), createdAt: new Date().toISOString() });
+    toast('Client added');
+  }
+  cancelEdit(); saveRender();
+}
+function editClient(id) {
+  const c = clients.find(function(x) { return x.id === id; });
+  if (!c) return;
+  editingId = id;
+  document.getElementById('cName').value = c.name;
+  document.getElementById('cOwner').value = c.owner;
+  document.getElementById('cEmail').value = c.email;
+  document.getElementById('cPhone').value = c.phone;
+  document.getElementById('cCity').value = c.city;
+  document.getElementById('cPlan').value = c.plan;
+  document.getElementById('cStage').value = c.stage;
+  document.getElementById('clientFormTitle').innerText = '✏️ Edit Client';
+  document.getElementById('clientSaveBtn').innerText = 'Save Changes';
+  document.getElementById('clientCancelBtn').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function cancelEdit() {
+  editingId = null;
+  ['cName', 'cOwner', 'cEmail', 'cPhone', 'cCity'].forEach(function(i) { document.getElementById(i).value = ''; });
+  document.getElementById('clientFormTitle').innerText = '+ Add New Client';
+  document.getElementById('clientSaveBtn').innerText = 'Add Client';
+  document.getElementById('clientCancelBtn').style.display = 'none';
+}
+function deleteClient(id) {
+  if (!confirm('Delete this client? This cannot be undone.')) return;
+  clients = clients.filter(function(c) { return c.id !== id; });
+  if (editingId === id) cancelEdit();
+  saveRender(); toast('Client deleted');
+}
+function cycleStage(id) {
+  clients = clients.map(function(c) {
+    if (c.id !== id) return c;
+    const next = STAGES[(STAGES.indexOf(c.stage) + 1) % STAGES.length];
+    return Object.assign({}, c, { stage: next });
+  });
+  saveRender();
+}
+function saveRender() {
+  saveStore('s7_clients', clients);
+  const list = document.getElementById('clientList');
+  let collected = 0, pending = 0;
+  if (!clients.length) {
+    list.innerHTML = '<p class="small">No clients yet. Add your first client above, or convert a lead.</p>';
+  } else {
+    list.innerHTML = clients.map(function(c) {
+      const p = planOf(c.plan);
+      const f = normalizeFulfill(c.fulfill);
+      const bal = pendingOf(c);
+      let extra = '<div style="margin-top:10px;border-top:1px solid rgba(148,163,184,.25);padding-top:8px;"><div style="font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:.5px;">\u2705 FULFILLMENT CHECKLIST</div>' +
+        FULFILL_ITEMS.map(function(it) {
+          return '<label style="display:flex;gap:8px;align-items:flex-start;font-size:12px;margin-top:6px;cursor:pointer;"><input type="checkbox" style="margin-top:2px;" ' + (f[it.key] ? 'checked ' : '') + 'onchange="toggleFulfill(' + c.id + ', \'' + it.key + '\')" /><span>' + esc(it.label) + '</span></label>';
+        }).join('') + '</div>';
+      if (bal > 0 && !f.proofSent) {
+        extra += '<div style="margin-top:8px;background:rgba(248,113,113,.12);border:1px solid var(--danger);border-radius:8px;padding:8px 10px;font-size:12px;font-weight:700;color:var(--danger);">\u26A0\uFE0F Send live proof before requesting the final $' + bal + ' \u2014 screenshot or live Maps link first.</div>';
+      }
+      return '<div class="client-item"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">' +
+        '<div><div style="font-weight:700;font-size:14px;">' + esc(c.name) + '</div>' +
+        '<div style="font-size:12px;color:var(--muted);">' + esc(c.city) + ' • ' + esc(c.phone || 'No phone') + (c.owner ? ' • ' + esc(c.owner) : '') + (c.email ? ' • ' + esc(c.email) : '') + '</div>' +
+        '<div style="font-size:12px;color:var(--muted);">' + esc(p.name) + ' $' + p.price + ' — collected $' + collectedOf(c) + ', pending $' + pendingOf(c) + (c.trackId ? ' • ID ' + esc(c.trackId) : '') + ' • Maps Care: ' + (careStatusOf(c) === 'active' ? 'Active' : 'Not subscribed') + '</div></div>' +
+        '<span class="status-pill st-' + c.stage + '" onclick="cycleStage(' + c.id + ')">' + STAGE_LABEL[c.stage] + '</span></div>' +
+        '<div style="margin-top:8px;"><button class="btn btn-outline btn-small" onclick="editClient(' + c.id + ')">Edit</button>' +
+        welcomeBtnHTML(c, false) +
+        careBtnHTML(c) +
+        '<button class="btn btn-outline btn-small" onclick="toggleCareStatus(' + c.id + ')">' + (careStatusOf(c) === 'active' ? 'Care: Active ✓ — tap to clear' : 'Mark Care Active') + '</button>' +
+        '<button class="btn btn-danger btn-small" onclick="deleteClient(' + c.id + ')">Delete</button></div>' + extra + '</div>';
+    }).join('');
+    // recompute totals cleanly (map above already added per item)
+    collected = clients.reduce(function(a, c) { return a + collectedOf(c); }, 0);
+    pending = clients.reduce(function(a, c) { return a + pendingOf(c); }, 0);
+  }
+  document.getElementById('statCollected').innerText = '$' + collected;
+  document.getElementById('statPending').innerText = '$' + pending;
+  document.getElementById('statClients').innerText = clients.length;
+  document.getElementById('markerLine').innerText = clients.length + (clients.length === 1 ? ' CLIENT MARKER LIVE' : ' CLIENT MARKERS LIVE');
+}
+
+/* ---------- scripts & receipt (rendered from CATALOG plans) ---------- */
+function updateTemplates() {
+  const biz = document.getElementById('sBiz').value.trim() || '[Business Name]';
+  const owner = document.getElementById('sOwner').value.trim() || 'there';
+  const p = planOf(document.getElementById('sPlan').value || 'full');
+  const terms = p.deposit ? ('just $' + p.deposit + ' down today to start, and the final $' + p.balance + ' only when you are live on the map') : ('nothing due until you are live on the map, then $' + p.balance);
+  document.getElementById('pitchBox').innerText =
+    'Hey ' + owner + ', this is Marquez with S7 Global LLC in Atlanta. I noticed ' + biz + ' is not fully verified on Google Maps & Apple Maps yet, which sends nearby searches straight to competitors. I get local shops live on Google Search, Google Maps & Apple Maps (plus a starter website on Full Setup) for a flat $' + p.price + ' — ' + terms + '. You keep 100% ownership of your listings. Text me back here or email marquezspencervip@gmail.com and I will send the quick details. (My number is text only.)';
+  document.getElementById('receiptBox').innerText =
+    'S7 GLOBAL LLC — RECEIPT & AGREEMENT\nClient: ' + biz + ' (' + owner + ')\nProvider: S7 Global LLC (Marquez Spencer | marquezspencervip@gmail.com | 470-494-5855 TEXT ONLY)\nPackage: ' + p.name + ' — ' + p.includes.join('; ') + ' ($' + p.price + '.00 Flat)\n' +
+    (p.deposit ? 'Deposit Paid Today: $' + p.deposit + '.00 [RECEIVED]\nBalance Due Only When Live: $' + p.balance + '.00' : 'Due Today: $0.00\nBalance Due Only When Live: $' + p.balance + '.00') +
+    '\nOwnership: Client keeps 100% ownership; S7 Global LLC is manager only.\nThank you for choosing S7 Global LLC!';
+}
+
+/* ---------- export ---------- */
+function toCsv(rows, cols) {
+  return cols.join(',') + '\n' + rows.map(function(r) {
+    return cols.map(function(c) { return '"' + String(r[c] == null ? '' : r[c]).replace(/"/g, '""') + '"'; }).join(',');
+  }).join('\n');
+}
+function exportData(store, fmt) {
+  const rows = store === 'clients' ? clients : leads;
+  if (!rows.length) { toast('Nothing to export yet'); return; }
+  if (fmt === 'json') download('s7-' + store + '.json', JSON.stringify(rows, null, 2), 'application/json');
+  else if (store === 'clients') download('s7-clients.csv', toCsv(rows, ['id', 'trackId', 'name', 'owner', 'email', 'phone', 'city', 'plan', 'stage', 'careStatus', 'createdAt']), 'text/csv');
+  else download('s7-leads.csv', toCsv(rows, ['id', 'trackId', 'division', 'leadType', 'biz', 'owner', 'phone', 'city', 'plan', 'address', 'timeline', 'askingPrice', 'repairLevel', 'msg', 'status', 'createdAt']), 'text/csv');
+  toast('Export downloaded');
+}
+
+if ('serviceWorker' in navigator) { window.addEventListener('load', function() { navigator.serviceWorker.register('sw.js').catch(function() {}); }); }
+
+/* ---------- init ---------- */
+setupPWA();
+renderCatalog();
+ensureTrackIds();
+setupScrollSpy();
+renderDrawerContact();
+saveRender();
+renderLeads();
+updateTemplates();
+</script>
+</body>
+</html>
