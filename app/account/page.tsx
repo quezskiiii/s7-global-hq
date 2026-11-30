@@ -128,6 +128,16 @@ export default async function AccountPage() {
                       moves. No order goes out without owner approval.
                     </p>
                   </div>
+                  {lead.message.trim() !== "" && (
+                    <div className="rounded-lg bg-slate-950 p-3">
+                      <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+                        Your details
+                      </p>
+                      <p className="mt-1 text-sm whitespace-pre-line text-slate-300">
+                        {lead.message}
+                      </p>
+                    </div>
+                  )}
                   <div className="flex flex-wrap items-center gap-3 text-sm">
                     {lead.service === "moving" || lead.service === "junk" ? (
                       <span className="text-slate-300">
