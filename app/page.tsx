@@ -27,22 +27,22 @@ const MAPS_ROWS: Array<{ name: string; price: string; detail: string }> = [
   {
     name: "Full Setup",
     price: `${formatCents(MAPS_PRICES.fullTotal)}`,
-    detail: "$125 deposit to start, $125 when your listing is live. Google Business Profile + Apple Maps, categories, photos, hours, and verification handled.",
+    detail: "$125 deposit to start, $125 when your listing is live. Includes: Google Business Profile + Apple Maps built for you — categories, services, photos, hours — with verification handled start to finish.",
   },
   {
     name: "Basic Listing",
     price: `${formatCents(MAPS_PRICES.basicTotal)}`,
-    detail: "Due when live. Core listing claimed and corrected on Google + Apple Maps.",
+    detail: "Due when live. Includes: your core listing claimed and corrected on Google + Apple Maps — right name, pin, hours, and contact route.",
   },
   {
     name: "Maps Care",
     price: `${formatCents(MAPS_PRICES.careMonthly)}/mo`,
-    detail: "Monthly updates, review replies, photo refreshes, and listing protection.",
+    detail: "Includes: monthly updates, review replies, photo refreshes, and listing protection.",
   },
   {
     name: "Maps Care Pro",
     price: `${formatCents(MAPS_PRICES.careProMonthly)}/mo`,
-    detail: "Everything in Care plus monthly posts, Q&A seeding, and priority changes.",
+    detail: "Includes: everything in Care plus monthly posts, Q&A seeding, and priority changes.",
   },
 ];
 
@@ -141,6 +141,7 @@ export default async function HomePage() {
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> 3 movers — {formatCents(settings.rate3Cents)}/hr</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your date</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Furniture, appliances, storage units, load &amp; unload</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Included: loading, unloading &amp; in-home placement — you bring the truck, we bring the muscle</p>
           </CardContent>
         </Card>
         <Card>
@@ -160,6 +161,7 @@ export default async function HomePage() {
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Construction debris loading</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Same crew rates — 1 person {formatCents(settings.rate1Cents)}/hr, 2 for {formatCents(settings.rate2Cents)}/hr, 3 for {formatCents(settings.rate3Cents)}/hr, 2-hour minimum</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your pickup; disposal fees confirmed with you before work starts — never buried</p>
+            <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Included: lifting, loading &amp; hauling away — we take it from where it sits</p>
             <Link
               href="/book?service=junk"
               className={cn(buttonVariants({ variant: "secondary" }), "mt-2 w-fit")}
@@ -208,6 +210,7 @@ export default async function HomePage() {
             <li>· 3 people — {formatCents(settings.rate3Cents)}/hr (houses, cleanouts, tight timelines)</li>
             <li>· Moving: you provide the truck — we load, unload, and place everything</li>
             <li>· Junk removal: 2-hour minimum; disposal fees confirmed with you before work starts</li>
+            <li>· Included in every booking: loading, unloading, and placing items where you want them — junk pickups include hauling it away</li>
           </ul>
           <Link href="/book" className={cn(buttonVariants({ variant: "secondary" }), "w-fit")}>
             Request my crew
