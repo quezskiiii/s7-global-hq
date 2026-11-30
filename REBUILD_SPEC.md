@@ -87,7 +87,11 @@ first runtime request and applies versioned migrations
   same migrations, one driver (`drizzle-orm/libsql`); `getDb()` is async.
 - Owner gate: with `OWNER_EMAIL` set (production), only that account can
   use the dashboard, the leads PATCH API, and the settings API. Customers
-  never need an account — intake and booking stay public.
+  never need an account — intake and booking stay public. Hardened
+  2026-11-29: when `OWNER_EMAIL` is unset, the open dev fallback applies
+  ONLY on local file databases (dev/previews); on a remote database the
+  gate fails closed, so a missing env var can never make every
+  signed-in customer the owner (`devFallbackOpen` in lib/owner.ts).
 - Demo seed is gated: sample data is created only for local file
   databases or deployments with `SEED_DEMO=1` (previews). Production
   starts clean; the owner registers the first real account.
