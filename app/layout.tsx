@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import "./globals.css";
+import { DiscordLink } from "@/components/discord-link";
 import { Navbar } from "@/components/navbar";
 
 export const metadata: Metadata = {
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               through the owner dashboard — no calls, every request lands in
               one place.
             </p>
+            <DiscordLink division="general" />
             <p className="text-xs text-slate-500">
               Moving is labor-only — you provide the truck. Junk removal
               includes the hauling; disposal fees are confirmed before work
