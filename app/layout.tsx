@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import Image from "next/image";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 
@@ -18,6 +19,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="border-t border-slate-800 py-8">
           <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 text-center text-sm text-slate-400">
             <p className="font-semibold text-slate-200">S7 Maps &amp; Moving</p>
+            <Image
+              src="/global-logo.svg"
+              alt="S7 Global logo"
+              width={44}
+              height={44}
+              className="h-11 w-11 rounded-lg"
+            />
             <p>
               An S7 Global business · Sole contact: Marquez · Support is 24/7
               through the owner dashboard — no calls, every request lands in
