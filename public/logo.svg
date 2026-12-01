@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="S7 Maps &amp; Moving logo">
+  <rect width="512" height="512" fill="#242f3d"/>
+  <path d="M256 62c-52 0-90 40-90 90 0 68 90 150 90 150s90-82 90-150c0-50-38-90-90-90z" fill="#a3c614"/>
+  <g fill="none" stroke="#242f3d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M256 108l52 26v52l-52 26-52-26v-52z" fill="#a3c614"/>
+    <path d="M204 134l52 26 52-26M256 160v52M204 134l52-26 52 26-52 26z" fill="#a3c614"/>
+  </g>
+  <path d="M256 108l52 26-52 26-52-26z" fill="#a3c614" stroke="#242f3d" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M282 296c40 26 62-14 104-6" fill="none" stroke="#29abe2" stroke-width="9" stroke-linecap="round" stroke-dasharray="1 18"/>
+  <circle cx="282" cy="296" r="11" fill="none" stroke="#a3c614" stroke-width="8"/>
+  <path d="M398 252c-14 0-24 11-24 24 0 18 24 38 24 38s24-20 24-38c0-13-10-24-24-24z" fill="#29abe2"/>
+  <circle cx="398" cy="276" r="8" fill="#242f3d"/>
+  <text x="256" y="408" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="800" fill="#a3c614">S7</text>
+  <text x="256" y="462" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="41" font-weight="700"><tspan fill="#a3c614">Maps &amp;</tspan><tspan fill="#29abe2" dx="10">Moving</tspan></text>
+</svg>

@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MapPin, MessagesSquare, Truck } from "lucide-react";
+import { MessagesSquare, Truck } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { isOwner } from "@/lib/owner";
 import { LogoutButton } from "./logout-button";
@@ -11,9 +12,13 @@ export async function Navbar() {
     <header className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-2 font-extrabold tracking-tight">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-lime-500 text-slate-950">
-            <MapPin className="h-5 w-5" aria-hidden />
-          </span>
+          <Image
+            src="/logo.svg"
+            alt="S7 Maps & Moving logo"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-lg"
+          />
           <span className="text-lg">
             S7 <span className="text-cyan-400">Maps</span> &amp;{" "}
             <span className="text-lime-400">Moving</span>
