@@ -16,6 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { DiscordLink } from "@/components/discord-link";
 import { QuoteCalculator } from "@/components/quote-calculator";
 import { MAPS_PRICES } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
@@ -123,6 +124,7 @@ export default async function HomePage() {
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Apple Maps listing to match</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Categories, services, photos, and hours done for you</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Care plans keep it accurate month after month</p>
+            <DiscordLink division="maps" />
           </CardContent>
         </Card>
         <Card>
@@ -142,6 +144,7 @@ export default async function HomePage() {
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> {formatCents(settings.depositCents)} deposit locks your date</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Furniture, appliances, storage units, load &amp; unload</p>
             <p className="flex gap-2"><BadgeCheck className="h-4 w-4 shrink-0 text-lime-400" aria-hidden /> Included: loading, unloading &amp; in-home placement — you bring the truck, we bring the muscle</p>
+            <DiscordLink division="moving" />
           </CardContent>
         </Card>
         <Card>
@@ -168,6 +171,7 @@ export default async function HomePage() {
             >
               Book a pickup
             </Link>
+            <DiscordLink division="junk" />
           </CardContent>
         </Card>
       </section>
