@@ -11,6 +11,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
 import { SERVICE_LABELS, isService, packageForService, type LeadService } from "@/lib/domain";
 import { collectionFor } from "@/lib/payments";
+import {
+  AUTHORIZATION_LABEL,
+  THIRD_PARTY_DISCLOSURE,
+  isMapsService,
+} from "@/lib/disclosure";
 import { MAPS_PRICES } from "@/lib/pricing";
 import type { PaymentLinks } from "@/lib/settings";
 import { cn, formatCents } from "@/lib/utils";
@@ -58,6 +63,7 @@ export function LeadForm({
       email: String(data.get("email") ?? ""),
       service: String(data.get("service") ?? "maps-full") as LeadService,
       message: String(data.get("message") ?? ""),
+      authorized: data.get("authorized") === "on",
     };
     setSubmittedService(payload.service);
     try {
@@ -191,6 +197,26 @@ export function LeadForm({
           placeholder="Tell us about your shop, your current listing, or your move…"
         />
       </div>
+      {isMapsService(service) && (
+        <div className="grid gap-3 rounded-lg border border-slate-800 bg-slate-900/60 p-3">
+          <p className="text-xs leading-relaxed text-slate-400">
+            {THIRD_PARTY_DISCLOSURE}
+          </p>
+          <label
+            htmlFor="lf-authorized"
+            className="flex items-start gap-2.5 text-sm text-slate-200"
+          >
+            <input
+              id="lf-authorized"
+              name="authorized"
+              type="checkbox"
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 accent-cyan-400"
+            />
+            <span>{AUTHORIZATION_LABEL} *</span>
+          </label>
+        </div>
+      )}
       <Button type="submit" size="lg" disabled={status === "submitting"}>
         {status === "submitting" ? "Sending…" : "Send my request"}
       </Button>

@@ -5,6 +5,7 @@ import { createLead } from "@/lib/leads";
 import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 import { notifyNewLead } from "@/lib/notify";
+import { AUTHORIZATION_LOG_LINE, isMapsService } from "@/lib/disclosure";
 
 const intakeSchema = z.object({
   kind: z.literal("intake"),
@@ -14,6 +15,7 @@ const intakeSchema = z.object({
   email: z.string().trim().email("Enter a valid email."),
   service: z.string().refine(isService, "Pick a service."),
   message: z.string().trim().default(""),
+  authorized: z.boolean().optional(),
 });
 
 const bookingSchema = z.object({
@@ -56,13 +58,25 @@ export async function POST(req: Request): Promise<NextResponse> {
   try {
     if (parsed.data.kind === "intake") {
       const d = parsed.data;
+      if (isMapsService(d.service) && d.authorized !== true) {
+        return NextResponse.json(
+          {
+            error:
+              "Please confirm the authorization checkbox so we can set up your listings.",
+          },
+          { status: 400 },
+        );
+      }
+      const message = isMapsService(d.service)
+        ? [d.message, AUTHORIZATION_LOG_LINE].filter(Boolean).join("\n")
+        : d.message;
       const lead = await createLead({
         name: d.name,
         business: d.business,
         phone: d.phone,
         email: d.email,
         service: d.service,
-        message: d.message,
+        message,
         stage: "lead",
         package: packageForService(d.service),
         depositPaid: false,

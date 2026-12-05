@@ -45,6 +45,11 @@ Rules for every agent (Muse, Cursor, human) working on this rebuild.
   (`leads.approved`); team access is the Settings email allowlist,
   and settings/team management stay owner-only.
 - No profit or income guarantees anywhere in copy.
+- Google third-party policy (Maps work): the disclosure copy lives ONLY in
+  `lib/disclosure.ts` and appears on the Maps service page, the site footer,
+  and the intake form. Maps intake submissions REQUIRE the customer's
+  authorization checkbox (enforced in `app/api/leads/route.ts`); the
+  confirmation is logged onto the lead. Never weaken or paraphrase it.
 
 ## Commands
 - Dev: `npm run dev`

@@ -132,6 +132,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </p>
             </div>
           </div>
+          <p className="mx-auto mt-8 max-w-6xl px-4 text-xs leading-relaxed text-slate-500">
+            S7 Maps &amp; Moving (S7 Global LLC) is an independent provider —
+            not affiliated with Google or Apple. Google Business Profile and
+            Apple Maps listings are free from Google and Apple; our fees cover
+            our setup and management work only, and you keep ownership of
+            your listings.
+          </p>
         </footer>
         <StickyCta />
         <SwRegister />
