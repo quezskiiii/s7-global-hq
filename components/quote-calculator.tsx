@@ -107,7 +107,7 @@ export function QuoteCalculator({ rates }: { rates: MovingRates }) {
               <span className="font-semibold">{formatCents(quote.laborCents)}</span>
             </div>
             <div className="flex justify-between py-1">
-              <span className="text-slate-400">Booking deposit (due to book)</span>
+              <span className="text-slate-400">Due today (deposit)</span>
               <span className="font-semibold text-cyan-300">
                 {formatCents(quote.depositCents)}
               </span>

@@ -24,7 +24,7 @@ export async function Navbar() {
         Metro Atlanta
       </div>
       <div className="border-b border-slate-800 bg-navy-950/90 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:h-16 sm:flex-nowrap sm:gap-4 sm:py-0">
           <Link
             href="/"
             className="flex items-center gap-2 font-display font-extrabold uppercase tracking-tight"
@@ -36,7 +36,7 @@ export async function Navbar() {
               height={36}
               className="h-9 w-9 rounded-lg"
             />
-            <span className="text-lg">
+            <span className="whitespace-nowrap text-base sm:text-lg">
               S7 <span className="text-cyan-400">Maps</span> &amp; Moving
             </span>
           </Link>
@@ -61,14 +61,14 @@ export async function Navbar() {
                 {owner ? (
                   <Link
                     href="/dashboard"
-                    className="rounded-md px-3 py-2 font-semibold text-cyan-300 hover:bg-navy-800"
+                    className="rounded-md px-2 py-2 font-semibold text-cyan-300 hover:bg-navy-800 sm:px-3"
                   >
                     Dashboard
                   </Link>
                 ) : (
                   <Link
                     href="/account"
-                    className="rounded-md px-3 py-2 font-semibold text-cyan-300 hover:bg-navy-800"
+                    className="rounded-md px-2 py-2 font-semibold text-cyan-300 hover:bg-navy-800 sm:px-3"
                   >
                     My requests
                   </Link>
