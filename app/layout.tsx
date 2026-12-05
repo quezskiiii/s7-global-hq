@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +7,7 @@ import "./globals.css";
 import { DiscordLink } from "@/components/discord-link";
 import { Navbar } from "@/components/navbar";
 import { StickyCta } from "@/components/sticky-cta";
+import { SwRegister } from "@/components/sw-register";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,6 +26,22 @@ export const metadata: Metadata = {
   title: "S7 Maps & Moving — Get Found. Get Booked. Get Moved.",
   description:
     "Google Business Profile + Apple Maps setup for local shops nationwide, plus moving, delivery, and junk removal across Metro Atlanta. An S7 Global business.",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/icons/apple-touch-icon.png",
+  },
+  appleWebApp: {
+    capable: true,
+    title: "S7 Maps",
+    statusBarStyle: "black-translucent",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050C1D",
 };
 
 const FOOTER_SERVICES = [
@@ -38,6 +55,7 @@ const FOOTER_COMPANY = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
+  { label: "Get the App", href: "/get-app" },
   { label: "Community", href: "/community" },
 ];
 
@@ -116,6 +134,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </div>
         </footer>
         <StickyCta />
+        <SwRegister />
       </body>
     </html>
   );
