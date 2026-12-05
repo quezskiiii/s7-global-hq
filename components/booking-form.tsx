@@ -188,6 +188,19 @@ export function BookingForm({
             <option value="2">2 {junk ? "people" : "movers"} — {formatCents(rates.rate2Cents)}/hr</option>
             <option value="3">3 {junk ? "people" : "movers"} — {formatCents(rates.rate3Cents)}/hr</option>
           </Select>
+          <p className="text-xs text-slate-500">
+            {junk
+              ? crew === 1
+                ? "Best for a few items or a small pickup."
+                : crew === 2
+                  ? "Best for most pickups."
+                  : "Best for big cleanouts."
+              : crew === 1
+                ? "Best for small loads and studio apartments."
+                : crew === 2
+                  ? "Best for most moves."
+                  : "Best for large or heavy jobs."}
+          </p>
         </div>
         <div className="grid gap-2">
           <Label htmlFor="bf-hours">Estimated hours *</Label>
@@ -226,17 +239,69 @@ export function BookingForm({
         <Label htmlFor="bf-message">Anything else?</Label>
         <Textarea id="bf-message" name="message" />
       </div>
-      {quote && (
-        <p className="rounded-lg bg-slate-950 p-3 text-sm text-slate-300">
-          Estimated labor:{" "}
-          <span className="font-bold text-cyan-300">{formatCents(quote.totalCents)}</span>{" "}
-          — {formatCents(quote.depositCents)} deposit to book,{" "}
-          {formatCents(quote.dueDayOfCents)} due on the day.{" "}
-          {junk
-            ? "Disposal/dump fees are not in this estimate — they're confirmed with you before work starts, never added silently."
-            : "Labor only; you provide the truck."}
-        </p>
-      )}
+      {quote &&
+        (() => {
+          const rateCents =
+            crew === 1
+              ? rates.rate1Cents
+              : crew === 2
+                ? rates.rate2Cents
+                : rates.rate3Cents;
+          const billedHours = quote.laborCents / rateCents;
+          const crewWord = junk
+            ? crew === 1
+              ? "person"
+              : "people"
+            : crew === 1
+              ? "mover"
+              : "movers";
+          return (
+            <div className="grid gap-1.5 rounded-lg bg-slate-950 p-4 text-sm">
+              <div className="flex justify-between">
+                <span className="text-slate-400">Crew</span>
+                <span className="font-semibold">
+                  {crew} {crewWord} × {formatCents(rateCents)}/hr
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">
+                  {junk ? "Billed hours" : "Estimated hours"}
+                </span>
+                <span className="font-semibold">
+                  {billedHours}
+                  {junk && billedHours > parsedHours
+                    ? " (2-hour minimum applied)"
+                    : ""}
+                </span>
+              </div>
+              <div className="flex justify-between border-t border-slate-800 pt-2">
+                <span className="text-slate-400">Estimated labor total</span>
+                <span className="font-bold text-cyan-300">
+                  {formatCents(quote.totalCents)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">Due today (deposit)</span>
+                <span className="font-semibold">
+                  {formatCents(quote.depositCents)}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-slate-400">
+                  {junk ? "Due on pickup day" : "Due on move day"}
+                </span>
+                <span className="font-semibold">
+                  {formatCents(quote.dueDayOfCents)}
+                </span>
+              </div>
+              <p className="pt-1.5 text-xs text-slate-500">
+                {junk
+                  ? "Deposit is credited toward your total. Disposal/dump fees are not included — they're confirmed with you before work starts. Final total confirmed after owner review of your job details."
+                  : "Labor only — you provide the truck. Deposit is credited toward your total. Final total is billed on actual time worked and confirmed after owner review."}
+              </p>
+            </div>
+          );
+        })()}
       <Button type="submit" size="lg" disabled={status === "submitting" || !quote}>
         {status === "submitting"
           ? "Sending…"

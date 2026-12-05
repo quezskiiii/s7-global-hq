@@ -35,7 +35,7 @@ export const SERVICES: ServiceInfo[] = [
       "Your Google Business Profile and Apple Maps listing, claimed, built, and verified for you — set up remotely, wherever your shop is.",
     detail:
       "For local shops nationwide that customers can't find — or find with the wrong hours, the wrong pin, or a competitor's name. The owner builds every listing by hand and handles verification start to finish.",
-    priceLabel: `From ${formatCents(MAPS_PRICES.basicTotal)}`,
+    priceLabel: `From ${formatCents(MAPS_PRICES.basicTotal)} one-time`,
     ctaLabel: "Start Maps Setup",
     ctaHref: "/intake",
     image: "/images/card-maps.jpg",
@@ -56,7 +56,7 @@ export const SERVICES: ServiceInfo[] = [
       "Labor-only moving help across Metro Atlanta: you rent the truck, our crew does the loading, unloading, and in-home placement.",
     detail:
       "Apartments, houses, storage units, load and unload jobs. Straight hourly crew rates, priced before you book, billed on actual time worked — the booking deposit comes off your total.",
-    priceLabel: "$50 reservation deposit",
+    priceLabel: "From $50/hr",
     ctaLabel: "Reserve My Crew — $50",
     ctaHref: "/book",
     image: "/images/card-moving.jpg",
@@ -98,7 +98,7 @@ export const SERVICES: ServiceInfo[] = [
       "Point at what needs to go — we lift it, load it, and haul it away. Garage, attic, and move-out cleanouts across Metro Atlanta.",
     detail:
       "Same crew rates as moving with a 2-hour minimum. Disposal and dump fees are confirmed with you before work starts — never buried in the quote.",
-    priceLabel: "$50 reservation deposit",
+    priceLabel: "From $50/hr",
     ctaLabel: "Get My Pickup",
     ctaHref: "/book?service=junk",
     image: "/images/card-junk.jpg",
