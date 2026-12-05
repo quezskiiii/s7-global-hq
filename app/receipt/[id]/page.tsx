@@ -141,7 +141,7 @@ export default async function ReceiptPage({
             </>
           ) : (
             <Row
-              label="Maps Care"
+              label="Maps Care Pro"
               value={`${formatCents(MAPS_PRICES.careMonthly)}/mo, month-to-month`}
             />
           )}

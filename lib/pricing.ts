@@ -25,8 +25,23 @@ export const MAPS_PRICES = {
   fullHalf: 12500,
   basicTotal: 15000,
   careMonthly: 9900,
-  careProMonthly: 15000,
 } as const;
+
+/**
+ * Maps Care Pro ($99/mo) — the SINGLE care plan. The old $99 Care /
+ * $150 Care Pro split was retired 2026-12-04 at Marquez's order:
+ * one plan, one price, everywhere. Exact monthly deliverables, shown
+ * to customers before purchase:
+ */
+export const CARE_DELIVERABLES: string[] = [
+  "Listing updates — hours, services, and details kept accurate",
+  "Review replies — every new Google review answered",
+  "Photo refreshes — new photos added monthly",
+  "Monthly Google posts — offers, updates, and announcements",
+  "Q&A seeding — common customer questions answered on your listing",
+  "Listing protection — wrong edits and competitor changes flagged",
+  "Priority changes — your updates jump the queue",
+];
 
 export interface MovingQuote {
   hourlyRateCents: number;
@@ -96,8 +111,9 @@ export function junkQuote(
  *   listing goes Live; at Live/Care the balance half is settled, so only an
  *   unpaid deposit could remain.
  * - Basic Listing ($150): due in full until Live.
- * - Care plans: monthly subscriptions — no setup balance.
+ * - Care Pro plan: monthly subscription — no setup balance.
  * - Moving: priced per job via movingQuote, no package balance.
+ * - Delivery: custom quote — no package balance.
  */
 export function mapsBalanceDue(
   pkg: MapsPackage,
@@ -114,9 +130,9 @@ export function mapsBalanceDue(
     case "basic":
       return settled ? 0 : MAPS_PRICES.basicTotal;
     case "care":
-    case "care-pro":
     case "moving":
     case "junk":
+    case "delivery":
       return 0;
   }
 }

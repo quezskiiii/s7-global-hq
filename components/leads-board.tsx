@@ -185,7 +185,7 @@ export function LeadsBoard({
                     </div>
                     <div className="flex gap-1">
                       <Badge variant="cyan">{serviceLabel(lead.service)}</Badge>
-                      <Badge variant={stage === "live" || stage === "care" ? "lime" : "default"}>
+                      <Badge variant={stage === "live" || stage === "care" ? "cyan" : "default"}>
                         {STAGE_LABELS[stage]}
                       </Badge>
                       {!lead.approved && (
@@ -210,14 +210,14 @@ export function LeadsBoard({
                     {lead.service === "moving" || lead.service === "junk" ? (
                       <span className="text-slate-400">
                         Estimate:{" "}
-                        <span className="font-semibold text-lime-300">
+                        <span className="font-semibold text-cyan-300">
                           {formatCents(lead.estimateCents)}
                         </span>
                       </span>
                     ) : (
                       <span className="text-slate-400">
                         Balance due:{" "}
-                        <span className="font-semibold text-lime-300">
+                        <span className="font-semibold text-cyan-300">
                           {formatCents(balance)}
                         </span>
                       </span>
@@ -225,7 +225,7 @@ export function LeadsBoard({
                     <label className="flex items-center gap-2 text-slate-300">
                       <input
                         type="checkbox"
-                        className="h-4 w-4 accent-lime-500"
+                        className="h-4 w-4 accent-cyan-500"
                         checked={lead.depositPaid}
                         onChange={(e) =>
                           void patch(lead, { depositPaid: e.target.checked })
@@ -268,7 +268,7 @@ export function LeadsBoard({
                       href={collection.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex w-fit items-center gap-2 rounded-lg bg-lime-500 px-3 py-2 text-sm font-bold text-slate-950 transition hover:bg-lime-400"
+                      className="flex w-fit items-center gap-2 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
                     >
                       <ExternalLink className="h-4 w-4" aria-hidden />
                       Collect {formatCents(collection.amountCents)} —{" "}
@@ -308,7 +308,7 @@ export function LeadsBoard({
 
       <section className="grid gap-3">
         <h2 className="flex items-center gap-2 text-xl font-bold">
-          <Truck className="h-5 w-5 text-lime-400" aria-hidden /> Crew jobs — moving &amp; junk pickups
+          <Truck className="h-5 w-5 text-cyan-400" aria-hidden /> Crew jobs — moving &amp; junk pickups
         </h2>
         {crewJobs.length === 0 ? (
           <EmptyState
@@ -325,7 +325,7 @@ export function LeadsBoard({
                 <span className="font-semibold">{job.name}</span>
                 <Badge>{serviceLabel(job.service)}</Badge>
                 <span className="text-slate-400">{job.phone}</span>
-                <span className="font-semibold text-lime-300">
+                <span className="font-semibold text-cyan-300">
                   {formatCents(job.estimateCents)}
                 </span>
                 <Badge>{STAGE_LABELS[asStage(job.stage)]}</Badge>

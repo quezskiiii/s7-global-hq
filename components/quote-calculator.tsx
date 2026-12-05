@@ -40,7 +40,7 @@ export function QuoteCalculator({ rates }: { rates: MovingRates }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Calculator className="h-5 w-5 text-lime-400" aria-hidden />
+          <Calculator className="h-5 w-5 text-cyan-400" aria-hidden />
           Crew quote calculator
         </CardTitle>
       </CardHeader>
@@ -58,7 +58,7 @@ export function QuoteCalculator({ rates }: { rates: MovingRates }) {
               onClick={() => setService(opt.value)}
               className={`rounded-lg border px-3 py-2 text-sm font-semibold transition ${
                 service === opt.value
-                  ? "border-lime-400 bg-lime-950 text-lime-200"
+                  ? "border-cyan-400 bg-cyan-950 text-cyan-200"
                   : "border-slate-700 text-slate-300 hover:border-slate-500"
               }`}
               aria-pressed={service === opt.value}
@@ -116,7 +116,7 @@ export function QuoteCalculator({ rates }: { rates: MovingRates }) {
               <span className="text-slate-400">
                 {junk ? "Due on pickup day" : "Due on move day"}
               </span>
-              <span className="font-bold text-lime-300">
+              <span className="font-bold text-cyan-300">
                 {formatCents(quote.dueDayOfCents)}
               </span>
             </div>

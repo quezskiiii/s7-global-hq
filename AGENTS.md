@@ -27,13 +27,19 @@ Rules for every agent (Muse, Cursor, human) working on this rebuild.
   (Marquez's order, milestone 4): support is 24/7 through the owner
   dashboard, and customers track orders from their own accounts.
 - Maps pricing: Full Setup $250 ($125 deposit / $125 when live); Basic Listing
-  $150 due when live; Maps Care $99/mo; Maps Care Pro $150/mo.
+  $150 due when live; Maps Care Pro $99/mo — the SINGLE care plan (the old
+  $99 Care / $150 Care Pro split was retired 2026-12-04 at Marquez's order;
+  never quote $150/mo for care, and never revive the second tier).
 - Moving is labor-only (customer provides the truck): 1 mover $50/hr,
   2 movers $85/hr, 3 movers $125/hr, $50 booking deposit.
 - Junk Removal is the third service line (added 2026-11-29): same crew
   rates and $50 deposit, 2-hour minimum, deposit collected through the
   moving deposit link. Disposal/dump fees are never in the quote —
   they are confirmed with the customer before work starts.
+- Delivery is the fourth service line (added 2026-12-04, Bold Modern
+  build): Metro Atlanta only, CUSTOM QUOTE by distance, items, and
+  requirements. No online price and no deposit until the customer
+  approves the quote (collectionFor returns null for delivery).
 - Client pipeline stages: Lead → Claimed → In Setup → Live → Care.
   Orders cannot advance past Lead until owner/team approval
   (`leads.approved`); team access is the Settings email allowlist,

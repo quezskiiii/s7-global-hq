@@ -105,7 +105,7 @@ export default async function AccountPage() {
                         · {PACKAGE_LABELS[pkg]}
                       </p>
                     </div>
-                    <Badge variant={status.pct >= 100 ? "lime" : "cyan"}>
+                    <Badge variant={status.pct >= 100 ? "cyan" : "cyan"}>
                       {status.label}
                     </Badge>
                   </div>
@@ -119,7 +119,7 @@ export default async function AccountPage() {
                       aria-label={status.label}
                     >
                       <div
-                        className="h-full rounded-full bg-lime-500 transition-all"
+                        className="h-full rounded-full bg-cyan-500 transition-all"
                         style={{ width: `${status.pct}%` }}
                       />
                     </div>
@@ -142,7 +142,7 @@ export default async function AccountPage() {
                     {lead.service === "moving" || lead.service === "junk" ? (
                       <span className="text-slate-300">
                         Estimate:{" "}
-                        <span className="font-semibold text-lime-300">
+                        <span className="font-semibold text-cyan-300">
                           {formatCents(lead.estimateCents)}
                         </span>{" "}
                         · Deposit {lead.depositPaid ? "paid" : "due"}
@@ -150,7 +150,7 @@ export default async function AccountPage() {
                     ) : (
                       <span className="text-slate-300">
                         Balance due:{" "}
-                        <span className="font-semibold text-lime-300">
+                        <span className="font-semibold text-cyan-300">
                           {formatCents(balance)}
                         </span>
                       </span>

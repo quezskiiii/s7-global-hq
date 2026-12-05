@@ -1,7 +1,27 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
+@theme {
+  /* Bold Modern palette: dark navy / slate / electric cyan (70/20/10).
+     Cyan is the ONLY accent — headlines accents, CTAs, prices, labels. */
+  --color-navy-950: #050c1d;
+  --color-navy-900: #081226;
+  --color-navy-850: #0a1730;
+  --color-navy-800: #0e1f3f;
+  --color-navy-700: #16305e;
+  --color-navy-600: #1f4179;
+}
+
 @layer base {
   body {
-    @apply bg-slate-950 text-slate-100 antialiased;
+    @apply bg-navy-950 text-slate-100 antialiased;
+  }
+  h1,
+  h2 {
+    font-family: var(--font-display);
   }
 }

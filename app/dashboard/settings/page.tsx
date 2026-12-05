@@ -42,8 +42,9 @@ export default async function SettingsPage() {
         <CardHeader>
           <CardTitle>Contact &amp; moving rates</CardTitle>
           <CardDescription>
-            Maps package prices are fixed by the service menu ($250 / $150 /
-            $99/mo / $150/mo) and are not edited here.
+            Maps package prices are fixed by the service menu ($250 Full
+            Setup / $150 Basic / $99/mo Maps Care Pro) and are not edited
+            here.
           </CardDescription>
         </CardHeader>
         <CardContent>

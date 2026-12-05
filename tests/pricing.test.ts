@@ -103,9 +103,10 @@ describe("mapsBalanceDue", () => {
     expect(mapsBalanceDue("basic", "care", false)).toBe(0);
   });
 
-  it("Care plans and moving jobs carry no package balance", () => {
+  it("Care plans, moving jobs, and delivery carry no package balance", () => {
     expect(mapsBalanceDue("care", "lead", false)).toBe(0);
-    expect(mapsBalanceDue("care-pro", "in-setup", false)).toBe(0);
+    expect(mapsBalanceDue("care", "in-setup", false)).toBe(0);
     expect(mapsBalanceDue("moving", "lead", false)).toBe(0);
+    expect(mapsBalanceDue("delivery", "lead", false)).toBe(0);
   });
 });

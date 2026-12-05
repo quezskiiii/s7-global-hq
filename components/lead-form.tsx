@@ -23,26 +23,28 @@ const SERVICE_INCLUDES: Record<LeadService, string> = {
   "maps-basic":
     "What's included: your core listing claimed and corrected on Google and Apple Maps — right name, pin, hours, and contact route. The $150 is due only when your listing goes live.",
   "maps-care":
-    "What's included: monthly listing updates, review replies, photo refreshes, and listing protection so your info stays right. Month-to-month — cancel anytime.",
-  "maps-care-pro":
-    "What's included: everything in Maps Care, plus monthly posts, Q&A seeding, and priority changes. Month-to-month — cancel anytime.",
+    "What's included: everything in one plan — monthly listing updates, review replies, photo refreshes, monthly Google posts, Q&A seeding, listing protection, and priority changes. Month-to-month — cancel anytime.",
   moving:
     "What's included: crew labor for loading, unloading, and in-home moves — furniture, appliances, storage units. You provide the truck; the $50 deposit comes off your total and you're billed on actual time worked.",
   junk: "What's included: we lift, load, and haul it away — furniture, appliances, mattresses, and cleanouts. 2-hour minimum; disposal fees are confirmed with you before work starts, never buried in the quote.",
+  delivery:
+    "What's included: pickup and drop-off across Metro Atlanta, priced by distance, items, and requirements. You get a custom quote first — nothing is charged until you approve it.",
 };
 
 export function LeadForm({
   links,
   movingDepositCents,
+  initialService = "maps-full",
 }: {
   links: PaymentLinks;
   movingDepositCents: number;
+  initialService?: LeadService;
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
-  const [service, setService] = useState<LeadService>("maps-full");
+  const [service, setService] = useState<LeadService>(initialService);
   const [submittedService, setSubmittedService] =
-    useState<LeadService>("maps-full");
+    useState<LeadService>(initialService);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
@@ -91,8 +93,8 @@ export function LeadForm({
       links,
     );
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-lime-800 bg-lime-950/40 p-8 text-center">
-        <CheckCircle2 className="h-10 w-10 text-lime-400" aria-hidden />
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-cyan-800 bg-cyan-950/40 p-8 text-center">
+        <CheckCircle2 className="h-10 w-10 text-cyan-400" aria-hidden />
         <p className="text-lg font-bold">Request received!</p>
         <p className="max-w-md text-sm text-slate-300">
           Thanks — Marquez will reach out shortly to confirm the details and
@@ -114,7 +116,7 @@ export function LeadForm({
           >
             <ExternalLink className="h-4 w-4" aria-hidden />
             {submittedService === "maps-care"
-              ? `Start Maps Care — ${formatCents(collection.amountCents)}/mo`
+              ? `${collection.label} — ${formatCents(collection.amountCents)}/mo`
               : `Pay your ${formatCents(collection.amountCents)} ${collection.label.toLowerCase()} now`}
           </a>
         )}
@@ -151,7 +153,7 @@ export function LeadForm({
         <Select
           id="lf-service"
           name="service"
-          defaultValue="maps-full"
+          defaultValue={initialService}
           onChange={(e) => {
             if (isService(e.target.value)) setService(e.target.value);
           }}
