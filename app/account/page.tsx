@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { EmptyState } from "@/components/states";
+import { InstallApp } from "@/components/install-app";
 import { auth } from "@/lib/auth";
 import { hasDashboardAccess } from "@/lib/access";
 import {
@@ -57,6 +58,7 @@ export default async function AccountPage() {
           the work moves.
         </p>
       </div>
+      <InstallApp variant="card" />
 
       {leads.length === 0 ? (
         <EmptyState

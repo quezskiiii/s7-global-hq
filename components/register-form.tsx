@@ -36,7 +36,7 @@ export function RegisterForm() {
             : "Could not create the account.";
         throw new Error(msg);
       }
-      router.push("/dashboard");
+      router.push("/get-app?welcome=1");
       router.refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create the account.");
