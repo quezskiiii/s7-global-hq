@@ -5,6 +5,7 @@ import { DiscordLink } from "@/components/discord-link";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { MAPS_PACKAGES, type ServiceInfo } from "@/lib/catalog";
+import { THIRD_PARTY_DISCLOSURE } from "@/lib/disclosure";
 import type { MovingRates } from "@/lib/pricing";
 import { cn, formatCents } from "@/lib/utils";
 
@@ -156,6 +157,14 @@ export function ServiceDetail({
                 </ul>
               </article>
             ))}
+          </div>
+          <div className="rounded-2xl border border-slate-800 bg-navy-900 p-6">
+            <h3 className="font-display text-lg font-extrabold uppercase tracking-tight text-slate-50">
+              How listing services work
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              {THIRD_PARTY_DISCLOSURE}
+            </p>
           </div>
         </section>
       )}
