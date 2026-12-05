@@ -34,9 +34,15 @@ describe("collectionFor", () => {
     expect(c?.url).toBe(LINKS.payBalanceUrl);
   });
 
-  it("full setup live with deposit paid collects nothing", () => {
+  it("full setup live with deposit paid still collects the $125 balance", () => {
+    const c = collectionFor(input({ stage: "live", depositPaid: true }), LINKS);
+    expect(c?.amountCents).toBe(12500);
+    expect(c?.url).toBe(LINKS.payBalanceUrl);
+  });
+
+  it("full setup collects nothing once the client reaches Care", () => {
     expect(
-      collectionFor(input({ stage: "live", depositPaid: true }), LINKS),
+      collectionFor(input({ stage: "care", depositPaid: true }), LINKS),
     ).toBeNull();
   });
 

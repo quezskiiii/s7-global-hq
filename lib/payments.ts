@@ -30,7 +30,6 @@ export function collectionFor(
   input: CollectionInput,
   links: PaymentLinks,
 ): Collection | null {
-  const settled = input.stage === "live" || input.stage === "care";
   // Delivery is custom-quote: nothing is collected online until the
   // customer approves their quote.
   if (
@@ -53,7 +52,9 @@ export function collectionFor(
       if (!input.depositPaid) {
         return link(links.payDepositUrl, "Setup deposit", MAPS_PRICES.fullHalf);
       }
-      if (!settled) {
+      // The $125 balance is due when the listing goes live, so the
+      // link stays available at Live; it closes only at Care.
+      if (input.stage !== "care") {
         return link(links.payBalanceUrl, "Setup balance", MAPS_PRICES.fullHalf);
       }
       return null;
