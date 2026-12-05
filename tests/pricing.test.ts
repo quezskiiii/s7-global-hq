@@ -87,19 +87,19 @@ describe("mapsBalanceDue", () => {
     expect(mapsBalanceDue("full", "in-setup", true)).toBe(12500);
   });
 
-  it("Full Setup is settled at Live/Care when the deposit was paid", () => {
-    expect(mapsBalanceDue("full", "live", true)).toBe(0);
+  it("Full Setup still owes the $125 balance at Live once the deposit is paid", () => {
+    expect(mapsBalanceDue("full", "live", true)).toBe(12500);
     expect(mapsBalanceDue("full", "care", true)).toBe(0);
   });
 
-  it("Full Setup at Live still owes an unpaid deposit", () => {
-    expect(mapsBalanceDue("full", "live", false)).toBe(12500);
+  it("Full Setup at Live with no deposit paid owes deposit + balance", () => {
+    expect(mapsBalanceDue("full", "live", false)).toBe(25000);
   });
 
-  it("Basic Listing owes the full $150 until live, then nothing", () => {
+  it("Basic Listing owes the full $150 until Care — it comes due at Live", () => {
     expect(mapsBalanceDue("basic", "lead", false)).toBe(15000);
     expect(mapsBalanceDue("basic", "in-setup", false)).toBe(15000);
-    expect(mapsBalanceDue("basic", "live", false)).toBe(0);
+    expect(mapsBalanceDue("basic", "live", false)).toBe(15000);
     expect(mapsBalanceDue("basic", "care", false)).toBe(0);
   });
 

@@ -120,7 +120,11 @@ export function mapsBalanceDue(
   stage: LeadStage,
   depositPaid: boolean,
 ): number {
-  const settled = stage === "live" || stage === "care";
+  // "Live" is when the balance comes DUE ($125 when live / $150 due
+  // when live) — it is not settled until the client moves to Care,
+  // the pipeline's close-out stage. Before this fix, reaching Live
+  // zeroed the balance: no pay link and $0 due with money still owed.
+  const settled = stage === "care";
   switch (pkg) {
     case "full": {
       const depositOwed = depositPaid ? 0 : MAPS_PRICES.fullHalf;
