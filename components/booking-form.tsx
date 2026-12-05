@@ -86,8 +86,8 @@ export function BookingForm({
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-lime-800 bg-lime-950/40 p-8 text-center">
-        <CheckCircle2 className="h-10 w-10 text-lime-400" aria-hidden />
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-cyan-800 bg-cyan-950/40 p-8 text-center">
+        <CheckCircle2 className="h-10 w-10 text-cyan-400" aria-hidden />
         <p className="text-lg font-bold">Booking request received!</p>
         <p className="max-w-md text-sm text-slate-300">
           This is a request, not a confirmed reservation — Marquez reviews it
@@ -134,7 +134,7 @@ export function BookingForm({
               onClick={() => setService(opt.value)}
               className={`rounded-lg border px-3 py-2.5 text-sm font-semibold transition ${
                 service === opt.value
-                  ? "border-lime-400 bg-lime-950 text-lime-200"
+                  ? "border-cyan-400 bg-cyan-950 text-cyan-200"
                   : "border-slate-700 text-slate-300 hover:border-slate-500"
               }`}
               aria-pressed={service === opt.value}
@@ -229,7 +229,7 @@ export function BookingForm({
       {quote && (
         <p className="rounded-lg bg-slate-950 p-3 text-sm text-slate-300">
           Estimated labor:{" "}
-          <span className="font-bold text-lime-300">{formatCents(quote.totalCents)}</span>{" "}
+          <span className="font-bold text-cyan-300">{formatCents(quote.totalCents)}</span>{" "}
           — {formatCents(quote.depositCents)} deposit to book,{" "}
           {formatCents(quote.dueDayOfCents)} due on the day.{" "}
           {junk

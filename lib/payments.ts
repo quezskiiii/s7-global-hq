@@ -31,6 +31,14 @@ export function collectionFor(
   links: PaymentLinks,
 ): Collection | null {
   const settled = input.stage === "live" || input.stage === "care";
+  // Delivery is custom-quote: nothing is collected online until the
+  // customer approves their quote.
+  if (
+    input.service === "delivery" ||
+    input.pkg === "delivery"
+  ) {
+    return null;
+  }
   if (
     input.service === "moving" ||
     input.service === "junk" ||
@@ -56,11 +64,9 @@ export function collectionFor(
       if (input.stage !== "in-setup" && input.stage !== "live") return null;
       return link(links.payBasicUrl, "Basic Listing (due when live)", MAPS_PRICES.basicTotal);
     case "care":
+      // Maps Care Pro — the single care plan at $99/mo (the old $150/mo
+      // tier was retired 2026-12-04). The $99 link IS the Care Pro link.
       if (input.stage === "care") return null;
-      return link(links.payCareUrl, "Start Maps Care", MAPS_PRICES.careMonthly);
-    case "care-pro":
-      // No Care Pro payment link exists yet — never point a Pro customer
-      // at the $99 link.
-      return null;
+      return link(links.payCareUrl, "Start Maps Care Pro", MAPS_PRICES.careMonthly);
   }
 }

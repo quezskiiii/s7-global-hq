@@ -69,7 +69,7 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
     <form onSubmit={onSubmit} className="grid max-w-xl gap-4">
       {error && <ErrorState message={error} />}
       {saved && (
-        <p className="flex items-center gap-2 rounded-lg border border-lime-800 bg-lime-950/40 p-3 text-sm text-lime-200">
+        <p className="flex items-center gap-2 rounded-lg border border-cyan-800 bg-cyan-950/40 p-3 text-sm text-cyan-200">
           <CheckCircle2 className="h-4 w-4" aria-hidden /> Settings saved — the
           public quote calculator and booking form now use these numbers.
         </p>
@@ -117,7 +117,7 @@ export function SettingsForm({ initial }: { initial: BusinessSettings }) {
           <Input id="sf-pay-basic" type="url" placeholder="https://buy.stripe.com/…" value={payBasicUrl} onChange={(e) => setPayBasicUrl(e.target.value)} />
         </div>
         <div className="grid gap-2">
-          <Label htmlFor="sf-pay-care">Maps Care — $99/mo subscription</Label>
+          <Label htmlFor="sf-pay-care">Maps Care Pro — $99/mo subscription</Label>
           <Input id="sf-pay-care" type="url" placeholder="https://buy.stripe.com/…" value={payCareUrl} onChange={(e) => setPayCareUrl(e.target.value)} />
         </div>
         <div className="grid gap-2">

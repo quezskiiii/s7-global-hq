@@ -3,9 +3,9 @@
 
 export type LeadStage = "lead" | "claimed" | "in-setup" | "live" | "care";
 
-export type LeadService = "maps-full" | "maps-basic" | "maps-care" | "maps-care-pro" | "moving" | "junk";
+export type LeadService = "maps-full" | "maps-basic" | "maps-care" | "moving" | "junk" | "delivery";
 
-export type MapsPackage = "full" | "basic" | "care" | "care-pro" | "moving" | "junk";
+export type MapsPackage = "full" | "basic" | "care" | "moving" | "junk" | "delivery";
 
 export const STAGES: LeadStage[] = ["lead", "claimed", "in-setup", "live", "care"];
 
@@ -20,34 +20,37 @@ export const STAGE_LABELS: Record<LeadStage, string> = {
 export const SERVICE_LABELS: Record<LeadService, string> = {
   "maps-full": "Maps Full Setup",
   "maps-basic": "Maps Basic Listing",
-  "maps-care": "Maps Care",
-  "maps-care-pro": "Maps Care Pro",
+  "maps-care": "Maps Care Pro",
   moving: "Moving (labor only)",
   junk: "Junk Removal",
+  delivery: "Delivery — Metro Atlanta",
 };
 
 export const PACKAGE_LABELS: Record<MapsPackage, string> = {
   full: "Full Setup $250",
   basic: "Basic Listing $150",
-  care: "Maps Care $99/mo",
-  "care-pro": "Maps Care Pro $150/mo",
+  care: "Maps Care Pro $99/mo",
   moving: "Moving",
   junk: "Junk Removal",
+  delivery: "Delivery (custom quote)",
 };
 
 export function isStage(value: string): value is LeadStage {
   return (STAGES as string[]).includes(value);
 }
 
-const PACKAGES: MapsPackage[] = ["full", "basic", "care", "care-pro", "moving", "junk"];
+const PACKAGES: MapsPackage[] = ["full", "basic", "care", "moving", "junk", "delivery"];
 
 /** Coerce a DB string to a known stage (defaults to "lead"). */
 export function toStage(value: string): LeadStage {
   return isStage(value) ? value : "lead";
 }
 
-/** Coerce a DB string to a known package (defaults to "full"). */
+/** Coerce a DB string to a known package (defaults to "full").
+ * Legacy "care-pro" rows (the retired $150/mo tier) coerce to "care" —
+ * Care Pro is the single $99/mo plan since 2026-12-04. */
 export function toPackage(value: string): MapsPackage {
+  if (value === "care-pro") return "care";
   return (PACKAGES as string[]).includes(value)
     ? (value as MapsPackage)
     : "full";
@@ -65,12 +68,12 @@ export function packageForService(service: LeadService): MapsPackage {
       return "basic";
     case "maps-care":
       return "care";
-    case "maps-care-pro":
-      return "care-pro";
     case "moving":
       return "moving";
     case "junk":
       return "junk";
+    case "delivery":
+      return "delivery";
   }
 }
 
@@ -136,7 +139,10 @@ export function customerStatus(input: {
   approved: boolean;
   service: string;
 }): CustomerStatus {
-  const labor = input.service === "moving" || input.service === "junk";
+  const labor =
+    input.service === "moving" ||
+    input.service === "junk" ||
+    input.service === "delivery";
   switch (input.stage) {
     case "lead":
       return input.approved
@@ -153,6 +159,6 @@ export function customerStatus(input: {
         ? { label: "Completed", pct: 100 }
         : { label: "Live — your listing is up", pct: 100 };
     case "care":
-      return { label: "Active — Maps Care", pct: 100 };
+      return { label: "Active — Maps Care Pro", pct: 100 };
   }
 }

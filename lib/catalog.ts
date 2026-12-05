@@ -1,0 +1,230 @@
+import { CARE_DELIVERABLES, MAPS_PRICES } from "./pricing";
+import { formatCents } from "./utils";
+
+/**
+ * Central public catalog — the ONE place public-facing service copy,
+ * coverage, and Maps prices are defined (Bold Modern build, step 2/7).
+ * Numbers come from MAPS_PRICES in lib/pricing.ts so they can never
+ * drift between pages. Crew rates live in owner settings and are
+ * passed into components at render time.
+ */
+
+export type Division = "maps" | "local";
+
+export interface ServiceInfo {
+  slug: "maps" | "moving" | "delivery" | "junk";
+  name: string;
+  division: Division;
+  coverage: "NATIONWIDE" | "METRO ATLANTA";
+  blurb: string;
+  detail: string;
+  priceLabel: string;
+  ctaLabel: string;
+  ctaHref: string;
+  image: string;
+  includes: string[];
+}
+
+export const SERVICES: ServiceInfo[] = [
+  {
+    slug: "maps",
+    name: "Maps Setup",
+    division: "maps",
+    coverage: "NATIONWIDE",
+    blurb:
+      "Your Google Business Profile and Apple Maps listing, claimed, built, and verified for you — set up remotely, wherever your shop is.",
+    detail:
+      "For local shops nationwide that customers can't find — or find with the wrong hours, the wrong pin, or a competitor's name. The owner builds every listing by hand and handles verification start to finish.",
+    priceLabel: `From ${formatCents(MAPS_PRICES.basicTotal)}`,
+    ctaLabel: "Start Maps Setup",
+    ctaHref: "/intake",
+    image: "/images/card-maps.jpg",
+    includes: [
+      "Google Business Profile claimed, built, and verified",
+      "Apple Maps listing to match",
+      "Categories, services, photos, and hours done for you",
+      "Verification handled start to finish",
+      "Care Pro keeps it accurate month after month",
+    ],
+  },
+  {
+    slug: "moving",
+    name: "Moving",
+    division: "local",
+    coverage: "METRO ATLANTA",
+    blurb:
+      "Labor-only moving help across Metro Atlanta: you rent the truck, our crew does the loading, unloading, and in-home placement.",
+    detail:
+      "Apartments, houses, storage units, load and unload jobs. Straight hourly crew rates, priced before you book, billed on actual time worked — the booking deposit comes off your total.",
+    priceLabel: "$50 reservation deposit",
+    ctaLabel: "Reserve My Crew — $50",
+    ctaHref: "/book",
+    image: "/images/card-moving.jpg",
+    includes: [
+      "Loading, unloading, and in-home placement",
+      "Furniture, appliances, and storage units",
+      "1, 2, or 3 movers — priced before you book",
+      "$50 deposit locks your date and comes off your total",
+      "You provide the truck — we bring the muscle",
+    ],
+  },
+  {
+    slug: "delivery",
+    name: "Delivery",
+    division: "local",
+    coverage: "METRO ATLANTA",
+    blurb:
+      "Pickup and drop-off across Metro Atlanta — furniture, appliances, marketplace buys, and single big items, priced by quote.",
+    detail:
+      "Delivery is priced by distance, items, and requirements, so every job gets a custom quote first. Nothing is charged until you approve the quote — no online price, no surprises.",
+    priceLabel: "Custom Quote",
+    ctaLabel: "Request Delivery",
+    ctaHref: "/intake?service=delivery",
+    image: "/images/card-delivery.jpg",
+    includes: [
+      "Pickup and drop-off anywhere in Metro Atlanta",
+      "Furniture, appliances, and marketplace purchases",
+      "Custom quote by distance, items, and requirements",
+      "No charge until you approve the quote",
+      "Same-day scheduling when the crew has room",
+    ],
+  },
+  {
+    slug: "junk",
+    name: "Junk Removal",
+    division: "local",
+    coverage: "METRO ATLANTA",
+    blurb:
+      "Point at what needs to go — we lift it, load it, and haul it away. Garage, attic, and move-out cleanouts across Metro Atlanta.",
+    detail:
+      "Same crew rates as moving with a 2-hour minimum. Disposal and dump fees are confirmed with you before work starts — never buried in the quote.",
+    priceLabel: "$50 reservation deposit",
+    ctaLabel: "Get My Pickup",
+    ctaHref: "/book?service=junk",
+    image: "/images/card-junk.jpg",
+    includes: [
+      "Lifting, loading, and hauling away — we take it from where it sits",
+      "Furniture, appliances, mattresses, and cleanouts",
+      "Same crew rates as moving, 2-hour minimum",
+      "$50 deposit locks your pickup",
+      "Disposal fees confirmed with you before work starts",
+    ],
+  },
+];
+
+export function serviceBySlug(slug: string): ServiceInfo | undefined {
+  return SERVICES.find((s) => s.slug === slug);
+}
+
+export interface MapsPackageInfo {
+  name: string;
+  price: string;
+  note: string;
+  featured?: boolean;
+  features: string[];
+}
+
+export const MAPS_PACKAGES: MapsPackageInfo[] = [
+  {
+    name: "Basic Listing",
+    price: formatCents(MAPS_PRICES.basicTotal),
+    note: "One-time · due when your listing goes live",
+    features: [
+      "Core listing claimed and corrected on Google + Apple Maps",
+      "Right name, pin, hours, and contact route",
+      "Nothing to pay until your listing is live",
+    ],
+  },
+  {
+    name: "Full Maps Setup",
+    price: formatCents(MAPS_PRICES.fullTotal),
+    note: `Pay ${formatCents(MAPS_PRICES.fullHalf)} to start. Remaining ${formatCents(MAPS_PRICES.fullHalf)} when live.`,
+    featured: true,
+    features: [
+      "Google Business Profile + Apple Maps built for you",
+      "Categories, services, photos, and hours done for you",
+      "Verification handled start to finish",
+      "Set up remotely — any US city",
+    ],
+  },
+  {
+    name: "Maps Care Pro",
+    price: `${formatCents(MAPS_PRICES.careMonthly)}/mo`,
+    note: "Ongoing care · month-to-month, cancel anytime",
+    features: CARE_DELIVERABLES,
+  },
+];
+
+export const HOW_STEPS = [
+  {
+    title: "Select service",
+    body: "Pick Maps Setup (nationwide) or a local Metro Atlanta service — moving, delivery, or junk removal.",
+  },
+  {
+    title: "Submit details",
+    body: "Two minutes on the form. Your request lands directly with the owner — no call centers, no phone tag.",
+  },
+  {
+    title: "Confirm and complete",
+    body: "The owner approves every order, you pay securely through Stripe, and you track the whole job from your account.",
+  },
+];
+
+export const WHY_POINTS = [
+  {
+    title: "Clear pricing",
+    body: "Every price is on this page before you book. Deposits are credited toward your final price — never an extra fee.",
+  },
+  {
+    title: "Secure payments",
+    body: "Payments run through Stripe. S7 never sees or stores your card number.",
+  },
+  {
+    title: "Direct communication",
+    body: "One person — Marquez, the owner — approves and runs every job. Support is 24/7 through your account.",
+  },
+  {
+    title: "Defined coverage",
+    body: "Maps Setup is nationwide and remote. Moving, delivery, and junk removal are Metro Atlanta only — no guessing.",
+  },
+];
+
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+export const FAQS: FaqItem[] = [
+  {
+    q: "How much does Maps Setup cost?",
+    a: `Full Maps Setup is ${formatCents(MAPS_PRICES.fullTotal)} — ${formatCents(MAPS_PRICES.fullHalf)} to start and ${formatCents(MAPS_PRICES.fullHalf)} when your listing goes live. Basic Listing is ${formatCents(MAPS_PRICES.basicTotal)}, due only when live. Maps Care Pro, the ongoing care plan, is ${formatCents(MAPS_PRICES.careMonthly)}/mo, month-to-month.`,
+  },
+  {
+    q: "Is Maps Setup really available in my city?",
+    a: "Yes — Maps Setup is nationwide and done remotely. If your shop is anywhere in the US, the setup works the same way. Moving, delivery, and junk removal are Metro Atlanta only.",
+  },
+  {
+    q: "What does the deposit cover?",
+    a: "Deposits lock your spot and are credited toward your approved final price — a deposit is never an extra fee on top. Moving and junk removal reserve with $50; Full Maps Setup starts with $125.",
+  },
+  {
+    q: "How does booking work?",
+    a: "Pick your service, submit the two-minute form, and the owner personally approves your order. You pay securely through Stripe and track everything from your account — status, balance, and receipts in one place.",
+  },
+  {
+    q: "How long until my listing is verified?",
+    a: "Listings are set up and verified by hand. Timelines depend on Google and Apple review — most verifications clear within a few business days, and you can watch the status from your account the whole time.",
+  },
+  {
+    q: "Do you provide the truck for moves?",
+    a: "Moving is labor-only: you rent the truck, our crew does the loading, unloading, and in-home placement. That keeps your price to straight hourly labor — no truck markup.",
+  },
+  {
+    q: "How is delivery priced?",
+    a: "Delivery is a custom quote based on distance, items, and requirements. Send the details and you get a quote first — nothing is charged until you approve it.",
+  },
+  {
+    q: "Can I cancel a care plan?",
+    a: "Anytime. Maps Care Pro is month-to-month with no contract — cancel and it simply stops at the end of the month.",
+  },
+];

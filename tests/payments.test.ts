@@ -57,9 +57,17 @@ describe("collectionFor", () => {
     expect(collectionFor(input({ ...base, stage: "care" }), LINKS)).toBeNull();
   });
 
-  it("care-pro never points at the $99 link", () => {
+  it("Care Pro is the single $99/mo care plan and uses the care link", () => {
+    const base = { service: "maps-care", pkg: "care" as const };
+    const c = collectionFor(input({ ...base, stage: "lead" }), LINKS);
+    expect(c?.label).toBe("Start Maps Care Pro");
+    expect(c?.amountCents).toBe(9900);
+    expect(c?.url).toBe(LINKS.payCareUrl);
+  });
+
+  it("delivery collects nothing online — it is custom-quote", () => {
     expect(
-      collectionFor(input({ service: "maps-care", pkg: "care-pro" }), LINKS),
+      collectionFor(input({ service: "delivery", pkg: "delivery" }), LINKS),
     ).toBeNull();
   });
 

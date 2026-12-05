@@ -6,6 +6,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { BookingForm } from "@/components/booking-form";
+import { ProgressSteps } from "@/components/progress-steps";
 import { getSettings } from "@/lib/settings";
 import { formatCents } from "@/lib/utils";
 
@@ -40,6 +41,7 @@ export default async function BookPage({
           before work starts.
         </p>
       </div>
+      <ProgressSteps active={1} />
       <Card>
         <CardHeader>
           <CardTitle>Booking request</CardTitle>
