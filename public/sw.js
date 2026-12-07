@@ -4,7 +4,7 @@
  * bookings, payments, and auth always hit the network live. */
 const CACHE = "s7-static-v1";
 const STATIC_PREFIXES = ["/_next/static/", "/images/", "/icons/"];
-const STATIC_FILES = ["/logo.svg", "/global-logo.svg", "/manifest.webmanifest"];
+const STATIC_FILES = ["/logo.png", "/global-logo.png", "/manifest.webmanifest"];
 
 self.addEventListener("install", () => {
   self.skipWaiting();
