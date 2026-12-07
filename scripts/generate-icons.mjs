@@ -1,12 +1,12 @@
 import { mkdir } from "node:fs/promises";
 import sharp from "sharp";
 
-/** Rasterize the S7 logo (public/logo.svg) into PWA icon PNGs.
+/** Rasterize the S7 logo (public/logo.png) into PWA icon PNGs.
  * Run: node scripts/generate-icons.mjs */
 const NAVY = { r: 5, g: 12, b: 29, alpha: 1 }; // Bold Modern navy-950 #050C1D
 const out = new URL("../public/icons/", import.meta.url);
 await mkdir(out, { recursive: true });
-const logo = new URL("../public/logo.svg", import.meta.url).pathname;
+const logo = new URL("../public/logo.png", import.meta.url).pathname;
 
 async function plain(size, name) {
   await sharp(logo, { density: 300 })

@@ -30,7 +30,7 @@ export async function Navbar() {
             className="flex items-center gap-2 font-display font-extrabold uppercase tracking-tight"
           >
             <Image
-              src="/logo.svg"
+              src="/logo.png"
               alt="S7 Maps & Moving logo"
               width={36}
               height={36}

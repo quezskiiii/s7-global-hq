@@ -74,7 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 S7 <span className="text-cyan-400">Maps</span> &amp; Moving
               </p>
               <Image
-                src="/global-logo.svg"
+                src="/global-logo.png"
                 alt="S7 Global logo"
                 width={44}
                 height={44}
