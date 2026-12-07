@@ -29,7 +29,7 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
             className={cn(
               "grid content-start gap-3 rounded-2xl border bg-navy-900 p-6",
               pkg.featured
-                ? "border-cyan-500/60 shadow-[0_0_0_1px_rgba(34,211,238,0.25)]"
+                ? "border-gold-500/60 shadow-[0_0_0_1px_rgba(251,191,36,0.25)]"
                 : "border-slate-800",
             )}
           >
@@ -38,12 +38,12 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
                 {pkg.name}
               </h3>
               {pkg.featured && (
-                <span className="rounded-full bg-cyan-500 px-2.5 py-0.5 text-xs font-extrabold uppercase text-slate-950">
+                <span className="rounded-full bg-gold-400 px-2.5 py-0.5 text-xs font-extrabold uppercase text-slate-950">
                   Featured
                 </span>
               )}
             </div>
-            <p className="font-display text-4xl font-extrabold text-cyan-300">
+            <p className="font-display text-4xl font-extrabold text-gold-400">
               {pkg.price}
             </p>
             <p className="text-sm font-semibold text-slate-300">{pkg.note}</p>

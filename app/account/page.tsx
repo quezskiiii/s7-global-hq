@@ -144,7 +144,7 @@ export default async function AccountPage() {
                     {lead.service === "moving" || lead.service === "junk" ? (
                       <span className="text-slate-300">
                         Estimate:{" "}
-                        <span className="font-semibold text-cyan-300">
+                        <span className="font-semibold text-gold-400">
                           {formatCents(lead.estimateCents)}
                         </span>{" "}
                         · Deposit {lead.depositPaid ? "paid" : "due"}
@@ -152,7 +152,7 @@ export default async function AccountPage() {
                     ) : (
                       <span className="text-slate-300">
                         Balance due:{" "}
-                        <span className="font-semibold text-cyan-300">
+                        <span className="font-semibold text-gold-400">
                           {formatCents(balance)}
                         </span>
                       </span>

@@ -19,7 +19,7 @@ export function Hero() {
           S7 Maps &amp; Moving | Atlanta based · Nationwide reach
         </p>
         <h1 className="text-[42px] font-extrabold uppercase leading-[1.05] tracking-tight text-slate-50 sm:text-6xl xl:text-[76px]">
-          Get found. <span className="text-cyan-400">Get booked.</span>
+          Get found. <span className="text-gold-400">Get booked.</span>
           <br />
           Get moved.
         </h1>

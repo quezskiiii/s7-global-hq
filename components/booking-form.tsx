@@ -276,7 +276,7 @@ export function BookingForm({
               </div>
               <div className="flex justify-between border-t border-slate-800 pt-2">
                 <span className="text-slate-400">Estimated labor total</span>
-                <span className="font-bold text-cyan-300">
+                <span className="font-bold text-gold-400">
                   {formatCents(quote.totalCents)}
                 </span>
               </div>

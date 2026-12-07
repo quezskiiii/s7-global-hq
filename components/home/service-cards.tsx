@@ -40,7 +40,7 @@ export function ServiceCards() {
               </div>
               <p className="text-sm text-slate-300">{service.blurb}</p>
               <div className="mt-1 flex items-center justify-between gap-3">
-                <span className="text-lg font-extrabold text-cyan-300">
+                <span className="text-lg font-extrabold text-gold-400">
                   {service.priceLabel}
                 </span>
                 <Link

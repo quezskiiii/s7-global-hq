@@ -6,14 +6,30 @@
 }
 
 @theme {
-  /* Bold Modern palette: dark navy / slate / electric cyan (70/20/10).
-     Cyan is the ONLY accent — headlines accents, CTAs, prices, labels. */
+  /* Palette matched to the Emerald Orbit logo (2026-12-06): deep navy base,
+     emerald as the primary accent, gold reserved for prices, the headline
+     accent, the announcement bar, and highlight pills.
+     The cyan scale is remapped to emerald so every existing accent utility
+     (buttons, labels, icons, badges, focus rings) renders emerald. */
   --color-navy-950: #050c1d;
   --color-navy-900: #081226;
   --color-navy-850: #0a1730;
   --color-navy-800: #0e1f3f;
   --color-navy-700: #16305e;
   --color-navy-600: #1f4179;
+  --color-cyan-100: #d1fae5;
+  --color-cyan-200: #a7f3d0;
+  --color-cyan-300: #6ee7b7;
+  --color-cyan-400: #34d399;
+  --color-cyan-500: #10b981;
+  --color-cyan-600: #059669;
+  --color-cyan-700: #047857;
+  --color-cyan-800: #065f46;
+  --color-cyan-900: #064e3b;
+  --color-cyan-950: #022c22;
+  --color-gold-300: #fcd34d;
+  --color-gold-400: #fbbf24;
+  --color-gold-500: #f59e0b;
 }
 
 @layer base {

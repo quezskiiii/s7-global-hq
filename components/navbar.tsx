@@ -19,7 +19,7 @@ export async function Navbar() {
   const owner = isOwner(user);
   return (
     <header className="sticky top-0 z-40">
-      <div className="bg-cyan-500 px-4 py-2 text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-950 sm:text-xs">
+      <div className="bg-gold-400 px-4 py-2 text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-950 sm:text-xs">
         Now booking — Maps setup nationwide&nbsp;|&nbsp;Local services in
         Metro Atlanta
       </div>
