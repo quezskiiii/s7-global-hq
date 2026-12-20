@@ -1,12 +1,10 @@
-import { DivisionPanels, Hero } from "@/components/home/hero";
+import { Hero } from "@/components/home/hero";
 import { PricingSection } from "@/components/home/pricing-section";
 import {
   FaqPreview,
   PropertyManagersCta,
   FinalCta,
   HowItWorks,
-  Proof,
-  WhyS7,
 } from "@/components/home/sections";
 import { ServiceCards } from "@/components/home/service-cards";
 import { getSettings } from "@/lib/settings";
@@ -23,14 +21,11 @@ export default async function HomePage() {
   };
 
   return (
-    <div className="grid gap-16">
+    <div className="grid gap-14">
       <Hero />
-      <DivisionPanels />
-      <ServiceCards />
-      <PricingSection rates={rates} />
       <HowItWorks />
-      <WhyS7 />
-      <Proof />
+      <PricingSection rates={rates} />
+      <ServiceCards />
       <PropertyManagersCta />
       <FaqPreview />
       <FinalCta />
