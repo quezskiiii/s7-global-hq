@@ -22,11 +22,23 @@ export const metadata: Metadata = {
   description:
     "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. An S7 Global business.",
   icons: {
-    icon: [
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
-    ],
-    apple: "/icons/apple-touch-icon.png",
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
+    apple: "/logo.svg",
+  },
+  metadataBase: new URL("https://s7-maps-moving.vercel.app"),
+  openGraph: {
+    title: "S7 Junk Removal & Cleanouts — South Atlanta",
+    description:
+      "Send photos, get a flat quote. Junk removal and cleanouts across South Atlanta — deposit only after you approve your quote.",
+    url: "https://s7-maps-moving.vercel.app",
+    siteName: "S7 Maps & Moving",
+    type: "website",
+  },
+  twitter: {
+    card: "summary",
+    title: "S7 Junk Removal & Cleanouts — South Atlanta",
+    description:
+      "Send photos, get a flat quote. Deposit only after you approve.",
   },
   appleWebApp: {
     capable: true,
