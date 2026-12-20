@@ -6,6 +6,10 @@ import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 import { notifyNewLead } from "@/lib/notify";
 import { AUTHORIZATION_LOG_LINE, isMapsService } from "@/lib/disclosure";
+import { isCoreServiceZip, normalizeZip } from "@/lib/service-area";
+import { MAX_PHOTOS } from "@/lib/photo-rules";
+import { issueUploadToken } from "@/lib/upload-token";
+import { clientKey, rateLimited } from "@/lib/rate-limit";
 
 const intakeSchema = z.object({
   kind: z.literal("intake"),
@@ -35,12 +39,23 @@ const bookingSchema = z.object({
   crew: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   hours: z.number().positive("Hours must be positive."),
   addresses: z.string().trim().min(1, "Tell us the address and items."),
+  zip: z
+    .string()
+    .trim()
+    .refine((v) => normalizeZip(v) !== null, "Enter a valid 5-digit ZIP code."),
+  photoCount: z.number().int().min(0).max(MAX_PHOTOS).default(0),
   message: z.string().trim().default(""),
 });
 
 const bodySchema = z.discriminatedUnion("kind", [intakeSchema, bookingSchema]);
 
 export async function POST(req: Request): Promise<NextResponse> {
+  if (rateLimited(clientKey(req, "lead"), 10)) {
+    return NextResponse.json(
+      { error: "Too many requests — wait a few minutes and try again." },
+      { status: 429 },
+    );
+  }
   let json: unknown;
   try {
     json = await req.json();
@@ -93,8 +108,12 @@ export async function POST(req: Request): Promise<NextResponse> {
       : movingQuote(d.crew as CrewSize, d.hours, settings);
     const crewWord =
       d.crew === 1 ? (junk ? "person" : "mover") : junk ? "people" : "movers";
+    const zip = normalizeZip(d.zip) ?? "";
+    const outOfArea = !isCoreServiceZip(zip);
     const message = [
       `${junk ? "Pickup" : "Move"} date: ${d.date}`,
+      `ZIP: ${zip}${outOfArea ? " — OUTSIDE core South Atlanta area (confirm availability/travel fee)" : ""}`,
+      d.photoCount > 0 ? `Photos: ${d.photoCount} attached to this request` : "",
       `Crew: ${d.crew} ${crewWord}, ~${d.hours} hrs${junk ? " (2-hr minimum)" : ""}`,
       `${junk ? "Pickup address/items" : "Addresses/notes"}: ${d.addresses}`,
       junk
@@ -115,10 +134,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       package: junk ? "junk" : "moving",
       depositPaid: false,
       estimateCents: quote.totalCents,
+      zip,
+      outOfArea,
     });
     await notifyNewLead(lead);
     return NextResponse.json(
-      { ok: true, id: lead.id, ref: orderRef(lead.id), estimateCents: quote.totalCents },
+      {
+        ok: true,
+        id: lead.id,
+        ref: orderRef(lead.id),
+        estimateCents: quote.totalCents,
+        outOfArea,
+        uploadToken: issueUploadToken(lead.id),
+      },
       { status: 201 },
     );
   } catch {

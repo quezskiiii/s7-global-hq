@@ -27,6 +27,28 @@ export const leads = sqliteTable("leads", {
   /** Owner approval gate: no order advances past "lead" until approved. */
   approved: integer("approved", { mode: "boolean" }).notNull().default(false),
   estimateCents: integer("estimate_cents").notNull().default(0),
+  /** Pickup ZIP for junk/moving bookings ("" for Maps intake). */
+  zip: text("zip").notNull().default(""),
+  /** True when the ZIP is outside the core South Atlanta service area. */
+  outOfArea: integer("out_of_area", { mode: "boolean" })
+    .notNull()
+    .default(false),
+  createdAt: integer("created_at").notNull(),
+});
+
+/**
+ * Customer photos attached to a booking lead, stored base64 in the DB
+ * (no object store configured yet). Never served publicly — only via
+ * the dashboard-authenticated /api/photos/[id] route. Migrate to
+ * Vercel Blob/S3 later by swapping dataBase64 for a storage key.
+ */
+export const leadPhotos = sqliteTable("lead_photos", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  leadId: integer("lead_id").notNull(),
+  filename: text("filename").notNull().default(""),
+  contentType: text("content_type").notNull(),
+  sizeBytes: integer("size_bytes").notNull(),
+  dataBase64: text("data_base64").notNull(),
   createdAt: integer("created_at").notNull(),
 });
 
@@ -55,5 +77,6 @@ export const communityMessages = sqliteTable("community_messages", {
 export type User = typeof users.$inferSelect;
 export type Lead = typeof leads.$inferSelect;
 export type NewLead = typeof leads.$inferInsert;
+export type LeadPhoto = typeof leadPhotos.$inferSelect;
 export type TeamMember = typeof teamMembers.$inferSelect;
 export type CommunityMessage = typeof communityMessages.$inferSelect;

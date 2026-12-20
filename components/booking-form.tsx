@@ -8,6 +8,8 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
+import { PhotoPicker, preparePhoto, type PickedPhoto } from "./photo-picker";
+import { isCoreServiceZip, normalizeZip } from "@/lib/service-area";
 import {
   junkQuote,
   movingQuote,
@@ -32,8 +34,15 @@ export function BookingForm({
   const [crew, setCrew] = useState<CrewSize>(2);
   const [hours, setHours] = useState<string>("3");
   const [bookingRef, setBookingRef] = useState<string>("");
+  const [zip, setZip] = useState<string>("");
+  const [zipError, setZipError] = useState<string>("");
+  const [photos, setPhotos] = useState<PickedPhoto[]>([]);
+  const [photosReceived, setPhotosReceived] = useState<number>(0);
+  const [outOfArea, setOutOfArea] = useState<boolean>(false);
 
   const junk = service === "junk";
+  const zipValid = normalizeZip(zip) !== null;
+  const zipOutOfArea = zipValid && !isCoreServiceZip(zip);
 
   const parsedHours = Number.parseFloat(hours);
   const quote = useMemo(() => {
@@ -48,6 +57,11 @@ export function BookingForm({
 
   async function onSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
+    if (!zipValid) {
+      setZipError("Enter a valid 5-digit ZIP code.");
+      return;
+    }
+    setZipError("");
     setStatus("submitting");
     const data = new FormData(e.currentTarget);
     const payload = {
@@ -60,6 +74,8 @@ export function BookingForm({
       crew,
       hours: parsedHours,
       addresses: String(data.get("addresses") ?? ""),
+      zip: normalizeZip(zip) ?? zip,
+      photoCount: photos.length,
       message: String(data.get("message") ?? ""),
     };
     try {
@@ -76,11 +92,35 @@ export function BookingForm({
             : "Something went wrong. Please try again.";
         throw new Error(msg);
       }
-      const ref =
-        typeof body === "object" && body !== null && "ref" in body
-          ? String((body as { ref: unknown }).ref)
-          : "";
-      setBookingRef(ref);
+      const record =
+        typeof body === "object" && body !== null
+          ? (body as Record<string, unknown>)
+          : {};
+      setBookingRef(typeof record.ref === "string" ? record.ref : "");
+      setOutOfArea(record.outOfArea === true);
+      // Upload photos one by one with the signed token for this lead.
+      let received = 0;
+      const leadId = typeof record.id === "number" ? record.id : null;
+      const token =
+        typeof record.uploadToken === "string" ? record.uploadToken : null;
+      if (leadId !== null && token) {
+        for (const photo of photos) {
+          try {
+            const blob = await preparePhoto(photo.file);
+            const form = new FormData();
+            form.append("photo", blob, photo.file.name);
+            const up = await fetch(`/api/leads/${leadId}/photos`, {
+              method: "POST",
+              headers: { "x-upload-token": token },
+              body: form,
+            });
+            if (up.ok) received += 1;
+          } catch {
+            // Counted as not received; success screen reports the tally.
+          }
+        }
+      }
+      setPhotosReceived(received);
       setStatus("success");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong.");
@@ -109,7 +149,29 @@ export function BookingForm({
           your arrival window. Watch your account for the approval and
           status.
         </p>
-        <Button variant="outline" onClick={() => setStatus("idle")}>
+        {photos.length > 0 && (
+          <p className="text-sm font-semibold text-cyan-300">
+            Photos received: {photosReceived} of {photos.length}
+            {photosReceived < photos.length
+              ? " — the rest didn't upload; mention it in your reply to the quote."
+              : ""}
+          </p>
+        )}
+        {outOfArea && (
+          <p className="max-w-md text-sm text-amber-300">
+            Your ZIP is outside our core South Atlanta area — availability
+            and any travel fee are confirmed by the owner with your quote,
+            not guaranteed.
+          </p>
+        )}
+        <Button
+          variant="outline"
+          onClick={() => {
+            setPhotos([]);
+            setPhotosReceived(0);
+            setStatus("idle");
+          }}
+        >
           Make another request
         </Button>
       </div>
@@ -237,6 +299,32 @@ export function BookingForm({
           }
         />
       </div>
+      <div className="grid gap-2 sm:max-w-xs">
+        <Label htmlFor="bf-zip">{junk ? "Pickup ZIP" : "Pickup ZIP"} *</Label>
+        <Input
+          id="bf-zip"
+          name="zip"
+          inputMode="numeric"
+          autoComplete="postal-code"
+          placeholder="30331"
+          required
+          value={zip}
+          onChange={(e) => {
+            setZip(e.target.value);
+            if (zipError) setZipError("");
+          }}
+          aria-invalid={zipError ? true : undefined}
+        />
+        {zipError && <p className="text-sm text-red-300">{zipError}</p>}
+        {zipOutOfArea && !zipError && (
+          <p className="text-xs text-amber-300">
+            That ZIP is outside our core South Atlanta area — submit anyway
+            and the owner will confirm availability and any travel fee with
+            your quote.
+          </p>
+        )}
+      </div>
+      <PhotoPicker photos={photos} onChange={setPhotos} />
       <div className="grid gap-2">
         <Label htmlFor="bf-message">Anything else?</Label>
         <Textarea id="bf-message" name="message" />
@@ -306,7 +394,9 @@ export function BookingForm({
         })()}
       <Button type="submit" size="lg" disabled={status === "submitting" || !quote}>
         {status === "submitting"
-          ? "Sending…"
+          ? photos.length > 0
+            ? "Sending request + photos…"
+            : "Sending…"
           : junk
             ? "Request my pickup"
             : "Request my crew"}

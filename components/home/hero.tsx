@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const TRUST_POINTS = [
-  "Send photos by DM/email after your request for a flat quote",
+  "Upload photos with your request for a flat quote",
   "Disposal fees confirmed before work starts",
   "Owner approves and runs every job",
 ];

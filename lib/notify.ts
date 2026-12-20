@@ -24,6 +24,8 @@ export interface LeadNoticeInput {
   service: string;
   message: string;
   estimateCents: number;
+  zip?: string;
+  outOfArea?: boolean;
 }
 
 export function buildLeadEmail(lead: LeadNoticeInput): {
@@ -42,6 +44,9 @@ export function buildLeadEmail(lead: LeadNoticeInput): {
     lead.business ? `Business: ${lead.business}` : "",
     `Phone: ${lead.phone}`,
     `Email: ${lead.email}`,
+    lead.zip
+      ? `ZIP: ${lead.zip}${lead.outOfArea ? " — OUTSIDE core area, confirm availability/travel fee" : ""}`
+      : "",
     lead.estimateCents > 0
       ? `Estimate: ${formatCents(lead.estimateCents)}`
       : "",

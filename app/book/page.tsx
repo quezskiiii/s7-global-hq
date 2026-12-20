@@ -50,7 +50,8 @@ export default async function BookPage({
         <CardHeader>
           <CardTitle>Booking request</CardTitle>
           <CardDescription>
-            This sends a request, not a confirmed reservation. The owner
+            This sends a request, not a confirmed reservation. Upload photos
+            of everything going for a flat quote. The owner
             approves it in the dashboard before anything is locked in, and
             you track the status from your account.
           </CardDescription>

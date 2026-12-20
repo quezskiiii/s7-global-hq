@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "./states";
+import { LeadPhotos } from "./lead-photos";
 import {
   PACKAGE_LABELS,
   SERVICE_LABELS,
@@ -34,10 +35,12 @@ export function LeadsBoard({
   initialLeads,
   links,
   movingDepositCents,
+  photoIdsByLead = {},
 }: {
   initialLeads: Lead[];
   links: PaymentLinks;
   movingDepositCents: number;
+  photoIdsByLead?: Record<number, number[]>;
 }) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [query, setQuery] = useState("");
@@ -192,6 +195,9 @@ export function LeadsBoard({
                       {!lead.approved && (
                         <Badge variant="amber">Awaiting approval</Badge>
                       )}
+                      {lead.outOfArea && (
+                        <Badge variant="amber">Out of area{lead.zip ? ` ${lead.zip}` : ""}</Badge>
+                      )}
                     </div>
                   </div>
                   <p className="flex items-center gap-2 text-sm text-slate-400">
@@ -203,6 +209,7 @@ export function LeadsBoard({
                       {lead.message}
                     </p>
                   )}
+                  <LeadPhotos photoIds={photoIdsByLead[lead.id] ?? []} />
                   <div className="grid grid-cols-2 gap-2 border-t border-slate-800 pt-3 text-sm">
                     <span className="text-slate-400">
                       Package:{" "}

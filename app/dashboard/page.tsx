@@ -9,7 +9,7 @@ import { auth } from "@/lib/auth";
 import { hasDashboardAccess } from "@/lib/access";
 import { isOwner } from "@/lib/owner";
 import { toPackage, toStage } from "@/lib/domain";
-import { listLeads } from "@/lib/leads";
+import { listLeads, listPhotoIdsByLead } from "@/lib/leads";
 import { listTeamEmails } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { mapsBalanceDue } from "@/lib/pricing";
@@ -28,6 +28,7 @@ export default async function DashboardPage() {
   const owner = isOwner(user);
 
   const leads = await listLeads();
+  const photoIdsByLead = Object.fromEntries(await listPhotoIdsByLead());
   const settings = await getSettings();
   const links = {
     payDepositUrl: settings.payDepositUrl,
@@ -88,6 +89,7 @@ export default async function DashboardPage() {
         initialLeads={leads}
         links={links}
         movingDepositCents={settings.depositCents}
+        photoIdsByLead={photoIdsByLead}
       />
     </div>
   );

@@ -1,6 +1,12 @@
 import { desc, eq, sql } from "drizzle-orm";
 import { getDb } from "./db";
-import { leads, type Lead, type NewLead } from "./db/schema";
+import {
+  leadPhotos,
+  leads,
+  type Lead,
+  type LeadPhoto,
+  type NewLead,
+} from "./db/schema";
 import type { LeadStage } from "./domain";
 
 export async function listLeads(): Promise<Lead[]> {
@@ -56,5 +62,64 @@ export async function updateLead(
 /** Permanently remove a lead (owner cleanup of test/junk entries). */
 export async function deleteLead(id: number): Promise<void> {
   const db = await getDb();
+  await db.delete(leadPhotos).where(eq(leadPhotos.leadId, id)).run();
   await db.delete(leads).where(eq(leads.id, id)).run();
+}
+
+export async function addLeadPhoto(input: {
+  leadId: number;
+  filename: string;
+  contentType: string;
+  bytes: Uint8Array;
+}): Promise<LeadPhoto> {
+  const db = await getDb();
+  return db
+    .insert(leadPhotos)
+    .values({
+      leadId: input.leadId,
+      filename: input.filename.slice(0, 200),
+      contentType: input.contentType,
+      sizeBytes: input.bytes.length,
+      dataBase64: Buffer.from(input.bytes).toString("base64"),
+      createdAt: Date.now(),
+    })
+    .returning()
+    .get();
+}
+
+export async function countLeadPhotos(leadId: number): Promise<number> {
+  const db = await getDb();
+  const row = await db
+    .select({ n: sql<number>`count(*)` })
+    .from(leadPhotos)
+    .where(eq(leadPhotos.leadId, leadId))
+    .get();
+  return row?.n ?? 0;
+}
+
+export async function getLeadPhoto(id: number): Promise<LeadPhoto | null> {
+  const db = await getDb();
+  const row = await db
+    .select()
+    .from(leadPhotos)
+    .where(eq(leadPhotos.id, id))
+    .get();
+  return row ?? null;
+}
+
+/** Photo ids per lead for the dashboard (metadata only, no image data). */
+export async function listPhotoIdsByLead(): Promise<Map<number, number[]>> {
+  const db = await getDb();
+  const rows = await db
+    .select({ id: leadPhotos.id, leadId: leadPhotos.leadId })
+    .from(leadPhotos)
+    .orderBy(leadPhotos.id)
+    .all();
+  const map = new Map<number, number[]>();
+  for (const row of rows) {
+    const list = map.get(row.leadId) ?? [];
+    list.push(row.id);
+    map.set(row.leadId, list);
+  }
+  return map;
 }
