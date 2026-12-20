@@ -169,6 +169,7 @@ export function LeadsBoard({
                 pkg,
                 stage,
                 depositPaid: lead.depositPaid,
+                approved: lead.approved,
                 movingDepositCents,
               },
               links,

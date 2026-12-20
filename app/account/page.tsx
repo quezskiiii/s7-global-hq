@@ -53,9 +53,9 @@ export default async function AccountPage() {
         <h1 className="text-3xl font-extrabold">My requests</h1>
         <p className="text-slate-400">
           Signed in as {user.name} ({user.email}). You only ever see your
-          own requests here. Support is 24/7 — every request goes straight
-          to the owner&apos;s dashboard, and status updates appear here as
-          the work moves.
+          own requests here. Every request is reviewed by the owner during business hours and
+          goes straight to the owner&apos;s dashboard; status updates appear
+          here as the work moves.
         </p>
       </div>
       <InstallApp variant="card" />
@@ -82,6 +82,7 @@ export default async function AccountPage() {
                 pkg,
                 stage,
                 depositPaid: lead.depositPaid,
+                approved: lead.approved,
                 movingDepositCents: settings.depositCents,
               },
               links,

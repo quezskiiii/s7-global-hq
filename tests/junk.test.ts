@@ -57,13 +57,22 @@ describe("junk money flow", () => {
     expect(mapsBalanceDue("junk", "lead", false)).toBe(0);
   });
 
-  it("collects the $50 booking deposit through the moving deposit link", () => {
+  it("collects nothing before owner approval", () => {
+    const c = collectionFor(
+      { service: "junk", pkg: "junk", stage: "lead", depositPaid: false, movingDepositCents: 5000 },
+      links,
+    );
+    expect(c).toBeNull();
+  });
+
+  it("collects the $50 booking deposit after owner approval", () => {
     const c = collectionFor(
       {
         service: "junk",
         pkg: "junk",
         stage: "lead",
         depositPaid: false,
+        approved: true,
         movingDepositCents: 5000,
       },
       links,

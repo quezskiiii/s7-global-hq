@@ -81,9 +81,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 className="h-11 w-11 rounded-lg"
               />
               <p>
-                An S7 Global business · Sole contact: Marquez · Support is
-                24/7 through the owner dashboard — no calls, every request
-                lands in one place.
+                An S7 Global business · Sole contact: Marquez · Every request is
+                reviewed by the owner during business hours and lands in one
+                place.
               </p>
               <DiscordLink division="general" />
             </div>

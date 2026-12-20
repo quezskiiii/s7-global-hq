@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Junk Removal — Metro Atlanta | S7 Maps & Moving",
   description:
-    "Junk removal across Metro Atlanta: same crew rates as moving, 2-hour minimum, $50 deposit. Disposal fees confirmed with you before work starts.",
+    "Junk removal in South Atlanta and Metro Atlanta: flat quotes from $125, crew labor $50/$85/$125/hr, 2-hour minimum on hourly labor. $50 deposit after you accept your final quote; disposal confirmed in that quote.",
 };
 
 export default async function JunkServicePage() {

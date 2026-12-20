@@ -79,11 +79,27 @@ export function ServiceDetail({
                 <li>2 people — {formatCents(rates.rate2Cents)}/hr</li>
                 <li>3 people — {formatCents(rates.rate3Cents)}/hr</li>
                 <li>
-                  {formatCents(rates.depositCents)} reservation deposit —
-                  credited toward your final price
+                  Owner-operated; helper/crew size subject to availability
+                  and job approval
+                </li>
+                <li>
+                  {formatCents(rates.depositCents)} deposit due only after
+                  you accept your final quote — credited toward your total.
+                  Deposit terms are confirmed in writing with your quote;
+                  reschedule 24+ hours before your arrival window
                 </li>
                 {service.slug === "junk" && (
-                  <li>2-hour minimum · disposal fees confirmed before work starts</li>
+                  <>
+                    <li>
+                      Flat quotes: $125 minimum pickup · $249 single room ·
+                      $349 partial/half load · $499 three-quarter ·
+                      $599–$799 full unit/estate
+                    </li>
+                    <li>
+                      2-hour minimum on hourly labor · disposal confirmed in
+                      your final quote before work starts
+                    </li>
+                  </>
                 )}
                 {service.slug === "moving" && (
                   <li>Labor only — you provide the truck</li>
@@ -106,7 +122,7 @@ export function ServiceDetail({
               ? "Pay $125 to start on Full Setup. Remaining $125 when live. Deposits are credited toward your final price."
               : service.slug === "delivery"
                 ? "Custom quote by distance, items, and requirements. Nothing is charged until you approve the quote."
-                : "The deposit locks your date and comes off your total — it is not an extra fee. Final labor is billed on actual time worked."}
+                : "Request first — the owner reviews and sends a final quote. The $50 deposit is due only after you accept it, is credited toward your total, and deposit terms are confirmed in writing with your quote. Reschedule 24+ hours before your arrival window."}
           </p>
           <Link
             href={service.ctaHref}

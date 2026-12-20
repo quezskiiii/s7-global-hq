@@ -77,13 +77,14 @@ describe("collectionFor", () => {
     ).toBeNull();
   });
 
-  it("moving collects the booking deposit until paid", () => {
+  it("moving collects the booking deposit only after owner approval, until paid", () => {
     const base = { service: "moving", pkg: "moving" as const };
-    const c = collectionFor(input({ ...base }), LINKS);
+    expect(collectionFor(input({ ...base }), LINKS)).toBeNull();
+    const c = collectionFor(input({ ...base, approved: true }), LINKS);
     expect(c?.amountCents).toBe(5000);
     expect(c?.url).toBe(LINKS.payMovingUrl);
     expect(
-      collectionFor(input({ ...base, depositPaid: true }), LINKS),
+      collectionFor(input({ ...base, approved: true, depositPaid: true }), LINKS),
     ).toBeNull();
   });
 

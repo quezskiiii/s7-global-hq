@@ -34,7 +34,7 @@ export const SERVICES: ServiceInfo[] = [
     blurb:
       "Point at what needs to go — we lift it, load it, and haul it away. Garage, attic, unit, and move-out cleanouts across South Atlanta and Metro Atlanta.",
     detail:
-      "Same crew rates as moving with a 2-hour minimum. Disposal and dump fees are confirmed with you before work starts — never buried in the quote.",
+      "Flat quotes from $125 minimum pickup, $249 single room, $349 partial/half load, $499 three-quarter, and $599–$799 full unit/estate. Crew labor is $50/$85/$125 per hour with a 2-hour minimum on hourly junk labor. Disposal is confirmed in your final quote before work starts — never buried. Owner-operated; helper/crew size subject to availability and job approval.",
     priceLabel: "From $50/hr",
     ctaLabel: "Get My Pickup",
     ctaHref: "/book?service=junk",
@@ -42,8 +42,8 @@ export const SERVICES: ServiceInfo[] = [
     includes: [
       "Lifting, loading, and hauling away — we take it from where it sits",
       "Furniture, appliances, mattresses, and cleanouts",
-      "Same crew rates as moving, 2-hour minimum",
-      "$50 deposit locks your pickup",
+      "Flat quotes from $125; crew labor $50/$85/$125/hr, 2-hour minimum on hourly labor",
+      "$50 deposit after you accept your final quote — credited toward your total",
       "Disposal fees confirmed with you before work starts",
     ],
   },
@@ -54,18 +54,18 @@ export const SERVICES: ServiceInfo[] = [
     division: "local",
     coverage: "METRO ATLANTA",
     blurb:
-      "Labor-only moving help across Metro Atlanta: you rent the truck, our crew does the loading, unloading, and in-home placement.",
+      "Labor-only moving help across Metro Atlanta: you rent the truck, we do the loading, unloading, and in-home placement. Owner-operated; helper/crew size subject to availability and job approval.",
     detail:
       "Apartments, houses, storage units, load and unload jobs. Straight hourly crew rates, priced before you book, billed on actual time worked — the booking deposit comes off your total.",
     priceLabel: "From $50/hr",
-    ctaLabel: "Reserve My Crew — $50",
+    ctaLabel: "Request Moving Labor",
     ctaHref: "/book",
     image: "/images/card-moving.jpg",
     includes: [
       "Loading, unloading, and in-home placement",
       "Furniture, appliances, and storage units",
-      "1, 2, or 3 movers — priced before you book",
-      "$50 deposit locks your date and comes off your total",
+      "Owner-operated; helper/crew size subject to availability and job approval",
+      "$50 deposit after you accept your final quote — credited toward your total",
       "You provide the truck — we bring the muscle",
     ],
   },
@@ -87,7 +87,7 @@ export const SERVICES: ServiceInfo[] = [
       "Furniture, appliances, and marketplace purchases",
       "Custom quote by distance, items, and requirements",
       "No charge until you approve the quote",
-      "Same-day scheduling when the crew has room",
+      "Scheduling subject to availability and job approval",
     ],
   },
   {
@@ -166,7 +166,7 @@ export const HOW_STEPS = [
   },
   {
     title: "Confirm and complete",
-    body: "The owner approves every order, you pay securely through Stripe, and you track the whole job from your account.",
+    body: "The owner approves every order and sends your final quote with payment instructions; you track the whole job from your account.",
   },
 ];
 
@@ -177,11 +177,11 @@ export const WHY_POINTS = [
   },
   {
     title: "Secure payments",
-    body: "Payments run through Stripe. S7 never sees or stores your card number.",
+    body: "Payment instructions are sent with your approved quote. S7 never sees or stores your card number.",
   },
   {
     title: "Direct communication",
-    body: "One person — Marquez, the owner — approves and runs every job. Support is 24/7 through your account.",
+    body: "One person — Marquez, the owner — approves and runs every job. Requests are reviewed by the owner during business hours.",
   },
   {
     title: "Defined coverage",
@@ -205,11 +205,11 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "What does the deposit cover?",
-    a: "Deposits lock your spot and are credited toward your approved final price — a deposit is never an extra fee on top. Moving and junk removal reserve with $50; Full Maps Setup starts with $125.",
+    a: "For moving and junk removal, the $50 deposit is due only after you accept your final quote; it is credited toward your total and is never an extra fee on top. Deposit terms are confirmed in writing with your quote; reschedule 24+ hours before your arrival window. Full Maps Setup starts with $125.",
   },
   {
     q: "How does booking work?",
-    a: "Pick your service, submit the two-minute form, and the owner personally approves your order. You pay securely through Stripe and track everything from your account — status, balance, and receipts in one place.",
+    a: "Pick your service and submit the two-minute form. The owner reviews it and sends a final quote; the $50 deposit is due only after you accept that quote, with payment instructions included. Track status, balance, and receipts from your account.",
   },
   {
     q: "How long until my listing is verified?",

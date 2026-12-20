@@ -57,8 +57,8 @@ export default async function IntakePage({
         </CardContent>
       </Card>
       <p className="flex items-center justify-center gap-2 text-sm text-slate-400">
-        <LayoutDashboard className="h-4 w-4" aria-hidden /> Support is 24/7
-        through the owner dashboard — this form lands there instantly.
+        <LayoutDashboard className="h-4 w-4" aria-hidden /> Reviewed by the owner during business hours — this form lands in
+        the owner dashboard.
       </p>
     </div>
   );

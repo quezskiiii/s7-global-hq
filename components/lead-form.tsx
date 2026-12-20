@@ -30,8 +30,8 @@ const SERVICE_INCLUDES: Record<LeadService, string> = {
   "maps-care":
     "What's included: everything in one plan — monthly listing updates, review replies, photo refreshes, monthly Google posts, Q&A seeding, listing protection, and priority changes. Month-to-month — cancel anytime.",
   moving:
-    "What's included: crew labor for loading, unloading, and in-home moves — furniture, appliances, storage units. You provide the truck; the $50 deposit comes off your total and you're billed on actual time worked.",
-  junk: "What's included: we lift, load, and haul it away — furniture, appliances, mattresses, and cleanouts. 2-hour minimum; disposal fees are confirmed with you before work starts, never buried in the quote.",
+    "What's included: owner-operated labor for loading, unloading, and in-home moves — furniture, appliances, storage units. Helper/crew subject to availability and job approval. You provide the truck; the $50 deposit is due only after you accept your final quote and is credited toward your total.",
+  junk: "What's included: we lift, load, and haul it away — furniture, appliances, mattresses, and cleanouts. Flat quotes from $125; disposal confirmed in your final quote. The $50 deposit is due only after you accept that quote.",
   delivery:
     "What's included: pickup and drop-off across Metro Atlanta, priced by distance, items, and requirements. You get a custom quote first — nothing is charged until you approve it.",
 };
@@ -104,8 +104,8 @@ export function LeadForm({
         <p className="text-lg font-bold">Request received!</p>
         <p className="max-w-md text-sm text-slate-300">
           Thanks — Marquez will reach out shortly to confirm the details and
-          next steps. Support is 24/7 through the owner dashboard, and your
-          request is already there.
+          next steps. The owner reviews requests during business hours, and your
+          request is already in the dashboard.
         </p>
         {submittedService === "maps-basic" && (
           <p className="max-w-md text-sm text-slate-300">

@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Pricing — S7 Maps & Moving",
   description:
-    "Transparent pricing: Maps Full Setup $250 ($125 to start), Basic Listing $150, Maps Care Pro $99/mo. Moving and junk removal crew rates with a $50 deposit. Delivery by custom quote.",
+    "Transparent pricing: Maps Full Setup $250 ($125 to start), Basic Listing $150, Maps Care Pro $99/mo. Junk flat quotes from $125; crew labor $50/$85/$125/hr; $50 deposit after you accept your final quote. Delivery by custom quote.",
 };
 
 export default async function PricingPage() {

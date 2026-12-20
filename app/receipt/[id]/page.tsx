@@ -32,7 +32,8 @@ function Row({ label, value }: { label: string; value: string }) {
 /**
  * Order confirmation / receipt. Visible only to the owner, team, or the
  * customer whose account email is on the order. Card payments themselves
- * are processed by Stripe, which emails its own payment receipt — this
+ * are processed by the payment provider named on your quote, which
+ * emails its own payment receipt — this
  * page is the order record.
  */
 export default async function ReceiptPage({
@@ -155,10 +156,12 @@ export default async function ReceiptPage({
         )}
 
         <p className="border-t border-slate-200 pt-4 text-xs text-slate-500">
-          Card payments are processed by Stripe — Stripe emails your payment
-          receipt for any amount paid by card. This page is your S7 order
+          Card payments are processed by the payment provider named on your
+          quote, which emails your payment receipt for any amount paid by
+          card. This page is your S7 order
           confirmation; keep the reference {orderRef(lead.id)} for support.
-          Support is 24/7 through your account — no phone calls needed.
+          Questions go through your account; the owner reviews requests
+          during business hours.
         </p>
       </div>
     </div>

@@ -6,7 +6,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const TRUST_POINTS = [
-  "Photo quotes — flat price before we start",
+  "Send photos by DM/email after your request for a flat quote",
   "Disposal fees confirmed before work starts",
   "Owner approves and runs every job",
 ];
@@ -30,7 +30,7 @@ export function Hero() {
         </p>
         <div className="flex flex-wrap gap-3">
           <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-            <Truck className="h-5 w-5" aria-hidden /> Book Junk Removal — $50 Deposit
+            <Truck className="h-5 w-5" aria-hidden /> Request Junk Removal Quote
           </Link>
           <Link
             href="/book"
@@ -75,9 +75,11 @@ export function DivisionPanels() {
         </div>
         <p className="text-slate-300">
           Furniture, mattresses, appliances, garage and vacant-unit
-          cleanouts — South Atlanta first. Straight hourly crew rates, a
-          $50 deposit that comes off your total, disposal confirmed before
-          work starts.
+          cleanouts — South Atlanta first. Flat quotes from $125, crew
+          labor $50/$85/$125/hr, disposal confirmed in your final quote.
+          Owner-operated; helper/crew subject to availability. The $50
+          deposit is due only after you accept your quote and is credited
+          toward your total.
         </p>
         <Link
           href="/book?service=junk"

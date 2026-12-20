@@ -73,9 +73,13 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
           </h3>
           <ul className="grid gap-2 text-slate-300">
             <li>
-              <strong className="text-slate-100">Junk Removal:</strong> same
-              crew rates, 2-hour minimum. Disposal fees confirmed with you
-              before work starts.
+              <strong className="text-slate-100">Junk Removal:</strong> flat
+              quotes from $125 minimum pickup · $249 single room · $349
+              partial/half load · $499 three-quarter · $599–$799 full
+              unit/estate. Crew labor {formatCents(rates.rate1Cents)}/hr ·{" "}
+              {formatCents(rates.rate2Cents)}/hr ·{" "}
+              {formatCents(rates.rate3Cents)}/hr, 2-hour minimum on hourly
+              labor. Disposal confirmed in your final quote.
             </li>
             <li>
               <strong className="text-slate-100">Moving (labor only):</strong>{" "}
@@ -89,14 +93,17 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
               until you approve it.
             </li>
             <li>
-              <strong className="text-slate-100">Reservation deposit:</strong>{" "}
-              {formatCents(rates.depositCents)} for moving and junk pickups —
-              credited toward your final price.
+              <strong className="text-slate-100">Deposit:</strong>{" "}
+              {formatCents(rates.depositCents)} for moving and junk pickups,
+              due only after you accept your final quote and credited toward
+              your total. Deposit terms are confirmed in writing with your
+              quote; reschedule 24+ hours before your arrival window.
+              Owner-operated; helper/crew subject to availability.
             </li>
           </ul>
           <div className="flex flex-wrap gap-3">
             <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-              Book Junk Removal — $50 Deposit
+              Request Junk Removal Quote
             </Link>
             <Link
               href="/pricing"

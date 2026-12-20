@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { isBookableDate, isService, packageForService, todayEastern } from "@/lib/domain";
+import { isBookableDate, isService, orderRef, packageForService, todayEastern } from "@/lib/domain";
 import { createLead } from "@/lib/leads";
 import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
@@ -83,7 +83,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         estimateCents: 0,
       });
       await notifyNewLead(lead);
-      return NextResponse.json({ ok: true, id: lead.id }, { status: 201 });
+      return NextResponse.json({ ok: true, id: lead.id, ref: orderRef(lead.id) }, { status: 201 });
     }
     const d = parsed.data;
     const settings = await getSettings();
@@ -118,7 +118,7 @@ export async function POST(req: Request): Promise<NextResponse> {
     });
     await notifyNewLead(lead);
     return NextResponse.json(
-      { ok: true, id: lead.id, estimateCents: quote.totalCents },
+      { ok: true, id: lead.id, ref: orderRef(lead.id), estimateCents: quote.totalCents },
       { status: 201 },
     );
   } catch {

@@ -29,16 +29,20 @@ export default async function BookPage({
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <div className="grid gap-2 text-center">
-        <h1 className="text-3xl font-extrabold">Book a crew</h1>
+        <h1 className="text-3xl font-extrabold">Request a booking</h1>
         <p className="text-slate-300">
           Moving labor (you provide the truck) or junk removal pickups —
-          same crew, same honest rates. 1 person{" "}
-          {formatCents(settings.rate1Cents)}/hr · 2 people{" "}
-          {formatCents(settings.rate2Cents)}/hr · 3 people{" "}
-          {formatCents(settings.rate3Cents)}/hr ·{" "}
-          {formatCents(settings.depositCents)} deposit to book. Junk removal
-          has a 2-hour minimum; disposal fees are always confirmed with you
-          before work starts.
+          owner-operated, helper/crew size subject to availability and job
+          approval. Crew labor: 1 person {formatCents(settings.rate1Cents)}
+          /hr · 2 people {formatCents(settings.rate2Cents)}/hr · 3 people{" "}
+          {formatCents(settings.rate3Cents)}/hr. Junk flat quotes start at
+          $125 minimum pickup · $249 single room · $349 partial/half load ·
+          $499 three-quarter · $599–$799 full unit/estate, with disposal
+          confirmed in your final quote. Junk removal has a 2-hour minimum
+          on hourly labor. The {formatCents(settings.depositCents)} deposit
+          is due only after you accept your final quote, and it is credited
+          toward your total. Deposit terms are confirmed in writing with
+          your quote; reschedule 24+ hours before your arrival window.
         </p>
       </div>
       <ProgressSteps active={1} />
@@ -52,11 +56,7 @@ export default async function BookPage({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <BookingForm
-            rates={rates}
-            payMovingUrl={settings.payMovingUrl}
-            initialService={initialService}
-          />
+          <BookingForm rates={rates} initialService={initialService} />
         </CardContent>
       </Card>
     </div>

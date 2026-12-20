@@ -43,8 +43,8 @@ export default function AboutPage() {
           delivery, and junk removal crews across Metro Atlanta.
         </p>
         <p>
-          That&apos;s the whole pitch: clear prices, secure payments through
-          Stripe, and a real person accountable for your job from the first
+          That&apos;s the whole pitch: clear prices, secure payment instructions sent after your quote is
+          approved, and a real person accountable for your job from the first
           tap to the final receipt.
         </p>
       </div>

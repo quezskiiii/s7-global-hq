@@ -18,6 +18,8 @@ export interface CollectionInput {
   pkg: MapsPackage;
   stage: LeadStage;
   depositPaid: boolean;
+  /** Owner approval gate for moving/junk deposits. */
+  approved?: boolean;
   /** Moving booking deposit from settings (rates.depositCents). */
   movingDepositCents: number;
 }
@@ -44,7 +46,8 @@ export function collectionFor(
     input.pkg === "moving" ||
     input.pkg === "junk"
   ) {
-    if (input.depositPaid) return null;
+    // No deposit is collected before the owner approves the quote.
+    if (!input.approved || input.depositPaid) return null;
     return link(links.payMovingUrl, "Booking deposit", input.movingDepositCents);
   }
   switch (input.pkg) {

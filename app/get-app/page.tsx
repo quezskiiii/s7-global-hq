@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const PERKS = [
   "Track every request live from the home screen",
-  "Pay deposits and balances in two taps",
+  "Track requests, quotes, and balances",
   "Receipts and order details always in your pocket",
   "No app store, no download wait — it installs from this page",
 ];

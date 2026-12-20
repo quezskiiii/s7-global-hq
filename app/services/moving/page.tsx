@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Moving — Labor Only | S7 Maps & Moving",
   description:
-    "Labor-only moving help in Metro Atlanta: 1 mover $50/hr, 2 movers $85/hr, 3 movers $125/hr. $50 deposit locks your date and comes off your total.",
+    "Labor-only moving help in Metro Atlanta: 1 mover $50/hr, 2 movers $85/hr, 3 movers $125/hr. Owner-operated; helper/crew subject to availability. $50 deposit after you accept your final quote, credited toward your total.",
 };
 
 export default async function MovingServicePage() {
