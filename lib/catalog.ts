@@ -27,26 +27,27 @@ export interface ServiceInfo {
 
 export const SERVICES: ServiceInfo[] = [
   {
-    slug: "maps",
-    name: "Maps Setup",
-    division: "maps",
-    coverage: "NATIONWIDE",
+    slug: "junk",
+    name: "Junk Removal",
+    division: "local",
+    coverage: "METRO ATLANTA",
     blurb:
-      "Your Google Business Profile and Apple Maps listing, claimed, built, and verified for you — set up remotely, wherever your shop is.",
+      "Point at what needs to go — we lift it, load it, and haul it away. Garage, attic, unit, and move-out cleanouts across South Atlanta and Metro Atlanta.",
     detail:
-      "For local shops nationwide that customers can't find — or find with the wrong hours, the wrong pin, or a competitor's name. The owner builds every listing by hand and handles verification start to finish.",
-    priceLabel: `From ${formatCents(MAPS_PRICES.basicTotal)} one-time`,
-    ctaLabel: "Start Maps Setup",
-    ctaHref: "/intake",
-    image: "/images/card-maps.jpg",
+      "Same crew rates as moving with a 2-hour minimum. Disposal and dump fees are confirmed with you before work starts — never buried in the quote.",
+    priceLabel: "From $50/hr",
+    ctaLabel: "Get My Pickup",
+    ctaHref: "/book?service=junk",
+    image: "/images/card-junk.jpg",
     includes: [
-      "Google Business Profile claimed, built, and verified",
-      "Apple Maps listing to match",
-      "Categories, services, photos, and hours done for you",
-      "Verification handled start to finish",
-      "Care Pro keeps it accurate month after month",
+      "Lifting, loading, and hauling away — we take it from where it sits",
+      "Furniture, appliances, mattresses, and cleanouts",
+      "Same crew rates as moving, 2-hour minimum",
+      "$50 deposit locks your pickup",
+      "Disposal fees confirmed with you before work starts",
     ],
   },
+
   {
     slug: "moving",
     name: "Moving",
@@ -90,27 +91,26 @@ export const SERVICES: ServiceInfo[] = [
     ],
   },
   {
-    slug: "junk",
-    name: "Junk Removal",
-    division: "local",
-    coverage: "METRO ATLANTA",
+    slug: "maps",
+    name: "Maps Setup",
+    division: "maps",
+    coverage: "NATIONWIDE",
     blurb:
-      "Point at what needs to go — we lift it, load it, and haul it away. Garage, attic, and move-out cleanouts across Metro Atlanta.",
+      "Your Google Business Profile and Apple Maps listing, claimed, built, and verified for you — set up remotely, wherever your shop is.",
     detail:
-      "Same crew rates as moving with a 2-hour minimum. Disposal and dump fees are confirmed with you before work starts — never buried in the quote.",
-    priceLabel: "From $50/hr",
-    ctaLabel: "Get My Pickup",
-    ctaHref: "/book?service=junk",
-    image: "/images/card-junk.jpg",
+      "For local shops nationwide that customers can't find — or find with the wrong hours, the wrong pin, or a competitor's name. The owner builds every listing by hand and handles verification start to finish.",
+    priceLabel: `From ${formatCents(MAPS_PRICES.basicTotal)} one-time`,
+    ctaLabel: "Start Maps Setup",
+    ctaHref: "/intake",
+    image: "/images/card-maps.jpg",
     includes: [
-      "Lifting, loading, and hauling away — we take it from where it sits",
-      "Furniture, appliances, mattresses, and cleanouts",
-      "Same crew rates as moving, 2-hour minimum",
-      "$50 deposit locks your pickup",
-      "Disposal fees confirmed with you before work starts",
+      "Google Business Profile claimed, built, and verified",
+      "Apple Maps listing to match",
+      "Categories, services, photos, and hours done for you",
+      "Verification handled start to finish",
+      "Care Pro keeps it accurate month after month",
     ],
-  },
-];
+  },];
 
 export function serviceBySlug(slug: string): ServiceInfo | undefined {
   return SERVICES.find((s) => s.slug === slug);
@@ -158,7 +158,7 @@ export const MAPS_PACKAGES: MapsPackageInfo[] = [
 export const HOW_STEPS = [
   {
     title: "Select service",
-    body: "Pick Maps Setup (nationwide) or a local Metro Atlanta service — moving, delivery, or junk removal.",
+    body: "Pick junk removal or another local Metro Atlanta service — moving or delivery — or Maps Setup nationwide.",
   },
   {
     title: "Submit details",
@@ -185,7 +185,7 @@ export const WHY_POINTS = [
   },
   {
     title: "Defined coverage",
-    body: "Maps Setup is nationwide and remote. Moving, delivery, and junk removal are Metro Atlanta only — no guessing.",
+    body: "Junk removal, moving, and delivery are Metro Atlanta only. Maps Setup is nationwide and remote — no guessing.",
   },
 ];
 

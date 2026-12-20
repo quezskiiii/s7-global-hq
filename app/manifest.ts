@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "S7 Maps & Moving",
     short_name: "S7 Maps",
     description:
-      "Get found on Google + Apple Maps (nationwide) and book moving, delivery, and junk removal crews in Metro Atlanta.",
+      "Book junk removal and cleanout crews in Metro Atlanta, plus moving, delivery, and Google/Apple Maps setup nationwide.",
     start_url: "/account",
     scope: "/",
     display: "standalone",

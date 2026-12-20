@@ -12,7 +12,7 @@ export function ServiceCards() {
           Services
         </p>
         <h2 className="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
-          Four services. One standard.
+          Junk removal first. Four services, one standard.
         </h2>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">

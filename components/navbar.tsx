@@ -20,8 +20,7 @@ export async function Navbar() {
   return (
     <header className="sticky top-0 z-40">
       <div className="bg-cyan-500 px-4 py-2 text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-950 sm:text-xs">
-        Now booking — Maps setup nationwide&nbsp;|&nbsp;Local services in
-        Metro Atlanta
+        Now booking — Junk removal &amp; cleanouts in South Atlanta&nbsp;|&nbsp;Moving, delivery &amp; Maps also available
       </div>
       <div className="border-b border-slate-800 bg-navy-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:h-16 sm:flex-nowrap sm:gap-4 sm:py-0">
@@ -84,10 +83,10 @@ export async function Navbar() {
               </Link>
             )}
             <Link
-              href="/intake"
+              href="/book?service=junk"
               className={cn(buttonVariants({ size: "sm" }), "ml-1 h-10 px-4 text-sm uppercase")}
             >
-              Book Now
+              Book Junk Removal
             </Link>
           </nav>
         </div>

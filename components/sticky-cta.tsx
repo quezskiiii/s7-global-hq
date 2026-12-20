@@ -26,16 +26,16 @@ export function StickyCta() {
       {open && (
         <div className="grid gap-2 px-4 pb-2 pt-3">
           <Link
-            href="/intake"
+            href="/book?service=junk"
             className="flex items-center justify-center gap-2 rounded-md bg-cyan-500 px-4 py-3 text-[15px] font-bold text-slate-950"
           >
-            <MapPin className="h-5 w-5" aria-hidden /> Get Found — Maps
+            <Truck className="h-5 w-5" aria-hidden /> Book Junk Removal — $50 Deposit
           </Link>
           <Link
             href="/book"
             className="flex items-center justify-center gap-2 rounded-md border border-slate-600 bg-navy-800 px-4 py-3 text-[15px] font-bold text-slate-100"
           >
-            <Truck className="h-5 w-5" aria-hidden /> Book a Local Service
+            <MapPin className="h-5 w-5" aria-hidden /> Moving Labor &amp; More
           </Link>
         </div>
       )}
@@ -47,10 +47,10 @@ export function StickyCta() {
       >
         <span>
           <span className="block text-sm font-extrabold uppercase tracking-wide text-slate-50">
-            Ready to get started?
+            Need junk gone?
           </span>
           <span className="block text-xs text-slate-400">
-            Choose your S7 service.
+            Junk removal &amp; cleanouts — South Atlanta.
           </span>
         </span>
         <span className="flex items-center gap-1 rounded-md bg-cyan-500 px-4 py-2.5 text-sm font-bold uppercase text-slate-950">
