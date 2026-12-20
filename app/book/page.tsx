@@ -9,9 +9,18 @@ import { BookingForm } from "@/components/booking-form";
 import { ProgressSteps } from "@/components/progress-steps";
 import { getSettings } from "@/lib/settings";
 import { formatCents } from "@/lib/utils";
+import { Camera, FileCheck2, Wallet } from "lucide-react";
 import Link from "next/link";
 
 export const dynamic = "force-dynamic";
+
+const JUNK_TIERS = [
+  { price: "$125", label: "Minimum pickup" },
+  { price: "$249", label: "Single room" },
+  { price: "$349", label: "Partial / half load" },
+  { price: "$499", label: "Three-quarter load" },
+  { price: "$599–$799", label: "Full unit / estate" },
+] as const;
 
 export default async function BookPage({
   searchParams,
@@ -22,56 +31,113 @@ export default async function BookPage({
   const { service, source } = await searchParams;
   const pmSource = source === "property-managers" ? source : undefined;
   const initialService = service === "junk" ? "junk" : "moving";
+  const junk = initialService === "junk";
+  const deposit = formatCents(settings.depositCents);
   const rates = {
     rate1Cents: settings.rate1Cents,
     rate2Cents: settings.rate2Cents,
     rate3Cents: settings.rate3Cents,
     depositCents: settings.depositCents,
   };
+  const steps = [
+    { icon: Camera, title: "Send photos + ZIP", text: "Show us everything going." },
+    { icon: FileCheck2, title: "Get a flat quote", text: "Disposal confirmed in the total." },
+    { icon: Wallet, title: `Approve + ${deposit} deposit`, text: "Deposit counts toward your total." },
+  ];
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
       <div className="grid gap-2 text-center">
-        <h1 className="text-3xl font-extrabold">Request a booking</h1>
-        <p className="text-slate-300">
-          Moving labor (you provide the truck) or junk removal pickups —
-          owner-operated, helper/crew size subject to availability and job
-          approval. Crew labor: 1 person {formatCents(settings.rate1Cents)}
-          /hr · 2 people {formatCents(settings.rate2Cents)}/hr · 3 people{" "}
-          {formatCents(settings.rate3Cents)}/hr. Junk flat quotes start at
-          $125 minimum pickup · $249 single room · $349 partial/half load ·
-          $499 three-quarter · $599–$799 full unit/estate, with disposal
-          confirmed in your final quote. Junk removal has a 2-hour minimum
-          on hourly labor. The {formatCents(settings.depositCents)} deposit
-          is due only after you accept your final quote, and it is credited
-          toward your total. Deposit terms are confirmed in writing with
-          your quote; reschedule 24+ hours before your arrival window. See
-          our{" "}
-          <Link href="/terms" className="text-cyan-300 hover:text-cyan-200">
-            Terms
-          </Link>
-          ,{" "}
-          <Link
-            href="/cancellation"
-            className="text-cyan-300 hover:text-cyan-200"
-          >
-            cancellation policy
-          </Link>
-          , and{" "}
-          <Link href="/waiver" className="text-cyan-300 hover:text-cyan-200">
-            removal waiver
-          </Link>
-          .
+        <h1 className="text-3xl font-extrabold sm:text-4xl">
+          {junk ? "Request junk removal" : "Request moving labor"}
+        </h1>
+        <p className="text-base text-slate-300 sm:text-lg">
+          Send photos. Get a flat quote. Pay deposit only after you approve.
         </p>
       </div>
+
+      <ol className="grid grid-cols-3 gap-2 sm:gap-3" aria-label="How it works">
+        {steps.map((step, i) => (
+          <li
+            key={step.title}
+            className="grid content-start gap-1 rounded-2xl border border-cyan-300/20 bg-navy-900 p-3 text-center sm:p-4"
+          >
+            <step.icon className="mx-auto h-6 w-6 text-cyan-400" aria-hidden />
+            <p className="text-xs font-extrabold text-slate-100 sm:text-sm">
+              {i + 1}. {step.title}
+            </p>
+            <p className="hidden text-xs text-slate-400 sm:block">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+
+      {junk && (
+        <section aria-label="Junk removal pricing" className="grid gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-5">
+            {JUNK_TIERS.map((tier, i) => (
+              <div
+                key={tier.label}
+                className={`rounded-2xl border border-cyan-300/20 bg-navy-900 p-3 text-center sm:p-4 ${
+                  i === JUNK_TIERS.length - 1 ? "col-span-2 md:col-span-1" : ""
+                }`}
+              >
+                <p className="text-lg font-extrabold text-cyan-300 sm:text-xl">
+                  {tier.price}
+                </p>
+                <p className="text-xs font-semibold text-slate-300">{tier.label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center text-xs text-slate-400">
+            Flat quotes from — final total confirmed before work starts. Crew
+            labor {formatCents(settings.rate1Cents)}/hr (1 person) ·{" "}
+            {formatCents(settings.rate2Cents)}/hr (2) ·{" "}
+            {formatCents(settings.rate3Cents)}/hr (3), 2-hour minimum on
+            hourly labor.
+          </p>
+        </section>
+      )}
+
+      <details className="rounded-2xl border border-slate-800 bg-navy-900 px-4 py-3 text-sm text-slate-300">
+        <summary className="cursor-pointer font-bold text-slate-100">
+          Good to know
+        </summary>
+        <ul className="mt-2 grid list-disc gap-1 pl-5">
+          <li>Disposal is confirmed in your final quote — no surprise fees.</li>
+          <li>
+            {deposit} deposit is due only after you accept your quote, and it
+            is credited toward your total.
+          </li>
+          <li>Reschedule 24+ hours before your arrival window.</li>
+          <li>
+            Owner-operated; helper/crew size subject to availability and job
+            approval.
+            {!junk && " Moving is labor-only — you provide the truck."}
+          </li>
+          <li>
+            See our{" "}
+            <Link href="/terms" className="font-semibold text-cyan-300 hover:underline">
+              Terms
+            </Link>
+            ,{" "}
+            <Link href="/cancellation" className="font-semibold text-cyan-300 hover:underline">
+              cancellation policy
+            </Link>
+            , and{" "}
+            <Link href="/waiver" className="font-semibold text-cyan-300 hover:underline">
+              removal waiver
+            </Link>
+            .
+          </li>
+        </ul>
+      </details>
+
       <ProgressSteps active={1} />
       <Card>
         <CardHeader>
           <CardTitle>Booking request</CardTitle>
           <CardDescription>
-            This sends a request, not a confirmed reservation. Upload photos
-            of everything going for a flat quote. The owner
-            approves it in the dashboard before anything is locked in, and
-            you track the status from your account.
+            This sends a request, not a confirmed reservation. We review it
+            and send your flat quote before anything is locked in.
           </CardDescription>
         </CardHeader>
         <CardContent>
