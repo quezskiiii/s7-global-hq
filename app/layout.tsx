@@ -23,9 +23,9 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "S7 Maps & Moving — Get Found. Get Booked. Get Moved.",
+  title: "S7 Junk Removal & Cleanouts — South Atlanta | S7 Maps & Moving",
   description:
-    "Google Business Profile + Apple Maps setup for local shops nationwide, plus moving, delivery, and junk removal across Metro Atlanta. An S7 Global business.",
+    "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. An S7 Global business.",
   icons: {
     icon: [
       { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
@@ -45,10 +45,10 @@ export const viewport: Viewport = {
 };
 
 const FOOTER_SERVICES = [
-  { label: "Maps Setup", href: "/services/maps" },
+  { label: "Junk Removal & Cleanouts", href: "/services/junk" },
   { label: "Moving", href: "/services/moving" },
   { label: "Delivery", href: "/services/delivery" },
-  { label: "Junk Removal", href: "/services/junk" },
+  { label: "Maps Setup", href: "/services/maps" },
 ];
 
 const FOOTER_COMPANY = [
@@ -120,9 +120,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Coverage
               </p>
               <p>
-                Maps Setup — nationwide, set up remotely.
+                Junk Removal · Moving · Delivery — Metro Atlanta only.
                 <br />
-                Moving · Delivery · Junk Removal — Metro Atlanta only.
+                Maps Setup — nationwide, set up remotely.
               </p>
               <p className="text-xs text-slate-500">
                 Moving is labor-only — you provide the truck. Junk removal

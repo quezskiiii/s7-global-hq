@@ -73,15 +73,15 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
           </h3>
           <ul className="grid gap-2 text-slate-300">
             <li>
+              <strong className="text-slate-100">Junk Removal:</strong> same
+              crew rates, 2-hour minimum. Disposal fees confirmed with you
+              before work starts.
+            </li>
+            <li>
               <strong className="text-slate-100">Moving (labor only):</strong>{" "}
               1 mover {formatCents(rates.rate1Cents)}/hr · 2 movers{" "}
               {formatCents(rates.rate2Cents)}/hr · 3 movers{" "}
               {formatCents(rates.rate3Cents)}/hr
-            </li>
-            <li>
-              <strong className="text-slate-100">Junk Removal:</strong> same
-              crew rates, 2-hour minimum. Disposal fees confirmed with you
-              before work starts.
             </li>
             <li>
               <strong className="text-slate-100">Delivery:</strong> custom
@@ -95,8 +95,8 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
             </li>
           </ul>
           <div className="flex flex-wrap gap-3">
-            <Link href="/book" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-              Reserve My Crew — $50
+            <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
+              Book Junk Removal — $50 Deposit
             </Link>
             <Link
               href="/pricing"
