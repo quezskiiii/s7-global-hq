@@ -37,6 +37,28 @@ export const leads = sqliteTable("leads", {
   termsAgreedAt: integer("terms_agreed_at").notNull().default(0),
   /** TERMS_VERSION (lib/legal.ts) the customer agreed to ("" = none). */
   termsVersion: text("terms_version").notNull().default(""),
+  /** Final all-in quote in cents (0 = not quoted yet). Junk/moving. */
+  quoteAmountCents: integer("quote_amount_cents").notNull().default(0),
+  /** When the owner sent the quote (epoch ms, 0 = not sent). */
+  quoteSentAt: integer("quote_sent_at").notNull().default(0),
+  /** When the customer accepted the quote on /quote/[ref] (0 = not yet). */
+  quoteAcceptedAt: integer("quote_accepted_at").notNull().default(0),
+  /** Deposit owed against the quote, credited to the total. */
+  depositAmountCents: integer("deposit_amount_cents").notNull().default(5000),
+  /** When the deposit was confirmed paid (epoch ms, 0 = unpaid). */
+  depositPaidAt: integer("deposit_paid_at").notNull().default(0),
+  /** How the deposit was paid: "stripe" | "manual" | "" (unpaid). */
+  paymentProvider: text("payment_provider").notNull().default(""),
+  /** Stripe Checkout Session id tied to this booking ("" = none). */
+  paymentSessionId: text("payment_session_id").notNull().default(""),
+  /** Stripe PaymentIntent id from the confirmed session ("" = none). */
+  paymentIntentId: text("payment_intent_id").notNull().default(""),
+  /** Manual method note: Cash / Cash App / Venmo / Shopify / other. */
+  paymentMethodNote: text("payment_method_note").notNull().default(""),
+  /** Owner-visible payment problem (amount mismatch, duplicate, failed). */
+  paymentFlag: text("payment_flag").notNull().default(""),
+  /** BookingStatus value from lib/domain.ts (junk/moving lifecycle). */
+  bookingStatus: text("booking_status").notNull().default("REQUESTED"),
   createdAt: integer("created_at").notNull(),
 });
 

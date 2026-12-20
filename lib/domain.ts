@@ -82,6 +82,55 @@ export function orderRef(id: number): string {
   return `S7-${String(id).padStart(4, "0")}`;
 }
 
+/** Parse a public reference back to a lead id ("S7-0007" -> 7, else null).
+ * The ref alone never authorizes anything — quote links also need a token. */
+export function parseOrderRef(ref: string): number | null {
+  const match = /^S7-(\d{1,10})$/i.exec(ref.trim());
+  if (!match?.[1]) return null;
+  const id = Number.parseInt(match[1], 10);
+  return Number.isInteger(id) && id > 0 ? id : null;
+}
+
+/** Junk/moving booking lifecycle, stored on leads.booking_status.
+ * The Maps pipeline keeps using LeadStage; this runs alongside it. */
+export type BookingStatus =
+  | "REQUESTED"
+  | "QUOTED"
+  | "DEPOSIT_PAID"
+  | "CONFIRMED"
+  | "COMPLETED"
+  | "CANCELLED";
+
+export const BOOKING_STATUSES: BookingStatus[] = [
+  "REQUESTED",
+  "QUOTED",
+  "DEPOSIT_PAID",
+  "CONFIRMED",
+  "COMPLETED",
+  "CANCELLED",
+];
+
+export const BOOKING_STATUS_LABELS: Record<BookingStatus, string> = {
+  REQUESTED: "Requested",
+  QUOTED: "Quoted — deposit pending",
+  DEPOSIT_PAID: "Deposit paid",
+  CONFIRMED: "Confirmed",
+  COMPLETED: "Completed",
+  CANCELLED: "Cancelled",
+};
+
+export function isBookingStatus(value: string): value is BookingStatus {
+  return (BOOKING_STATUSES as string[]).includes(value);
+}
+
+export function toBookingStatus(value: string): BookingStatus {
+  return isBookingStatus(value) ? value : "REQUESTED";
+}
+
+export function isLaborService(service: string): boolean {
+  return service === "junk" || service === "moving";
+}
+
 /**
  * Approval gate: an order may not advance past the "lead" stage until the
  * owner (or a team member) approves it from the dashboard. Moving an order

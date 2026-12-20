@@ -21,6 +21,8 @@ import { listTeamEmails } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { mapsBalanceDue } from "@/lib/pricing";
 import { collectionFor } from "@/lib/payments";
+import { isLaborService } from "@/lib/domain";
+import { issueQuoteToken } from "@/lib/quote-token";
 import { cn, formatCents } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -76,7 +78,20 @@ export default async function AccountPage() {
               service: lead.service,
             });
             const balance = mapsBalanceDue(pkg, stage, lead.depositPaid);
-            const collection = collectionFor(
+            const labor = isLaborService(lead.service);
+            const quoteHref =
+              labor && lead.quoteSentAt > 0 && !lead.depositPaid
+                ? `/quote/${orderRef(lead.id)}?token=${encodeURIComponent(
+                    issueQuoteToken({
+                      leadId: lead.id,
+                      quoteAmountCents: lead.quoteAmountCents,
+                      depositAmountCents: lead.depositAmountCents,
+                    }),
+                  )}`
+                : null;
+            const collection = labor
+              ? null
+              : collectionFor(
               {
                 service: lead.service,
                 pkg,
@@ -148,7 +163,15 @@ export default async function AccountPage() {
                         <span className="font-semibold text-cyan-300">
                           {formatCents(lead.estimateCents)}
                         </span>{" "}
-                        · Deposit {lead.depositPaid ? "paid" : "due"}
+                        {lead.quoteAmountCents > 0
+                          ? ` · Quote ${formatCents(lead.quoteAmountCents)}`
+                          : ""}{" "}
+                        · Deposit{" "}
+                        {lead.depositPaid
+                          ? "paid"
+                          : lead.quoteSentAt > 0
+                            ? "due on quote acceptance"
+                            : "due after your quote"}
                       </span>
                     ) : (
                       <span className="text-slate-300">
@@ -159,6 +182,15 @@ export default async function AccountPage() {
                       </span>
                     )}
                     <span className="ml-auto flex gap-2">
+                      {quoteHref && (
+                        <Link
+                          href={quoteHref}
+                          className={cn(buttonVariants({ size: "sm" }))}
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                          Review quote &amp; pay deposit
+                        </Link>
+                      )}
                       {collection && (
                         <a
                           href={collection.url}

@@ -13,6 +13,7 @@ import { listLeads, listPhotoIdsByLead } from "@/lib/leads";
 import { listTeamEmails } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { mapsBalanceDue } from "@/lib/pricing";
+import { stripeConfigured } from "@/lib/stripe";
 import { cn, formatCents } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -90,6 +91,7 @@ export default async function DashboardPage() {
         links={links}
         movingDepositCents={settings.depositCents}
         photoIdsByLead={photoIdsByLead}
+        stripeConfigured={stripeConfigured()}
       />
     </div>
   );

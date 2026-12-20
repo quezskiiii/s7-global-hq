@@ -150,3 +150,52 @@ export async function notifyCustomerDepositPaid(
     replyTo: process.env.OWNER_EMAIL || undefined,
   });
 }
+
+export interface QuoteReadyInput extends CustomerLeadInput {
+  quoteAmountCents: number;
+  depositAmountCents: number;
+  quoteUrl: string;
+}
+
+export function buildQuoteReadyEmail(input: QuoteReadyInput): {
+  subject: string;
+  text: string;
+} {
+  const ref = orderRef(input.id);
+  const balance = Math.max(
+    0,
+    input.quoteAmountCents - input.depositAmountCents,
+  );
+  const junk = input.service === "junk";
+  return {
+    subject: `Your S7 quote is ready (${ref}) — ${formatCents(input.quoteAmountCents)} all-in`,
+    text: [
+      `Hi ${input.name},`,
+      ``,
+      `Your final all-in quote for ${serviceLabel(input.service)} (${ref}) is ${formatCents(input.quoteAmountCents)}${junk ? ", disposal confirmed in this total" : ""}.`,
+      ``,
+      `Review and accept your quote here:`,
+      input.quoteUrl,
+      ``,
+      `Accepting takes you to pay the ${formatCents(input.depositAmountCents)} deposit, which is credited toward your total. Balance due on completion: ${formatCents(balance)} (Cash, Cash App, or Venmo). No deposit is due until you accept — if the quote doesn't work for you, just reply and tell us.`,
+      ``,
+      `This link is personal to your booking and expires in 14 days. Need to reschedule or cancel? Reply with your booking reference (${ref}) — reschedule 24+ hours before your arrival window.`,
+      `Terms: ${SITE_URL}/terms · Cancellation: ${SITE_URL}/cancellation · Waiver: ${SITE_URL}/waiver`,
+      ``,
+      `— S7 Maps & Moving (S7 Global LLC), South Atlanta`,
+    ].join("\n"),
+  };
+}
+
+/** Sent when the owner sends a quote from the dashboard. Never throws. */
+export async function notifyCustomerQuoteReady(
+  input: QuoteReadyInput,
+): Promise<boolean> {
+  const { subject, text } = buildQuoteReadyEmail(input);
+  return sendEmail({
+    to: input.email,
+    subject,
+    text,
+    replyTo: process.env.OWNER_EMAIL || undefined,
+  });
+}

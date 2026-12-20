@@ -42,18 +42,29 @@ export async function createLead(
     .get();
 }
 
-export async function updateLead(
-  id: number,
-  patch: { stage?: LeadStage; depositPaid?: boolean; approved?: boolean },
-): Promise<void> {
-  const set: Partial<{
-    stage: string;
-    depositPaid: boolean;
-    approved: boolean;
-  }> = {};
-  if (patch.stage !== undefined) set.stage = patch.stage;
-  if (patch.depositPaid !== undefined) set.depositPaid = patch.depositPaid;
-  if (patch.approved !== undefined) set.approved = patch.approved;
+/** Fields the dashboard / quote / webhook flows may patch on a lead. */
+export interface LeadPatch {
+  stage?: LeadStage;
+  depositPaid?: boolean;
+  approved?: boolean;
+  quoteAmountCents?: number;
+  quoteSentAt?: number;
+  quoteAcceptedAt?: number;
+  depositAmountCents?: number;
+  depositPaidAt?: number;
+  paymentProvider?: string;
+  paymentSessionId?: string;
+  paymentIntentId?: string;
+  paymentMethodNote?: string;
+  paymentFlag?: string;
+  bookingStatus?: string;
+}
+
+export async function updateLead(id: number, patch: LeadPatch): Promise<void> {
+  const set: Record<string, string | number | boolean> = {};
+  for (const [key, value] of Object.entries(patch)) {
+    if (value !== undefined) set[key] = value;
+  }
   if (Object.keys(set).length === 0) return;
   const db = await getDb();
   await db.update(leads).set(set).where(eq(leads.id, id)).run();

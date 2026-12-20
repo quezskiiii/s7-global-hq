@@ -1,4 +1,4 @@
-import { isService, SERVICE_LABELS } from "@/lib/domain";
+import { isService, orderRef, SERVICE_LABELS } from "@/lib/domain";
 import { sendEmail } from "@/lib/email";
 import { SITE_URL } from "@/lib/legal";
 import { formatCents } from "@/lib/utils";
@@ -59,3 +59,46 @@ export async function notifyNewLead(lead: LeadNoticeInput): Promise<boolean> {
   return sendEmail({ to: owner, subject, text, replyTo: lead.email });
 }
 
+
+export interface PaymentAlertInput {
+  id: number;
+  name: string;
+  service: string;
+  /** e.g. "Deposit paid via Stripe" / "Payment amount mismatch — NOT confirmed" */
+  headline: string;
+  amountCents?: number;
+  detail?: string;
+}
+
+export function buildPaymentAlertEmail(input: PaymentAlertInput): {
+  subject: string;
+  text: string;
+} {
+  const ref = orderRef(input.id);
+  return {
+    subject: `S7 payment (${ref}) — ${input.headline}`,
+    text: [
+      input.headline,
+      ``,
+      `Booking: ${ref} — ${serviceLabel(input.service)} — ${input.name}`,
+      input.amountCents !== undefined
+        ? `Amount: ${formatCents(input.amountCents)}`
+        : "",
+      input.detail ? `Detail: ${input.detail}` : "",
+      ``,
+      `Work it here: ${DASHBOARD_URL}`,
+    ]
+      .filter((line) => line !== "")
+      .join("\n"),
+  };
+}
+
+/** Owner payment alert (webhook outcomes). Never throws. */
+export async function notifyOwnerPayment(
+  input: PaymentAlertInput,
+): Promise<boolean> {
+  const owner = process.env.OWNER_EMAIL;
+  if (!owner) return false;
+  const { subject, text } = buildPaymentAlertEmail(input);
+  return sendEmail({ to: owner, subject, text });
+}

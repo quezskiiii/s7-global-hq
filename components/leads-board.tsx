@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "./states";
 import { LeadPhotos } from "./lead-photos";
+import { LeadPayment } from "./lead-payment";
 import {
   PACKAGE_LABELS,
   SERVICE_LABELS,
@@ -36,11 +37,13 @@ export function LeadsBoard({
   links,
   movingDepositCents,
   photoIdsByLead = {},
+  stripeConfigured = false,
 }: {
   initialLeads: Lead[];
   links: PaymentLinks;
   movingDepositCents: number;
   photoIdsByLead?: Record<number, number[]>;
+  stripeConfigured?: boolean;
 }) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [query, setQuery] = useState("");
@@ -230,17 +233,19 @@ export function LeadsBoard({
                         </span>
                       </span>
                     )}
-                    <label className="flex items-center gap-2 text-slate-300">
-                      <input
-                        type="checkbox"
-                        className="h-4 w-4 accent-cyan-500"
-                        checked={lead.depositPaid}
-                        onChange={(e) =>
-                          void patch(lead, { depositPaid: e.target.checked })
-                        }
-                      />
-                      Deposit paid
-                    </label>
+                    {lead.service !== "moving" && lead.service !== "junk" && (
+                      <label className="flex items-center gap-2 text-slate-300">
+                        <input
+                          type="checkbox"
+                          className="h-4 w-4 accent-cyan-500"
+                          checked={lead.depositPaid}
+                          onChange={(e) =>
+                            void patch(lead, { depositPaid: e.target.checked })
+                          }
+                        />
+                        Deposit paid
+                      </label>
+                    )}
                     <Select
                       aria-label={`Stage for ${lead.name}`}
                       value={stage}
@@ -271,7 +276,22 @@ export function LeadsBoard({
                       Approve this order
                     </button>
                   )}
-                  {collection && (
+                  {(lead.service === "moving" || lead.service === "junk") && (
+                    <LeadPayment
+                      lead={lead}
+                      stripeConfigured={stripeConfigured}
+                      onPatch={(id, patchFields) =>
+                        setLeads((prev) =>
+                          prev.map((l) =>
+                            l.id === id ? { ...l, ...patchFields } : l,
+                          ),
+                        )
+                      }
+                    />
+                  )}
+                  {collection &&
+                    lead.service !== "moving" &&
+                    lead.service !== "junk" && (
                     <a
                       href={collection.url}
                       target="_blank"

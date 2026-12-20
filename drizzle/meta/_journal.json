@@ -36,6 +36,13 @@
       "when": 1797753245646,
       "tag": "0004_white_loa",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797754024872,
+      "tag": "0005_fine_apocalypse",
+      "breakpoints": true
     }
   ]
 }
