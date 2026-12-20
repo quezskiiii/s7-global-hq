@@ -7,16 +7,16 @@ export interface NavLink {
   external?: boolean;
 }
 
-/** One menu map for header, mobile menu, and footer. */
+/** Primary menu: 5 clear items. Everything else lives in the footer. */
 export const NAV_LINKS: NavLink[] = [
   { label: "Junk Removal", href: "/services/junk" },
   { label: "Property Managers", href: "/property-managers" },
   { label: "Moving", href: "/services/moving" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Shop / Money Group", href: SHOPIFY_URL, external: true },
+  { label: "Shop", href: SHOPIFY_URL, external: true },
 ];
 
-export const MOBILE_EXTRA_LINKS: NavLink[] = [
+export const FOOTER_EXTRA_LINKS: NavLink[] = [
   { label: "Delivery", href: "/services/delivery" },
   { label: "Maps Setup", href: "/services/maps" },
   { label: "S7 Go Rides", href: RIDES_URL, external: true },
