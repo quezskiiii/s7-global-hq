@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Inter, Sora } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { DiscordLink } from "@/components/discord-link";
 import { Navbar } from "@/components/navbar";
@@ -16,12 +16,6 @@ const inter = Inter({
   display: "swap",
 });
 
-const sora = Sora({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-  variable: "--font-sora",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "S7 Junk Removal & Cleanouts — South Atlanta | S7 Maps & Moving",
@@ -42,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050C1D",
+  themeColor: "#0A1219",
 };
 
 const FOOTER_SERVICES = [
@@ -63,7 +57,7 @@ const FOOTER_COMPANY = [
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`dark ${inter.variable} ${sora.variable}`}>
+    <html lang="en" className={`dark ${inter.variable}`}>
       <body className="min-h-screen bg-navy-950 font-sans">
         <Navbar />
         <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 md:pb-10">

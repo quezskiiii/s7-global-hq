@@ -22,7 +22,7 @@ export async function Navbar() {
       <div className="bg-cyan-500 px-4 py-2 text-center text-[11px] font-extrabold uppercase tracking-widest text-slate-950 sm:text-xs">
         Now booking — Junk removal &amp; cleanouts in South Atlanta&nbsp;|&nbsp;Moving, delivery &amp; Maps also available
       </div>
-      <div className="border-b border-slate-800 bg-navy-950/90 backdrop-blur">
+      <div className="border-b border-cyan-300/25 bg-navy-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:h-16 sm:flex-nowrap sm:gap-4 sm:py-0">
           <Link
             href="/"
@@ -44,7 +44,7 @@ export async function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="hidden rounded-md px-3 py-2 font-semibold text-slate-200 hover:bg-navy-800 hover:text-cyan-300 md:block"
+                className="hidden rounded-full border border-cyan-300/25 px-3 py-2 font-semibold text-slate-200 hover:bg-navy-800 hover:text-cyan-300 md:block"
               >
                 {item.label}
               </Link>
@@ -77,7 +77,7 @@ export async function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="hidden rounded-md px-3 py-2 text-slate-200 hover:bg-navy-800 sm:block"
+                className="hidden rounded-full border border-cyan-300/25 px-3 py-2 text-slate-200 hover:bg-navy-800 sm:block"
               >
                 Sign in
               </Link>
