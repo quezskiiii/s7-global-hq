@@ -16,10 +16,11 @@ export const dynamic = "force-dynamic";
 export default async function BookPage({
   searchParams,
 }: {
-  searchParams: Promise<{ service?: string }>;
+  searchParams: Promise<{ service?: string; source?: string }>;
 }) {
   const settings = await getSettings();
-  const { service } = await searchParams;
+  const { service, source } = await searchParams;
+  const pmSource = source === "property-managers" ? source : undefined;
   const initialService = service === "junk" ? "junk" : "moving";
   const rates = {
     rate1Cents: settings.rate1Cents,
@@ -74,7 +75,19 @@ export default async function BookPage({
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <BookingForm rates={rates} initialService={initialService} />
+          {pmSource && (
+            <p className="mb-4 rounded-xl border border-cyan-800 bg-cyan-950/40 p-4 text-sm text-slate-200">
+              Property-manager cleanout: add the property/unit, access
+              details (lockbox, gate, floor), and your turn deadline in
+              &ldquo;Anything else?&rdquo; — before/after photo documentation
+              and an itemized invoice come with every job.
+            </p>
+          )}
+          <BookingForm
+            rates={rates}
+            initialService={initialService}
+            source={pmSource}
+          />
         </CardContent>
       </Card>
     </div>

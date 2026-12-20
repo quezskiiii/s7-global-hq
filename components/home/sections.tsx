@@ -154,3 +154,35 @@ export function FinalCta() {
     </section>
   );
 }
+
+export function PropertyManagersCta() {
+  return (
+    <section
+      className="grid gap-3 rounded-2xl border border-cyan-500/30 bg-navy-900 p-6 sm:p-8"
+      aria-label="Property managers"
+    >
+      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-400">
+        Property managers · landlords · realtors
+      </p>
+      <h2 className="text-3xl font-bold tracking-tight text-slate-50">
+        Unit turns with photo proof
+      </h2>
+      <p className="max-w-3xl text-slate-300">
+        Tenant cleanouts, bulk trash, and furniture/appliance removal in
+        South Atlanta. Send photos + ZIP for a flat all-in quote with
+        disposal confirmed, then close the turn with before/after photos and
+        an itemized invoice. Start with one cleanout — recurring turns
+        quoted per property.
+      </p>
+      <div>
+        <Link
+          href="/property-managers"
+          className={cn(buttonVariants({ size: "lg" }), "uppercase")}
+        >
+          Property manager cleanouts{" "}
+          <ArrowRight className="h-5 w-5" aria-hidden />
+        </Link>
+      </div>
+    </section>
+  );
+}

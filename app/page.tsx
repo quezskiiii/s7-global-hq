@@ -2,6 +2,7 @@ import { DivisionPanels, Hero } from "@/components/home/hero";
 import { PricingSection } from "@/components/home/pricing-section";
 import {
   FaqPreview,
+  PropertyManagersCta,
   FinalCta,
   HowItWorks,
   Proof,
@@ -30,6 +31,7 @@ export default async function HomePage() {
       <HowItWorks />
       <WhyS7 />
       <Proof />
+      <PropertyManagersCta />
       <FaqPreview />
       <FinalCta />
     </div>

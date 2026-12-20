@@ -26,9 +26,11 @@ export type BookingService = "moving" | "junk";
 export function BookingForm({
   rates,
   initialService = "moving",
+  source,
 }: {
   rates: MovingRates;
   initialService?: BookingService;
+  source?: "property-managers";
 }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string>("");
@@ -94,6 +96,7 @@ export function BookingForm({
       signerName: signerName.trim(),
       marketingPhotoOptIn: marketingOptIn,
       message: String(data.get("message") ?? ""),
+      ...(source ? { source } : {}),
     };
     try {
       const res = await fetch("/api/leads", {
@@ -364,7 +367,15 @@ export function BookingForm({
       <PhotoPicker photos={photos} onChange={setPhotos} />
       <div className="grid gap-2">
         <Label htmlFor="bf-message">Anything else?</Label>
-        <Textarea id="bf-message" name="message" />
+        <Textarea
+          id="bf-message"
+          name="message"
+          defaultValue={
+            source === "property-managers"
+              ? "Property-manager cleanout — property/unit, access (lockbox/gate/floor), and turn deadline:"
+              : undefined
+          }
+        />
       </div>
       {quote &&
         (() => {

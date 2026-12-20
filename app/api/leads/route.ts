@@ -55,6 +55,7 @@ const bookingSchema = z.object({
   signerName: z.string().trim().min(1, "Type your full name to sign."),
   marketingPhotoOptIn: z.boolean().default(false),
   message: z.string().trim().default(""),
+  source: z.enum(["property-managers"]).optional(),
 });
 
 const bodySchema = z.discriminatedUnion("kind", [intakeSchema, bookingSchema]);
@@ -129,6 +130,7 @@ export async function POST(req: Request): Promise<NextResponse> {
       junk
         ? "Disposal/dump fees to be confirmed with the customer before work starts."
         : "",
+      d.source ? `Source: ${d.source}` : "",
       d.message ? `Extra: ${d.message}` : "",
       `Agreement: terms/waiver v${TERMS_VERSION} agreed + signed (typed) by ${d.signerName} at ${new Date().toISOString()}`,
       `Marketing photo opt-in: ${d.marketingPhotoOptIn ? "YES" : "no"}`,

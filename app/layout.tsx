@@ -47,6 +47,7 @@ export const viewport: Viewport = {
 
 const FOOTER_SERVICES = [
   { label: "Junk Removal & Cleanouts", href: "/services/junk" },
+  { label: "Property Managers", href: "/property-managers" },
   { label: "Moving", href: "/services/moving" },
   { label: "Delivery", href: "/services/delivery" },
   { label: "Maps Setup", href: "/services/maps" },

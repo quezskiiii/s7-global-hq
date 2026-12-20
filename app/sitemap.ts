@@ -8,6 +8,7 @@ const PATHS = [
   "/services/moving",
   "/services/delivery",
   "/services/maps",
+  "/property-managers",
   "/pricing",
   "/about",
   "/faq",
