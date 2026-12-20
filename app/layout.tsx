@@ -8,6 +8,7 @@ import { DiscordLink } from "@/components/discord-link";
 import { Navbar } from "@/components/navbar";
 import { StickyCta } from "@/components/sticky-cta";
 import { SwRegister } from "@/components/sw-register";
+import { LEGAL_LINKS } from "@/lib/legal";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -68,7 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <footer className="border-t border-slate-800 py-10">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-4">
+          <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-5">
             <div className="grid content-start gap-2 text-sm text-slate-400">
               <p className="font-display text-base font-extrabold uppercase tracking-tight text-slate-100">
                 S7 <span className="text-cyan-400">Maps</span> &amp; Moving
@@ -106,6 +107,20 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Company
               </p>
               {FOOTER_COMPANY.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-slate-400 hover:text-cyan-300"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+            <nav className="grid content-start gap-2 text-sm" aria-label="Legal">
+              <p className="font-bold uppercase tracking-wide text-slate-200">
+                Legal
+              </p>
+              {LEGAL_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}

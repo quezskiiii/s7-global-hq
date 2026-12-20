@@ -9,6 +9,8 @@ import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
 import { PhotoPicker, preparePhoto, type PickedPhoto } from "./photo-picker";
+import { BookingAgreement } from "./booking-agreement";
+import Link from "next/link";
 import { isCoreServiceZip, normalizeZip } from "@/lib/service-area";
 import {
   junkQuote,
@@ -39,6 +41,11 @@ export function BookingForm({
   const [photos, setPhotos] = useState<PickedPhoto[]>([]);
   const [photosReceived, setPhotosReceived] = useState<number>(0);
   const [outOfArea, setOutOfArea] = useState<boolean>(false);
+  const [agreed, setAgreed] = useState<boolean>(false);
+  const [signerName, setSignerName] = useState<string>("");
+  const [marketingOptIn, setMarketingOptIn] = useState<boolean>(false);
+  const [agreementError, setAgreementError] = useState<string>("");
+  const [emailSent, setEmailSent] = useState<boolean>(false);
 
   const junk = service === "junk";
   const zipValid = normalizeZip(zip) !== null;
@@ -61,6 +68,13 @@ export function BookingForm({
       setZipError("Enter a valid 5-digit ZIP code.");
       return;
     }
+    if (!agreed || signerName.trim() === "") {
+      setAgreementError(
+        "Please check the agreement box and type your full name to sign.",
+      );
+      return;
+    }
+    setAgreementError("");
     setZipError("");
     setStatus("submitting");
     const data = new FormData(e.currentTarget);
@@ -76,6 +90,9 @@ export function BookingForm({
       addresses: String(data.get("addresses") ?? ""),
       zip: normalizeZip(zip) ?? zip,
       photoCount: photos.length,
+      agreedToTerms: agreed,
+      signerName: signerName.trim(),
+      marketingPhotoOptIn: marketingOptIn,
       message: String(data.get("message") ?? ""),
     };
     try {
@@ -98,6 +115,7 @@ export function BookingForm({
           : {};
       setBookingRef(typeof record.ref === "string" ? record.ref : "");
       setOutOfArea(record.outOfArea === true);
+      setEmailSent(record.customerEmailSent === true);
       // Upload photos one by one with the signed token for this lead.
       let received = 0;
       const leadId = typeof record.id === "number" ? record.id : null;
@@ -148,6 +166,25 @@ export function BookingForm({
           confirmed in writing with your quote; reschedule 24+ hours before
           your arrival window. Watch your account for the approval and
           status.
+        </p>
+        <p className="max-w-md text-sm text-slate-300">
+          {emailSent
+            ? "A confirmation email with your booking reference is on its way to the email you entered."
+            : "Save your booking reference above — quote and deposit instructions come in writing once the owner reviews your request."}{" "}
+          <Link href="/terms" className="text-cyan-300 hover:text-cyan-200">
+            Terms
+          </Link>{" "}
+          ·{" "}
+          <Link
+            href="/cancellation"
+            className="text-cyan-300 hover:text-cyan-200"
+          >
+            Cancellation policy
+          </Link>{" "}
+          ·{" "}
+          <Link href="/waiver" className="text-cyan-300 hover:text-cyan-200">
+            Waiver
+          </Link>
         </p>
         {photos.length > 0 && (
           <p className="text-sm font-semibold text-cyan-300">
@@ -392,6 +429,15 @@ export function BookingForm({
             </div>
           );
         })()}
+      <BookingAgreement
+        agreed={agreed}
+        onAgreedChange={setAgreed}
+        signerName={signerName}
+        onSignerNameChange={setSignerName}
+        marketingOptIn={marketingOptIn}
+        onMarketingOptInChange={setMarketingOptIn}
+        error={agreementError}
+      />
       <Button type="submit" size="lg" disabled={status === "submitting" || !quote}>
         {status === "submitting"
           ? photos.length > 0

@@ -5,6 +5,11 @@ import { hasDashboardAccess } from "@/lib/access";
 import { canAdvance, isStage, toStage } from "@/lib/domain";
 import { deleteLead, getLead, updateLead } from "@/lib/leads";
 import { listTeamEmails } from "@/lib/team";
+import {
+  notifyCustomerApproved,
+  notifyCustomerDepositPaid,
+} from "@/lib/customer-email";
+import { getSettings } from "@/lib/settings";
 
 const patchSchema = z.object({
   stage: z.string().refine(isStage, "Invalid stage.").optional(),
@@ -41,11 +46,11 @@ export async function PATCH(
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid update." }, { status: 400 });
   }
+  const lead = await getLead(leadId);
+  if (!lead) {
+    return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+  }
   if (parsed.data.stage !== undefined) {
-    const lead = await getLead(leadId);
-    if (!lead) {
-      return NextResponse.json({ error: "Lead not found." }, { status: 404 });
-    }
     const approvedAfter = parsed.data.approved ?? lead.approved;
     const allowed = canAdvance({
       approved: approvedAfter,
@@ -60,6 +65,18 @@ export async function PATCH(
     }
   }
   await updateLead(leadId, parsed.data);
+  // Customer emails on the two money-relevant flips (junk/moving only).
+  // Senders never throw, so email can never fail the dashboard update.
+  const labor = lead.service === "junk" || lead.service === "moving";
+  if (labor && lead.email) {
+    if (parsed.data.approved === true && !lead.approved) {
+      await notifyCustomerApproved(lead);
+    }
+    if (parsed.data.depositPaid === true && !lead.depositPaid) {
+      const settings = await getSettings();
+      await notifyCustomerDepositPaid(lead, settings.depositCents);
+    }
+  }
   return NextResponse.json({ ok: true });
 }
 

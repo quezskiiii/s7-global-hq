@@ -33,6 +33,10 @@ export const leads = sqliteTable("leads", {
   outOfArea: integer("out_of_area", { mode: "boolean" })
     .notNull()
     .default(false),
+  /** When the customer checked the terms/waiver agreement (epoch ms, 0 = none). */
+  termsAgreedAt: integer("terms_agreed_at").notNull().default(0),
+  /** TERMS_VERSION (lib/legal.ts) the customer agreed to ("" = none). */
+  termsVersion: text("terms_version").notNull().default(""),
   createdAt: integer("created_at").notNull(),
 });
 

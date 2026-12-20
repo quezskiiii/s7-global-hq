@@ -5,6 +5,8 @@ import { createLead } from "@/lib/leads";
 import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 import { notifyNewLead } from "@/lib/notify";
+import { notifyCustomerRequestReceived } from "@/lib/customer-email";
+import { TERMS_VERSION } from "@/lib/legal";
 import { AUTHORIZATION_LOG_LINE, isMapsService } from "@/lib/disclosure";
 import { isCoreServiceZip, normalizeZip } from "@/lib/service-area";
 import { MAX_PHOTOS } from "@/lib/photo-rules";
@@ -44,6 +46,14 @@ const bookingSchema = z.object({
     .trim()
     .refine((v) => normalizeZip(v) !== null, "Enter a valid 5-digit ZIP code."),
   photoCount: z.number().int().min(0).max(MAX_PHOTOS).default(0),
+  agreedToTerms: z.literal(true, {
+    errorMap: () => ({
+      message:
+        "Please agree to the Terms of Service and Removal Authorization to submit.",
+    }),
+  }),
+  signerName: z.string().trim().min(1, "Type your full name to sign."),
+  marketingPhotoOptIn: z.boolean().default(false),
   message: z.string().trim().default(""),
 });
 
@@ -120,6 +130,8 @@ export async function POST(req: Request): Promise<NextResponse> {
         ? "Disposal/dump fees to be confirmed with the customer before work starts."
         : "",
       d.message ? `Extra: ${d.message}` : "",
+      `Agreement: terms/waiver v${TERMS_VERSION} agreed + signed (typed) by ${d.signerName} at ${new Date().toISOString()}`,
+      `Marketing photo opt-in: ${d.marketingPhotoOptIn ? "YES" : "no"}`,
     ]
       .filter(Boolean)
       .join("\n");
@@ -136,8 +148,24 @@ export async function POST(req: Request): Promise<NextResponse> {
       estimateCents: quote.totalCents,
       zip,
       outOfArea,
+      termsAgreedAt: Date.now(),
+      termsVersion: TERMS_VERSION,
     });
-    await notifyNewLead(lead);
+    // Owner alert + customer confirmation. Neither can fail the booking:
+    // both senders swallow errors and skip when email is unconfigured.
+    const [, customerEmailSent] = await Promise.all([
+      notifyNewLead(lead),
+      notifyCustomerRequestReceived({
+        id: lead.id,
+        name: d.name,
+        email: d.email,
+        service: d.service,
+        date: d.date,
+        zip,
+        photoCount: d.photoCount,
+        outOfArea,
+      }),
+    ]);
     return NextResponse.json(
       {
         ok: true,
@@ -145,6 +173,7 @@ export async function POST(req: Request): Promise<NextResponse> {
         ref: orderRef(lead.id),
         estimateCents: quote.totalCents,
         outOfArea,
+        customerEmailSent,
         uploadToken: issueUploadToken(lead.id),
       },
       { status: 201 },

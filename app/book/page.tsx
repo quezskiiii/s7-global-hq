@@ -9,6 +9,7 @@ import { BookingForm } from "@/components/booking-form";
 import { ProgressSteps } from "@/components/progress-steps";
 import { getSettings } from "@/lib/settings";
 import { formatCents } from "@/lib/utils";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +43,23 @@ export default async function BookPage({
           on hourly labor. The {formatCents(settings.depositCents)} deposit
           is due only after you accept your final quote, and it is credited
           toward your total. Deposit terms are confirmed in writing with
-          your quote; reschedule 24+ hours before your arrival window.
+          your quote; reschedule 24+ hours before your arrival window. See
+          our{" "}
+          <Link href="/terms" className="text-cyan-300 hover:text-cyan-200">
+            Terms
+          </Link>
+          ,{" "}
+          <Link
+            href="/cancellation"
+            className="text-cyan-300 hover:text-cyan-200"
+          >
+            cancellation policy
+          </Link>
+          , and{" "}
+          <Link href="/waiver" className="text-cyan-300 hover:text-cyan-200">
+            removal waiver
+          </Link>
+          .
         </p>
       </div>
       <ProgressSteps active={1} />
