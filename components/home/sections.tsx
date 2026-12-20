@@ -141,8 +141,8 @@ export function FinalCta() {
         job.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Link href="/intake" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-          Get Started
+        <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
+          Book Junk Removal
         </Link>
         <Link
           href="/account"

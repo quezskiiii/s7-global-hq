@@ -37,8 +37,8 @@ export default async function PricingPage() {
       </div>
       <PricingSection rates={rates} />
       <div className="flex flex-wrap gap-3">
-        <Link href="/intake" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-          Start Your S7 Request
+        <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
+          Book Junk Removal
         </Link>
         <Link
           href="/faq"

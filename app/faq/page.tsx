@@ -39,8 +39,8 @@ export default function FaqPage() {
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <p className="text-slate-300">Still deciding?</p>
-        <Link href="/intake" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-          Start Your S7 Request
+        <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
+          Book Junk Removal
         </Link>
       </div>
     </div>

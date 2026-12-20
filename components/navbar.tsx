@@ -1,18 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MessagesSquare } from "lucide-react";
 import { auth } from "@/lib/auth";
 import { isOwner } from "@/lib/owner";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { LogoutButton } from "./logout-button";
+import { DesktopNav, MobileMenu } from "./nav-menu";
 
-const NAV_LINKS = [
-  { label: "Services", href: "/#services" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "About", href: "/about" },
-  { label: "FAQ", href: "/faq" },
-];
 
 export async function Navbar() {
   const user = await auth.getSession();
@@ -23,7 +17,7 @@ export async function Navbar() {
         Now booking — Junk removal &amp; cleanouts in South Atlanta
         <span className="hidden sm:inline">&nbsp;|&nbsp;Moving, delivery &amp; Maps also available</span>
       </div>
-      <div className="border-b border-cyan-300/25 bg-navy-950/90 backdrop-blur">
+      <div className="relative border-b border-cyan-300/25 bg-navy-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:h-16 sm:gap-4 sm:py-0">
           <Link
             href="/"
@@ -41,21 +35,7 @@ export async function Navbar() {
             </span>
           </Link>
           <nav className="flex items-center gap-1 text-sm sm:gap-2">
-            {NAV_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="hidden rounded-full border border-cyan-300/25 px-3 py-2 font-semibold text-slate-200 hover:bg-navy-800 hover:text-cyan-300 md:block"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <Link
-              href="/community"
-              className="hidden items-center gap-1 rounded-md px-3 py-2 text-slate-200 hover:bg-navy-800 lg:flex"
-            >
-              <MessagesSquare className="h-4 w-4" aria-hidden /> Community
-            </Link>
+            <DesktopNav />
             {user ? (
               <>
                 {owner ? (
@@ -89,6 +69,10 @@ export async function Navbar() {
             >
               Book Junk Removal
             </Link>
+            <MobileMenu
+              accountHref={user ? (owner ? "/dashboard" : "/account") : "/login"}
+              accountLabel={user ? (owner ? "Dashboard" : "My requests") : "Sign in"}
+            />
           </nav>
         </div>
       </div>

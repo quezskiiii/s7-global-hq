@@ -48,6 +48,10 @@ const FOOTER_SERVICES = [
 ];
 
 const FOOTER_COMPANY = [
+  { label: "Book Junk Removal", href: "/book?service=junk" },
+  { label: "Shop / Money Group", href: "https://s7globalmoneygroup.myshopify.com" },
+  { label: "S7 Go Rides", href: "https://s7globalmoneygroup.myshopify.com/pages/s7-go-rides" },
+  { label: "My Requests", href: "/account" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
