@@ -14,7 +14,7 @@ export async function Navbar() {
   return (
     <header className="sticky top-0 z-40">
       <div className="w-full bg-cyan-500 px-3 py-2 text-center text-[11px] font-extrabold uppercase leading-snug tracking-wide text-slate-950 sm:text-xs sm:tracking-widest">
-        Now booking — Junk removal &amp; cleanouts in South Atlanta
+        Now booking Mon-Sat — Junk removal &amp; cleanouts in South Atlanta
         <span className="hidden sm:inline">&nbsp;|&nbsp;Moving, delivery &amp; Maps also available</span>
       </div>
       <div className="relative border-b border-cyan-300/25 bg-navy-950/90 backdrop-blur">
@@ -25,13 +25,13 @@ export async function Navbar() {
           >
             <Image
               src="/logo.svg"
-              alt="S7 Maps & Moving logo"
+              alt="S7 Global Solutions logo"
               width={36}
               height={36}
               className="h-9 w-9 rounded-lg"
             />
             <span className="whitespace-nowrap text-base sm:text-lg">
-              S7 <span className="text-cyan-400">Maps</span> &amp; Moving
+              S7 <span className="text-cyan-300">Global</span> Solutions
             </span>
           </Link>
           <nav className="flex items-center gap-1 text-sm sm:gap-2">

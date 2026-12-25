@@ -175,7 +175,9 @@ export function isBookableDate(date: string, today: string): boolean {
   const parsed = new Date(`${date}T12:00:00Z`);
   if (Number.isNaN(parsed.getTime())) return false;
   if (parsed.toISOString().slice(0, 10) !== date) return false;
-  return date >= today;
+  if (date < today) return false;
+  // S7 books Monday-Saturday; Sundays are unavailable.
+  return parsed.getUTCDay() !== 0;
 }
 
 /**

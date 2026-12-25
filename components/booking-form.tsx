@@ -48,6 +48,11 @@ export function BookingForm({
   const [marketingOptIn, setMarketingOptIn] = useState<boolean>(false);
   const [agreementError, setAgreementError] = useState<string>("");
   const [emailSent, setEmailSent] = useState<boolean>(false);
+  const [date, setDate] = useState<string>("");
+  const [dateError, setDateError] = useState<string>("");
+  const todayStr = new Date().toLocaleDateString("en-CA");
+  const dateIsSunday = date !== "" && new Date(`${date}T12:00:00Z`).getUTCDay() === 0;
+  const dateIsPast = date !== "" && date < todayStr;
 
   const junk = service === "junk";
   const zipValid = normalizeZip(zip) !== null;
@@ -66,6 +71,11 @@ export function BookingForm({
 
   async function onSubmit(e: FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
+    if (!date || dateIsPast || dateIsSunday) {
+      setDateError("Choose an available date: Monday-Saturday. Sundays and past dates are unavailable.");
+      return;
+    }
+    setDateError("");
     if (!zipValid) {
       setZipError("Enter a valid 5-digit ZIP code.");
       return;
@@ -273,8 +283,15 @@ export function BookingForm({
             name="date"
             type="date"
             required
-            min={new Date().toLocaleDateString("en-CA")}
+            min={todayStr}
+            value={date}
+            onChange={(e) => { setDate(e.target.value); setDateError(""); }}
+            aria-invalid={dateIsSunday || dateIsPast || dateError !== ""}
           />
+          <p className="text-xs text-slate-500">Available Monday-Saturday. Sundays unavailable.</p>
+          {(dateIsSunday || dateIsPast || dateError) && (
+            <p className="text-xs font-semibold text-amber-300">{dateError || "That date is unavailable — pick Monday-Saturday, today or later."}</p>
+          )}
         </div>
         <div className="grid gap-2">
           <Label htmlFor="bf-crew">Crew size *</Label>
@@ -435,7 +452,7 @@ export function BookingForm({
               <p className="pt-1.5 text-xs text-slate-500">
                 {junk
                   ? "Estimate only. Final all-in total (including disposal) is confirmed after owner review and approved by you before any deposit is due. Deposit is credited toward your total; deposit terms are confirmed in writing with your quote. Reschedule 24+ hours before your arrival window."
-                  : "Labor only — you provide the truck. Final total is confirmed after owner review and approved by you before any deposit is due; deposit is credited toward your total. Deposit terms are confirmed in writing with your quote. Reschedule 24+ hours before your arrival window."}
+                  : "Labor only — you provide the truck. Final total is confirmed after owner review and approved by you before any deposit is due; deposit is credited toward your total. Deposit terms are confirmed in writing with your quote. Reschedule 24+ hours before your arrival window. Payment is through secure S7 Global Solutions checkout after quote approval — never pay before your written quote."}
               </p>
             </div>
           );

@@ -17,7 +17,7 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
-  title: "S7 Junk Removal & Cleanouts — South Atlanta | S7 Maps & Moving",
+  title: "S7 Junk Removal & Cleanouts — South Atlanta | S7 Global Solutions",
   description:
     "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. Part of S7 Global Solutions.",
   icons: {
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     description:
       "Send photos, get a flat quote. Junk removal and cleanouts across South Atlanta — deposit only after you approve your quote.",
     url: "https://s7-maps-moving.vercel.app",
-    siteName: "S7 Maps & Moving",
+    siteName: "S7 Global Solutions",
     type: "website",
   },
   twitter: {
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A1219",
+  themeColor: "#0A0A0F",
 };
 
 const FOOTER_SERVICES = [
@@ -81,7 +81,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-5">
             <div className="grid content-start gap-2 text-sm text-slate-400">
               <p className="font-display text-base font-extrabold uppercase tracking-tight text-slate-100">
-                S7 <span className="text-cyan-400">Maps</span> &amp; Moving
+                S7 <span className="text-cyan-300">Global</span> Solutions
               </p>
               <Image
                 src="/global-logo.svg"
@@ -156,7 +156,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
           <p className="mx-auto mt-8 max-w-6xl px-4 text-xs leading-relaxed text-slate-500">
-            S7 Maps &amp; Moving (S7 Global LLC) is an independent provider —
+            S7 Global Solutions (operated by S7 Global LLC) is an independent provider —
             not affiliated with Google or Apple. Google Business Profile and
             Apple Maps listings are free from Google and Apple; our fees cover
             our setup and management work only, and you keep ownership of

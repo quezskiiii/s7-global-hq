@@ -36,7 +36,7 @@ const bookingSchema = z.object({
     .min(1, "Pick a date.")
     .refine(
       (d) => isBookableDate(d, todayEastern()),
-      "Pick a date that isn't in the past.",
+      "Pick an available date: Monday-Saturday, not in the past. Sundays are unavailable.",
     ),
   crew: z.union([z.literal(1), z.literal(2), z.literal(3)]),
   hours: z.number().positive("Hours must be positive."),

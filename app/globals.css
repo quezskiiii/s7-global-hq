@@ -7,35 +7,35 @@
 }
 
 @theme {
-  /* Emerald Orbit tokens matched to s7globalmoneygroup.myshopify.com:
-     navy #0A1219 / navy2 #0F1D29 / card #12232F, emerald #10B981,
-     gold #E8B33C, text #EAF2F0, muted #A7B8B2, gold line rgba(232,179,60,.25).
+  /* S7 Global Solutions tokens matched to main Shopify store:
+     obsidian #0A0A0F / charcoal #121218, amber #FFB020,
+     blue-to-cyan CTA #1E7BFF→#19C2E6, text #F5F7FA, muted #A8B0BF.
      Existing navy/cyan/slate class names remapped onto those tokens. */
-  --color-navy-950: #0a1219;
-  --color-navy-900: #0f1d29;
-  --color-navy-850: #12232f;
-  --color-navy-800: #12232f;
-  --color-navy-700: #1a3040;
-  --color-navy-600: #24404f;
-  --color-cyan-100: #d1fae5;
-  --color-cyan-200: #a7f3d0;
-  --color-cyan-300: #e8b33c;
-  --color-cyan-400: #10b981;
-  --color-cyan-500: #22c55e;
-  --color-cyan-600: #0d9464;
-  --color-cyan-800: #14532d;
-  --color-cyan-950: #04120b;
+  --color-navy-950: #0a0a0f;
+  --color-navy-900: #121218;
+  --color-navy-850: #17171f;
+  --color-navy-800: #17171f;
+  --color-navy-700: #1e1e28;
+  --color-navy-600: #2a2a38;
+  --color-cyan-100: #dbeafe;
+  --color-cyan-200: #93c5fd;
+  --color-cyan-300: #ffb020;
+  --color-cyan-400: #19c2e6;
+  --color-cyan-500: #1e7bff;
+  --color-cyan-600: #1565d8;
+  --color-cyan-800: #1e3a5f;
+  --color-cyan-950: #071018;
   --color-slate-50: #ffffff;
-  --color-slate-100: #eaf2f0;
-  --color-slate-200: #d7e4df;
-  --color-slate-300: #c3d4cd;
-  --color-slate-400: #a7b8b2;
-  --color-slate-500: #8ba39a;
-  --color-slate-600: #5f7a6e;
-  --color-slate-700: #3d5548;
-  --color-slate-800: #2c4034;
-  --color-slate-900: #0f1d29;
-  --color-slate-950: #04120b;
+  --color-slate-100: #f5f7fa;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #c7cedb;
+  --color-slate-400: #a8b0bf;
+  --color-slate-500: #8b94a7;
+  --color-slate-600: #6b7280;
+  --color-slate-700: #3f4756;
+  --color-slate-800: #2a2f3a;
+  --color-slate-900: #121218;
+  --color-slate-950: #071018;
   --radius-md: 10px;
   --radius-lg: 14px;
   --radius-xl: 18px;
