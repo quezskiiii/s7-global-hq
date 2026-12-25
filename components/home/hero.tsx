@@ -16,7 +16,7 @@ export function Hero() {
     <section className="reveal grid items-center gap-8 pt-2 lg:grid-cols-2">
       <div className="grid gap-5">
         <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-400">
-          S7 Global · Junk Removal &amp; Cleanouts · South Atlanta
+          S7 Global Solutions · Junk Removal &amp; Cleanouts · South Atlanta
         </p>
         <h1 className="text-[42px] font-extrabold leading-[1.02] tracking-tight text-slate-50 sm:text-6xl xl:text-7xl">
           Point at it. <span className="text-cyan-400">We haul it.</span> Gone.
@@ -30,10 +30,10 @@ export function Hero() {
             <Truck className="h-5 w-5" aria-hidden /> Book Junk Removal
           </Link>
           <Link
-            href="/property-managers"
+            href="/book"
             className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "uppercase")}
           >
-            <Building2 className="h-5 w-5" aria-hidden /> Property Managers
+            <Building2 className="h-5 w-5" aria-hidden /> Moving Labor & More
           </Link>
         </div>
         <ul className="grid gap-1.5 text-sm text-slate-300 sm:grid-cols-2">
@@ -53,12 +53,12 @@ export function Hero() {
       </div>
       <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20">
         <Image
-          src="/images/hero-atlanta.jpg"
-          alt="Atlanta skyline at blue hour with a moving truck and map pins"
+          src="/global-logo.svg"
+          alt="S7 Global Solutions logo"
           width={1200}
           height={900}
           priority
-          className="h-64 w-full object-cover sm:h-80 lg:h-full"
+          className="h-64 w-full object-contain p-10 sm:h-80 lg:h-full"
         />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent" />
         <p className="absolute bottom-4 left-4 rounded-full border border-cyan-500/40 bg-navy-950/80 px-4 py-1.5 text-sm font-bold text-slate-100">

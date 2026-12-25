@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import "./globals.css";
-import { DiscordLink } from "@/components/discord-link";
 import { Navbar } from "@/components/navbar";
 import { StickyCta } from "@/components/sticky-cta";
 import { SwRegister } from "@/components/sw-register";
@@ -20,7 +19,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "S7 Junk Removal & Cleanouts — South Atlanta | S7 Maps & Moving",
   description:
-    "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. An S7 Global business.",
+    "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. Part of S7 Global Solutions.",
   icons: {
     icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     apple: "/logo.svg",
@@ -53,7 +52,6 @@ export const viewport: Viewport = {
 
 const FOOTER_SERVICES = [
   { label: "Junk Removal & Cleanouts", href: "/services/junk" },
-  { label: "Property Managers", href: "/property-managers" },
   { label: "Moving", href: "/services/moving" },
   { label: "Delivery", href: "/services/delivery" },
   { label: "Maps Setup", href: "/services/maps" },
@@ -79,7 +77,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 md:pb-10">
           {children}
         </main>
-        <footer className="border-t border-slate-800 py-10">
+        <footer className="border-t border-slate-800 pb-28 pt-10 md:pb-10">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-5">
             <div className="grid content-start gap-2 text-sm text-slate-400">
               <p className="font-display text-base font-extrabold uppercase tracking-tight text-slate-100">
@@ -97,7 +95,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 reviewed by the owner during business hours and lands in one
                 place.
               </p>
-              <DiscordLink division="general" />
             </div>
             <nav className="grid content-start gap-2 text-sm" aria-label="Services">
               <p className="font-bold uppercase tracking-wide text-slate-200">

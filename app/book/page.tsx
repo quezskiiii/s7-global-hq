@@ -14,6 +14,12 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = {
+  title: "Book Junk Removal or Moving Labor — Metro Atlanta | S7 Global Solutions",
+  description:
+    "Send photos, get a flat quote, $50 deposit only after you approve. Junk removal and moving labor across Metro Atlanta.",
+};
+
 const JUNK_TIERS = [
   { price: "$125", label: "Minimum pickup" },
   { price: "$249", label: "Single room" },

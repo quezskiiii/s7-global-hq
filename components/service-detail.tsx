@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, BadgeCheck } from "lucide-react";
-import { DiscordLink } from "@/components/discord-link";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { MAPS_PACKAGES, type ServiceInfo } from "@/lib/catalog";
@@ -28,7 +27,7 @@ export function ServiceDetail({
 
       <section className="relative overflow-hidden rounded-2xl border border-slate-800">
         <Image
-          src={service.image}
+          src="/global-logo.svg"
           alt={service.name}
           width={1200}
           height={620}
@@ -107,7 +106,6 @@ export function ServiceDetail({
               </ul>
             </div>
           )}
-          <DiscordLink division={service.slug} />
         </div>
 
         <aside className="grid content-start gap-3 rounded-2xl border border-cyan-500/30 bg-navy-900 p-6">
