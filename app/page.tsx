@@ -2,7 +2,6 @@ import { Hero } from "@/components/home/hero";
 import { PricingSection } from "@/components/home/pricing-section";
 import {
   FaqPreview,
-  PropertyManagersCta,
   FinalCta,
   HowItWorks,
 } from "@/components/home/sections";
@@ -26,7 +25,6 @@ export default async function HomePage() {
       <HowItWorks />
       <PricingSection rates={rates} />
       <ServiceCards />
-      <PropertyManagersCta />
       <FaqPreview />
       <FinalCta />
     </div>
