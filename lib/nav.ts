@@ -10,7 +10,6 @@ export interface NavLink {
 /** Primary menu: 5 clear items. Everything else lives in the footer. */
 export const NAV_LINKS: NavLink[] = [
   { label: "Junk Removal", href: "/services/junk" },
-  { label: "Property Managers", href: "/property-managers" },
   { label: "Moving", href: "/services/moving" },
   { label: "Pricing", href: "/pricing" },
   { label: "Shop", href: SHOPIFY_URL, external: true },
