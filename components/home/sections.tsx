@@ -126,8 +126,8 @@ export function FinalCta() {
         <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
           Book Junk Removal
         </Link>
-        <Link href="/property-managers" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "uppercase")}>
-          Property Managers
+        <Link href="/pricing" className={cn(buttonVariants({ variant: "outline", size: "lg" }), "uppercase")}>
+          See Pricing
         </Link>
       </div>
     </section>
