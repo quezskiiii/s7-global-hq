@@ -1,132 +1,86 @@
 import Link from "next/link";
-import { ArrowRight, MapPin, Truck } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-300/20 bg-[#071426] shadow-[0_30px_100px_rgba(0,0,0,0.38)]">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(34,211,238,0.18),transparent_32%),radial-gradient(circle_at_12%_90%,rgba(14,165,233,0.12),transparent_36%)]" />
-      <div className="relative grid gap-10 px-6 py-9 sm:px-10 sm:py-12 lg:grid-cols-[1.02fr_.98fr] lg:items-center lg:px-14 lg:py-16">
-        <div className="reveal relative z-10 grid content-center gap-6">
-          <div className="inline-flex w-fit items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.18em] text-cyan-200">
-            <MapPin className="h-3.5 w-3.5" aria-hidden />
-            Atlanta, Georgia · Nationwide Maps Setup
+    <section className="relative isolate overflow-hidden rounded-[2rem] border border-cyan-200/15 bg-[#071426] shadow-[0_28px_90px_rgba(0,0,0,0.32)]">
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_18%_18%,rgba(34,211,238,0.16),transparent_32%),radial-gradient(circle_at_85%_80%,rgba(14,165,233,0.18),transparent_34%)]" />
+      <div className="relative grid gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[1.04fr_.96fr] lg:items-center lg:px-14 lg:py-16">
+        <div className="max-w-2xl">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-300/10 px-3.5 py-2 text-[10px] font-black uppercase tracking-[0.2em] text-cyan-100">
+            <span className="h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_14px_rgba(103,232,249,0.9)]" />
+            S7 Maps &amp; Moving · Atlanta, Georgia
           </div>
-          <div className="grid gap-4">
-            <p className="text-sm font-bold uppercase tracking-[0.28em] text-slate-400">S7 Maps &amp; Moving</p>
-            <h1 className="max-w-3xl font-display text-4xl font-black uppercase leading-[0.98] tracking-[-0.055em] text-white sm:text-5xl lg:text-[4.2rem]">
-              Get found.
-              <br />
-              Get it moved.
-              <br />
-              <span className="bg-gradient-to-r from-cyan-200 via-cyan-400 to-sky-500 bg-clip-text text-transparent">Get it hauled.</span>
-            </h1>
-            <p className="max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
-              Junk removal and cleanouts, moving labor, and local delivery across Metro Atlanta — plus Google Business Profile and Apple Maps setup for businesses nationwide.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/book?service=junk"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-cyan-400 px-6 py-3 text-sm font-extrabold uppercase tracking-wide text-[#061321] shadow-[0_10px_32px_rgba(34,211,238,0.2)] transition hover:-translate-y-0.5 hover:bg-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
-            >
-              Book junk removal <ArrowRight className="h-4 w-4" aria-hidden />
+          <h1 className="font-display text-4xl font-black leading-[1.02] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
+            Get found.
+            <br />
+            Get it moved.
+            <br />
+            <span className="bg-gradient-to-r from-cyan-200 via-cyan-300 to-sky-400 bg-clip-text text-transparent">Get it hauled.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-8 text-slate-300 sm:text-lg">
+            Junk removal and cleanouts, moving labor, and local delivery across Metro Atlanta — plus business map setup nationwide.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/book?service=junk" className="inline-flex min-h-13 items-center justify-center gap-3 rounded-xl bg-cyan-300 px-6 py-3.5 text-sm font-black text-[#061321] shadow-[0_10px_30px_rgba(34,211,238,0.2)] transition hover:-translate-y-0.5 hover:bg-cyan-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
+              Book junk removal
+              <svg aria-hidden viewBox="0 0 20 20" className="h-4 w-4" fill="none"><path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </Link>
-            <Link
-              href="#services"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-bold uppercase tracking-wide text-white transition hover:border-cyan-300/50 hover:bg-cyan-300/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
-            >
-              Explore services
+            <Link href="#services" className="inline-flex min-h-13 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-bold text-white transition hover:border-cyan-200/40 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200">
+              Explore S7 services
             </Link>
           </div>
-          <div className="grid gap-3 border-t border-white/10 pt-5 sm:grid-cols-3">
-            <div>
-              <p className="text-sm font-extrabold text-white">2-hour minimum</p>
-              <p className="text-xs text-slate-400">Junk removal jobs</p>
-            </div>
-            <div>
-              <p className="text-sm font-extrabold text-white">$50 deposit</p>
-              <p className="text-xs text-slate-400">After quote approval</p>
-            </div>
-            <div>
-              <p className="text-sm font-extrabold text-white">Metro Atlanta</p>
-              <p className="text-xs text-slate-400">Local service area</p>
-            </div>
+          <div className="mt-9 grid max-w-lg grid-cols-3 gap-3 border-t border-white/10 pt-6">
+            <div><p className="font-display text-xl font-black text-white">2 hr</p><p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Junk minimum</p></div>
+            <div><p className="font-display text-xl font-black text-white">$50</p><p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Booking deposit</p></div>
+            <div><p className="font-display text-xl font-black text-white">Metro</p><p className="mt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Atlanta service</p></div>
           </div>
         </div>
-
-        <div className="relative mx-auto w-full max-w-[620px]">
-          <div className="absolute -inset-5 rounded-[2.5rem] bg-cyan-400/10 blur-3xl" aria-hidden />
-          <div className="relative overflow-hidden rounded-[1.7rem] border border-cyan-200/20 bg-gradient-to-br from-[#102a43] via-[#0b1c30] to-[#07111f] p-3 shadow-2xl">
+        <div className="relative mx-auto w-full max-w-[560px]">
+          <div className="absolute -inset-8 rounded-full bg-cyan-300/10 blur-3xl" />
+          <div className="relative overflow-hidden rounded-[1.6rem] border border-cyan-100/15 bg-gradient-to-br from-[#12334d] via-[#0b2034] to-[#071426] p-3 shadow-2xl">
             <div className="flex items-center justify-between px-3 py-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.24em] text-cyan-200">S7 · Atlanta moves</span>
-              <span className="rounded-full border border-cyan-200/20 bg-cyan-200/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-cyan-100">Train. Build. Move.</span>
+              <span className="text-[9px] font-black uppercase tracking-[0.22em] text-cyan-100/80">Local service · Nationwide maps</span>
+              <span className="rounded-full border border-cyan-200/20 bg-cyan-200/10 px-2.5 py-1 text-[9px] font-bold text-cyan-100">S7 / ATL</span>
             </div>
-            <svg viewBox="0 0 720 520" role="img" aria-label="Illustration of an S7 moving truck in front of the Atlanta skyline" className="h-auto w-full">
+            <svg role="img" aria-label="Illustration of an S7 moving truck in front of an Atlanta-inspired skyline" viewBox="0 0 680 470" className="h-auto w-full">
               <defs>
-                <linearGradient id="s7-sky" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#164767" />
-                  <stop offset="58%" stopColor="#0c2942" />
-                  <stop offset="100%" stopColor="#081626" />
-                </linearGradient>
-                <linearGradient id="s7-truck" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#e7fbff" />
-                  <stop offset="100%" stopColor="#8bbacb" />
-                </linearGradient>
-                <linearGradient id="s7-cyan" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#22d3ee" />
-                  <stop offset="100%" stopColor="#38bdf8" />
-                </linearGradient>
+                <linearGradient id="s7-sky" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#164565" /><stop offset="1" stopColor="#081827" /></linearGradient>
+                <linearGradient id="s7-truck" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#b9f5ff" /><stop offset="1" stopColor="#36b7d9" /></linearGradient>
+                <linearGradient id="s7-road" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#142b40" /><stop offset="1" stopColor="#07111f" /></linearGradient>
               </defs>
-              <rect width="720" height="520" rx="22" fill="url(#s7-sky)" />
-              <circle cx="550" cy="112" r="70" fill="#22d3ee" opacity=".12" />
-              <circle cx="550" cy="112" r="45" fill="#67e8f9" opacity=".12" />
-              <path d="M0 360 L720 360 L720 520 L0 520Z" fill="#07111f" />
-              <path d="M0 398 Q180 375 360 405 T720 390 L720 520 L0 520Z" fill="#0b1d30" />
-              <g fill="#163d58" stroke="#2a6a88" strokeWidth="2">
-                <path d="M35 360V230H102V360Z" />
-                <path d="M112 360V190H178V360Z" />
-                <path d="M188 360V250H242V360Z" />
-                <path d="M252 360V165H324V360Z" />
-                <path d="M336 360V215H390V360Z" />
-                <path d="M402 360V135H477V360Z" />
-                <path d="M490 360V230H548V360Z" />
-                <path d="M560 360V185H628V360Z" />
-                <path d="M638 360V255H690V360Z" />
+              <rect x="1" y="1" width="678" height="468" rx="22" fill="url(#s7-sky)" />
+              <circle cx="526" cy="100" r="48" fill="#7deaff" opacity=".12" />
+              <circle cx="526" cy="100" r="27" fill="#a5f3fc" opacity=".18" />
+              <g fill="#0a1b2c" stroke="#3b9fc2" strokeOpacity=".45" strokeWidth="2">
+                <path d="M30 336V205h55v131M94 336V154h68v182M172 336V225h52v111M235 336V116h73v220M320 336V190h53v146M387 336V142h68v194M468 336V214h48v122M526 336V174h72v162M608 336V228h42v108" />
               </g>
-              <g fill="#67e8f9" opacity=".55">
-                {Array.from({length: 6}).map((_,i) => <rect key={i} x={48+i*11} y="250" width="4" height="7" rx="1" />)}
-                {Array.from({length: 6}).map((_,i) => <rect key={i} x={126+i*10} y="211" width="4" height="7" rx="1" />)}
-                {Array.from({length: 7}).map((_,i) => <rect key={i} x={267+i*9} y="186" width="4" height="7" rx="1" />)}
-                {Array.from({length: 7}).map((_,i) => <rect key={i} x={417+i*9} y="157" width="4" height="7" rx="1" />)}
-                {Array.from({length: 6}).map((_,i) => <rect key={i} x={575+i*9} y="207" width="4" height="7" rx="1" />)}
+              <g fill="#77dff5" opacity=".55">
+                <path d="M109 174h8v12h-8zm20 0h8v12h-8zm0 25h8v12h-8zm-20 0h8v12h-8zM252 137h9v13h-9zm25 0h9v13h-9zm-25 28h9v13h-9zm25 28h9v13h-9zM404 163h8v13h-8zm23 0h8v13h-8zm0 26h8v13h-8zM548 195h8v13h-8zm25 0h8v13h-8z" />
               </g>
-              <path d="M0 425H720" stroke="#22d3ee" strokeOpacity=".25" strokeWidth="2" />
-              <g transform="translate(92 278)">
-                <ellipse cx="280" cy="160" rx="250" ry="23" fill="#020812" opacity=".55" />
-                <path d="M55 35H355Q370 35 380 50L420 106H475Q492 106 500 123L518 161H36V56Q36 35 55 35Z" fill="url(#s7-truck)" stroke="#d7f5ff" strokeWidth="3" />
-                <path d="M380 50L418 105H473Q486 105 492 119L502 141H380Z" fill="#1b4d69" stroke="#9deeff" strokeWidth="2" />
-                <path d="M399 63L426 101H468L449 63Z" fill="#9be8f7" opacity=".8" />
-                <path d="M48 48H360V145H48Z" fill="#f4fdff" opacity=".95" />
-                <path d="M48 48H360V65H48Z" fill="url(#s7-cyan)" />
-                <text x="202" y="111" textAnchor="middle" fill="#0a2034" fontSize="43" fontWeight="900" letterSpacing="4">S7</text>
-                <text x="202" y="130" textAnchor="middle" fill="#17617d" fontSize="10" fontWeight="800" letterSpacing="3">MAPS &amp; MOVING</text>
-                <rect x="59" y="147" width="438" height="14" rx="5" fill="#153b54" />
-                <circle cx="130" cy="164" r="27" fill="#061321" stroke="#7dd3fc" strokeWidth="6" />
-                <circle cx="130" cy="164" r="10" fill="#b9e7f4" />
-                <circle cx="425" cy="164" r="27" fill="#061321" stroke="#7dd3fc" strokeWidth="6" />
-                <circle cx="425" cy="164" r="10" fill="#b9e7f4" />
-                <path d="M37 114H22V140H37" stroke="#22d3ee" strokeWidth="5" strokeLinecap="round" />
-                <path d="M502 132H516" stroke="#22d3ee" strokeWidth="4" strokeLinecap="round" />
+              <path d="M0 336h680v134H0z" fill="url(#s7-road)" />
+              <path d="M0 373h680" stroke="#3b7b9d" strokeWidth="2" strokeOpacity=".5" />
+              <path d="M50 420h120m65 0h120m65 0h120m65 0h55" stroke="#8be9ff" strokeWidth="4" strokeDasharray="28 24" strokeOpacity=".5" />
+              <g transform="translate(92 245)">
+                <path d="M10 42h335c18 0 31 13 31 31v68H0V61c0-11 5-19 10-19z" fill="url(#s7-truck)" />
+                <path d="M345 64h85c12 0 23 8 28 19l26 58H345z" fill="#65cde5" />
+                <path d="M374 78h50c7 0 12 4 15 10l17 37h-82z" fill="#0b2438" />
+                <path d="M16 42h329v100H16z" fill="#e2fbff" opacity=".13" />
+                <path d="M24 54h300v78H24z" fill="#0c2438" opacity=".2" />
+                <text x="174" y="105" textAnchor="middle" fill="#092035" fontSize="43" fontWeight="900" letterSpacing="3">S7</text>
+                <text x="174" y="124" textAnchor="middle" fill="#12364b" fontSize="10" fontWeight="800" letterSpacing="3">MAPS &amp; MOVING</text>
+                <circle cx="91" cy="145" r="28" fill="#061321" stroke="#70dff5" strokeWidth="5" />
+                <circle cx="91" cy="145" r="10" fill="#8be9ff" />
+                <circle cx="392" cy="145" r="28" fill="#061321" stroke="#70dff5" strokeWidth="5" />
+                <circle cx="392" cy="145" r="10" fill="#8be9ff" />
+                <path d="M4 141h470" stroke="#d2faff" strokeOpacity=".35" strokeWidth="4" />
               </g>
-              <g fill="#d9f8ff" fontFamily="Arial, sans-serif">
-                <text x="42" y="55" fontSize="12" fontWeight="700" letterSpacing="3" opacity=".8">SOUTH ATLANTA</text>
-                <text x="42" y="77" fontSize="9" letterSpacing="2" opacity=".55">LOCAL SERVICE · NATIONWIDE MAPS</text>
-              </g>
+              <text x="32" y="38" fill="#c8f7ff" fontSize="10" fontWeight="800" letterSpacing="2.5">TRAIN. BUILD. MOVE.</text>
             </svg>
-          </div>
-          <div className="absolute -bottom-4 left-4 inline-flex items-center gap-2 rounded-xl border border-cyan-200/20 bg-[#071426]/95 px-4 py-3 shadow-xl backdrop-blur">
-            <Truck className="h-5 w-5 text-cyan-300" aria-hidden />
-            <span className="text-xs font-extrabold uppercase tracking-wide text-white">Get it moved. Get it hauled.</span>
+            <div className="grid grid-cols-3 gap-2 p-2">
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3"><p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">01 / Haul</p><p className="mt-1 text-xs font-extrabold text-white">Cleanouts</p></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3"><p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">02 / Move</p><p className="mt-1 text-xs font-extrabold text-white">Labor help</p></div>
+              <div className="rounded-xl border border-white/10 bg-white/[0.04] px-3 py-3"><p className="text-[9px] font-bold uppercase tracking-wider text-slate-400">03 / Found</p><p className="mt-1 text-xs font-extrabold text-white">Maps setup</p></div>
+            </div>
           </div>
         </div>
       </div>
