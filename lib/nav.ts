@@ -11,14 +11,12 @@ export interface NavLink {
 export const NAV_LINKS: NavLink[] = [
   { label: "Junk Removal", href: "/services/junk" },
   { label: "Moving", href: "/services/moving" },
+  { label: "Delivery", href: "/services/delivery" },
+  { label: "Maps Setup", href: "/services/maps" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Shop", href: SHOPIFY_URL, external: true },
 ];
 
 export const FOOTER_EXTRA_LINKS: NavLink[] = [
-  { label: "Delivery", href: "/services/delivery" },
-  { label: "Maps Setup", href: "/services/maps" },
-  { label: "S7 Go Rides", href: RIDES_URL, external: true },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
   { label: "Community", href: "/community" },
