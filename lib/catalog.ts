@@ -34,7 +34,7 @@ export const SERVICES: ServiceInfo[] = [
     blurb:
       "Point at what needs to go — we lift it, load it, and haul it away. Garage, attic, unit, and move-out cleanouts across South Atlanta and Metro Atlanta.",
     detail:
-      "Flat quotes from $125 minimum pickup, $249 single room, $349 partial/half load, $499 three-quarter, and $599–$799 full unit/estate. Crew labor is $50/$85/$125 per hour with a 2-hour minimum on hourly junk labor. Disposal is confirmed in your final quote before work starts — never buried. Owner-operated; helper/crew size subject to availability and job approval.",
+      "Junk removal is billed hourly by crew size: $50/hr for 1 mover, $85/hr for 2 movers, or $125/hr for 3 movers, with a 2-hour minimum. The $50 booking deposit is due only after you accept the final quote and is credited toward your total. Disposal and dump fees are confirmed separately with you before work begins. Owner-operated; helper/crew size subject to availability and job approval.",
     priceLabel: "From $50/hr",
     ctaLabel: "Get My Pickup",
     ctaHref: "/book?service=junk",
@@ -166,14 +166,14 @@ export const HOW_STEPS = [
   },
   {
     title: "Confirm and complete",
-    body: "The owner approves every order and sends your final quote with payment instructions; you track the whole job from your account.",
+    body: "The owner reviews your request and confirms the labor estimate. Disposal and dump fees are discussed separately with you before work begins; you track the job from your account.",
   },
 ];
 
 export const WHY_POINTS = [
   {
     title: "Clear pricing",
-    body: "Every price is on this page before you book. Deposits are credited toward your final price — never an extra fee.",
+    body: "Crew rates and the booking deposit are shown before you book. Disposal and dump fees are confirmed separately with you before work begins.",
   },
   {
     title: "Secure payments",
@@ -202,6 +202,10 @@ export const FAQS: FaqItem[] = [
   {
     q: "Is Maps Setup really available in my city?",
     a: "Yes — Maps Setup is nationwide and done remotely. If your shop is anywhere in the US, the setup works the same way. Moving, delivery, and junk removal are Metro Atlanta only.",
+  },
+  {
+    q: "How is junk removal priced?",
+    a: "Junk removal is billed hourly by crew size: $50/hr for 1 mover, $85/hr for 2 movers, or $125/hr for 3 movers, with a 2-hour minimum. The $50 deposit is due after you accept the quote and is credited toward your total. Disposal and dump fees are confirmed separately before work begins.",
   },
   {
     q: "What does the deposit cover?",
