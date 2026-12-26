@@ -8,6 +8,7 @@ import { Navbar } from "@/components/navbar";
 import { StickyCta } from "@/components/sticky-cta";
 import { SwRegister } from "@/components/sw-register";
 import { LEGAL_LINKS } from "@/lib/legal";
+import { THIRD_PARTY_DISCLOSURE } from "@/lib/disclosure";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,31 +18,31 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
-  title: "S7 Junk Removal & Cleanouts — South Atlanta | S7 Global Solutions",
+  title: "S7 Maps & Moving | Junk Removal, Moving Labor & Maps Setup",
   description:
-    "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. Part of S7 Global Solutions.",
+    "Junk removal and cleanouts, moving labor, and local delivery across Metro Atlanta. Nationwide Google Business Profile and Apple Maps setup. S7 Maps & Moving is a service brand of S7 Global LLC.",
   icons: {
     icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     apple: "/logo.svg",
   },
   metadataBase: new URL("https://s7-maps-moving.vercel.app"),
   openGraph: {
-    title: "S7 Junk Removal & Cleanouts — South Atlanta",
+    title: "S7 Maps & Moving | Atlanta Junk Removal & Moving Labor",
     description:
-      "Send photos, get a flat quote. Junk removal and cleanouts across South Atlanta — deposit only after you approve your quote.",
+      "Junk removal, cleanouts, moving labor, and local delivery across Metro Atlanta. Nationwide Google Business Profile and Apple Maps setup.",
     url: "https://s7-maps-moving.vercel.app",
-    siteName: "S7 Global Solutions",
+    siteName: "S7 Maps & Moving",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "S7 Junk Removal & Cleanouts — South Atlanta",
     description:
-      "Send photos, get a flat quote. Deposit only after you approve.",
+      "Hourly crew rates. Junk removal has a 2-hour minimum; disposal and dump fees are confirmed separately before work begins.",
   },
   appleWebApp: {
     capable: true,
-    title: "S7 Maps",
+    title: "S7 Maps & Moving",
     statusBarStyle: "black-translucent",
   },
 };
@@ -59,9 +60,7 @@ const FOOTER_SERVICES = [
 
 const FOOTER_COMPANY = [
   { label: "Book Junk Removal", href: "/book?service=junk" },
-  { label: "Shop / Money Group", href: "https://s7globalmoneygroup.myshopify.com" },
-  { label: "S7 Go Rides", href: "https://s7globalmoneygroup.myshopify.com/pages/s7-go-rides" },
-  { label: "My Requests", href: "/account" },
+      { label: "My Requests", href: "/account" },
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
@@ -74,7 +73,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`dark ${inter.variable}`}>
       <body className="min-h-screen bg-navy-950 font-sans">
         <Navbar />
-        <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 md:pb-10">
+        <main className="mx-auto w-full max-w-7xl px-4 pb-28 pt-8 md:pb-10">
           {children}
         </main>
         <footer className="border-t border-slate-800 pb-28 pt-10 md:pb-10">
@@ -85,13 +84,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </p>
               <Image
                 src="/global-logo.svg"
-                alt="S7 Global logo"
+                alt="S7 Maps & Moving logo"
                 width={44}
                 height={44}
                 className="h-11 w-11 rounded-lg"
               />
               <p>
-                An S7 Global business · Sole contact: Marquez · Every request is
+                S7 Maps & Moving is a service brand of S7 Global LLC · Every request is
                 reviewed by the owner during business hours and lands in one
                 place.
               </p>
@@ -148,20 +147,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Maps Setup — nationwide, set up remotely.
               </p>
               <p className="text-xs text-slate-500">
-                Moving is labor-only — you provide the truck. Junk removal
-                includes the hauling; disposal fees are confirmed before
-                work starts. Map listings are set up and verified by hand;
-                timelines depend on Google/Apple review.
+                Moving is labor-only — you provide the truck. Junk removal has a 2-hour
+                minimum; disposal and dump fees are confirmed separately with you
+                before work starts. Google and Apple review timelines vary.
               </p>
             </div>
           </div>
-          <p className="mx-auto mt-8 max-w-6xl px-4 text-xs leading-relaxed text-slate-500">
-            S7 Global Solutions (operated by S7 Global LLC) is an independent provider —
-            not affiliated with Google or Apple. Google Business Profile and
-            Apple Maps listings are free from Google and Apple; our fees cover
-            our setup and management work only, and you keep ownership of
-            your listings.
-          </p>
+          <p className="mx-auto mt-8 max-w-7xl px-4 text-xs leading-relaxed text-slate-500">{THIRD_PARTY_DISCLOSURE}</p>
         </footer>
         <StickyCta />
         <SwRegister />
