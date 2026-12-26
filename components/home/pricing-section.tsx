@@ -1,48 +1,44 @@
 import Link from "next/link";
 import type { MovingRates } from "@/lib/pricing";
-import { cn, formatCents } from "@/lib/utils";
-import { buttonVariants } from "@/components/ui/button";
+import { formatCents } from "@/lib/utils";
 
 export function PricingSection({ rates }: { rates: MovingRates }) {
   const crews = [
-    { label: "1 mover", amount: rates.rate1Cents, note: "One-person crew" },
-    { label: "2 movers", amount: rates.rate2Cents, note: "Two-person crew" },
-    { label: "3 movers", amount: rates.rate3Cents, note: "Three-person crew" },
+    { name: "1 mover", rate: rates.rate1Cents, detail: "One person for focused lifting and loading." },
+    { name: "2 movers", rate: rates.rate2Cents, detail: "A two-person crew for larger jobs." },
+    { name: "3 movers", rate: rates.rate3Cents, detail: "A three-person crew when the job needs more hands." },
   ];
 
   return (
-    <section id="pricing" className="scroll-mt-28 grid gap-6">
-      <div className="grid gap-3">
-        <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-300">Straightforward crew rates</p>
-        <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">Know the rate before you book.</h2>
-        <p className="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-          Junk removal and moving labor use the same hourly crew rates. Junk removal has a 2-hour minimum; moving labor is billed by the time worked.
-        </p>
+    <section id="pricing" className="scroll-mt-28 rounded-[1.75rem] border border-white/10 bg-gradient-to-br from-[#10283e] via-[#0c2033] to-[#081625] p-6 sm:p-9">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300">Straightforward crew rates</p>
+          <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-white sm:text-4xl">Know the labor rate before you book.</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-400">The same hourly crew rates apply to junk removal and moving labor. Junk removal has a 2-hour minimum; moving labor is billed by the time worked.</p>
+        </div>
+        <div className="rounded-xl border border-cyan-200/15 bg-cyan-300/10 px-4 py-3 text-sm text-cyan-100">
+          <span className="block text-[9px] font-black uppercase tracking-[0.18em] text-cyan-200/70">Booking deposit</span>
+          <span className="mt-1 block text-2xl font-black">{formatCents(rates.depositCents)}</span>
+          <span className="text-xs text-cyan-100/70">Credited toward your total</span>
+        </div>
       </div>
-
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="mt-7 grid gap-3 sm:grid-cols-3">
         {crews.map((crew, index) => (
-          <article key={crew.label} className={cn("relative grid content-start gap-3 overflow-hidden rounded-2xl border bg-[#0d2034] p-6", index === 1 ? "border-cyan-300/50 shadow-[0_16px_45px_rgba(34,211,238,0.10)]" : "border-white/10")}>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-cyan-200">{crew.note}</p>
-            <h3 className="font-display text-2xl font-black uppercase text-white">{crew.label}</h3>
-            <p className="font-display text-5xl font-black tracking-tight text-cyan-300">{formatCents(crew.amount)}<span className="ml-1 text-sm font-bold text-slate-400">/ hour</span></p>
-          </article>
+          <div key={crew.name} className={`rounded-2xl border p-5 ${index === 1 ? "border-cyan-200/35 bg-cyan-300/[0.08]" : "border-white/10 bg-white/[0.035]"}`}>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">{crew.name}</p>
+            <p className="mt-2 font-display text-3xl font-black text-white">{formatCents(crew.rate)}<span className="ml-1 text-sm font-semibold text-slate-400">/hr</span></p>
+            <p className="mt-2 text-xs leading-5 text-slate-400">{crew.detail}</p>
+          </div>
         ))}
       </div>
-
-      <div className="grid gap-4 rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.06] p-6 md:grid-cols-[1fr_auto] md:items-center">
-        <div className="grid gap-2">
-          <h3 className="font-display text-xl font-extrabold uppercase text-white">Your booking deposit</h3>
-          <p className="text-sm leading-relaxed text-slate-300">
-            {formatCents(rates.depositCents)} due only after you accept the final quote. It is credited toward your total.
-          </p>
-          <p className="text-xs leading-relaxed text-slate-400">
-            Disposal and dump fees for junk removal are confirmed separately with you before work begins; they are not part of the hourly labor estimate. Moving labor is labor-only — you provide the truck.
-          </p>
-        </div>
-        <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "whitespace-nowrap uppercase")}>
-          Request a junk quote
-        </Link>
+      <div className="mt-6 grid gap-3 rounded-xl border border-white/10 bg-[#061321]/55 p-4 text-sm leading-6 text-slate-300 sm:grid-cols-2">
+        <p><strong className="text-white">Junk removal:</strong> 2-hour minimum. Disposal and dump fees are confirmed separately with you before work begins; they are not part of the hourly labor estimate.</p>
+        <p><strong className="text-white">Moving labor:</strong> customer supplies the truck. Your deposit is due only after you accept the quote and is credited toward the total.</p>
+      </div>
+      <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+        <Link href="/book?service=junk" className="inline-flex items-center justify-center rounded-xl bg-cyan-300 px-5 py-3 text-sm font-black text-[#061321] transition hover:bg-cyan-200">Request junk removal</Link>
+        <Link href="/book?service=moving" className="inline-flex items-center justify-center rounded-xl border border-white/15 px-5 py-3 text-sm font-bold text-white transition hover:border-cyan-200/40 hover:bg-white/[0.05]">Book moving labor</Link>
       </div>
     </section>
   );
