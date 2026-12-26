@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "S7 Junk Removal & Cleanouts — South Atlanta",
+    title: "S7 Maps & Moving | Atlanta Junk Removal & Moving Labor",
     description:
       "Hourly crew rates. Junk removal has a 2-hour minimum; disposal and dump fees are confirmed separately before work begins.",
   },
@@ -77,10 +77,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           {children}
         </main>
         <footer className="border-t border-slate-800 pb-28 pt-10 md:pb-10">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-5">
+          <div className="mx-auto grid max-w-7xl gap-8 px-4 md:grid-cols-5">
             <div className="grid content-start gap-2 text-sm text-slate-400">
               <p className="font-display text-base font-extrabold uppercase tracking-tight text-slate-100">
-                S7 <span className="text-cyan-300">Global</span> Solutions
+                S7 <span className="text-cyan-300">Maps</span> &amp; Moving
               </p>
               <Image
                 src="/global-logo.svg"
