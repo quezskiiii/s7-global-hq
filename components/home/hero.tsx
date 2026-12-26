@@ -53,7 +53,7 @@ export function Hero() {
       </div>
       <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20">
         <Image
-          src="/logo.svg"
+          src="/main-logo.svg"
           alt="S7 Global Solutions logo"
           width={1200}
           height={900}

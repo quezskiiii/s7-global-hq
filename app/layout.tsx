@@ -21,8 +21,8 @@ export const metadata: Metadata = {
   description:
     "Junk removal and property cleanouts across South Atlanta and Metro Atlanta, plus moving labor, delivery, and Google/Apple Maps setup nationwide. Part of S7 Global Solutions.",
   icons: {
-    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
-    apple: "/logo.svg",
+    icon: [{ url: "/main-logo.svg", type: "image/svg+xml" }],
+    apple: "/main-logo.svg",
   },
   metadataBase: new URL("https://s7-maps-moving.vercel.app"),
   openGraph: {
@@ -31,12 +31,12 @@ export const metadata: Metadata = {
       "Send photos, get a flat quote. Junk removal and cleanouts across South Atlanta — deposit only after you approve your quote.",
     url: "https://s7-maps-moving.vercel.app",
     siteName: "S7 Global Solutions",
-    images: [{ url: "/logo.svg", width: 512, height: 512, alt: "S7 Global Solutions logo" }],
+    images: [{ url: "/main-logo.svg", width: 512, height: 512, alt: "S7 Global Solutions logo" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/logo.svg"],
+    images: ["/main-logo.svg"],
     title: "S7 Junk Removal & Cleanouts — South Atlanta",
     description:
       "Send photos, get a flat quote. Deposit only after you approve.",
@@ -83,10 +83,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-5">
             <div className="grid content-start gap-2 text-sm text-slate-400">
               <p className="font-display text-base font-extrabold uppercase tracking-tight text-slate-100">
-                S7 <span className="text-cyan-300">Global</span> Solutions
+                S7 <span className="text-[#E8B33C]">Global</span> Solutions
               </p>
               <Image
-                src="/logo.svg"
+                src="/main-logo.svg"
                 alt="S7 Global logo"
                 width={44}
                 height={44}

@@ -99,7 +99,7 @@ export function InstallApp({
       )}
       <div className="flex items-center gap-3">
         <Image
-          src="/logo.svg"
+          src="/main-logo.svg"
           alt="S7 Maps & Moving app icon"
           width={48}
           height={48}

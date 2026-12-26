@@ -13,25 +13,25 @@ export async function Navbar() {
   const owner = isOwner(user);
   return (
     <header className="sticky top-0 z-40">
-      <div className="w-full bg-cyan-500 px-3 py-2 text-center text-[11px] font-extrabold uppercase leading-snug tracking-wide text-slate-950 sm:text-xs sm:tracking-widest">
+      <div className="w-full bg-[#E8B33C] px-3 py-2 text-center text-[11px] font-extrabold uppercase leading-snug tracking-wide text-slate-950 sm:text-xs sm:tracking-widest">
         Now booking Mon-Sat — Junk removal &amp; cleanouts in South Atlanta
         <span className="hidden sm:inline">&nbsp;|&nbsp;Moving, delivery &amp; Maps also available</span>
       </div>
-      <div className="relative border-b border-cyan-300/25 bg-navy-950/90 backdrop-blur">
+      <div className="relative border-b border-[#E8B33C]/25 bg-[#0A1219]/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:h-16 sm:gap-4 sm:py-0">
           <Link
             href="/"
             className="flex items-center gap-2 font-display font-extrabold uppercase tracking-tight"
           >
             <Image
-              src="/logo.svg"
+              src="/main-logo.svg"
               alt="S7 Global Solutions logo"
               width={36}
               height={36}
               className="h-9 w-9 rounded-lg"
             />
             <span className="whitespace-nowrap text-base sm:text-lg">
-              S7 <span className="text-cyan-300">Global</span> Solutions
+              S7 <span className="text-[#E8B33C]">Global</span> Solutions
             </span>
           </Link>
           <nav className="flex items-center gap-1 text-sm sm:gap-2">
