@@ -42,9 +42,9 @@ export const SERVICES: ServiceInfo[] = [
     includes: [
       "Lifting, loading, and hauling away — we take it from where it sits",
       "Furniture, appliances, mattresses, and cleanouts",
-      "Flat quotes from $125; crew labor $50/$85/$125/hr, 2-hour minimum on hourly labor",
+      "Hourly crew labor: $50/hr for 1 mover, $85/hr for 2 movers, or $125/hr for 3 movers; 2-hour minimum for junk removal",
       "$50 deposit after you accept your final quote — credited toward your total",
-      "Disposal fees confirmed with you before work starts",
+      "Disposal and dump fees confirmed separately with you before work starts",
     ],
   },
 
