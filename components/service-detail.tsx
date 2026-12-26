@@ -27,7 +27,7 @@ export function ServiceDetail({
 
       <section className="relative overflow-hidden rounded-2xl border border-slate-800">
         <Image
-          src="/global-logo.svg"
+          src="/logo.svg"
           alt={service.name}
           width={1200}
           height={620}

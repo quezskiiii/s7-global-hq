@@ -31,10 +31,12 @@ export const metadata: Metadata = {
       "Send photos, get a flat quote. Junk removal and cleanouts across South Atlanta — deposit only after you approve your quote.",
     url: "https://s7-maps-moving.vercel.app",
     siteName: "S7 Global Solutions",
+    images: [{ url: "/logo.svg", width: 512, height: 512, alt: "S7 Global Solutions logo" }],
     type: "website",
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
+    images: ["/logo.svg"],
     title: "S7 Junk Removal & Cleanouts — South Atlanta",
     description:
       "Send photos, get a flat quote. Deposit only after you approve.",
@@ -47,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0F",
+  themeColor: "#0A1219",
 };
 
 const FOOTER_SERVICES = [
@@ -84,7 +86,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 S7 <span className="text-cyan-300">Global</span> Solutions
               </p>
               <Image
-                src="/global-logo.svg"
+                src="/logo.svg"
                 alt="S7 Global logo"
                 width={44}
                 height={44}
