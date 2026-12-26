@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Pricing — S7 Maps & Moving",
   description:
-    "Transparent pricing: Maps Full Setup $250 ($125 to start), Basic Listing $150, Maps Care Pro $99/mo. Junk flat quotes from $125; crew labor $50/$85/$125/hr; $50 deposit after you accept your final quote. Delivery by custom quote.",
+    "Junk removal and moving labor use hourly crew rates of $50/$85/$125 per hour. Junk removal has a 2-hour minimum; a $50 deposit is due after quote approval and credited toward the total. Disposal and dump fees are confirmed separately before work begins. Maps setup and delivery are quoted on their service pages.",
 };
 
 export default async function PricingPage() {
@@ -28,7 +28,7 @@ export default async function PricingPage() {
           Pricing
         </p>
         <h1 className="text-4xl font-extrabold uppercase tracking-tight text-slate-50 sm:text-5xl">
-          No surprises. Ever.
+          Clear rates. Clear next steps.
         </h1>
         <p className="max-w-2xl text-lg text-slate-300">
           The same prices on every page, in every checkout, and on your
