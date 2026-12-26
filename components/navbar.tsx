@@ -18,20 +18,20 @@ export async function Navbar() {
         <span className="hidden sm:inline">&nbsp;|&nbsp;Moving, delivery &amp; Maps also available</span>
       </div>
       <div className="relative border-b border-cyan-300/25 bg-navy-950/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:h-16 sm:gap-4 sm:py-0">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3 sm:h-16 sm:gap-4 sm:py-0">
           <Link
             href="/"
             className="flex items-center gap-2 font-display font-extrabold uppercase tracking-tight"
           >
             <Image
               src="/logo.svg"
-              alt="S7 Global Solutions logo"
+              alt="S7 Maps & Moving logo"
               width={36}
               height={36}
               className="h-9 w-9 rounded-lg"
             />
             <span className="whitespace-nowrap text-base sm:text-lg">
-              S7 <span className="text-cyan-300">Global</span> Solutions
+              S7 <span className="text-cyan-300">Maps</span> &amp; Moving
             </span>
           </Link>
           <nav className="flex items-center gap-1 text-sm sm:gap-2">
