@@ -7,24 +7,21 @@
 }
 
 @theme {
-  /* S7 Global Solutions tokens matched to main Shopify store:
-     obsidian #0A0A0F / charcoal #121218, amber #FFB020,
-     blue-to-cyan CTA #1E7BFF→#19C2E6, text #F5F7FA, muted #A8B0BF.
-     Existing navy/cyan/slate class names remapped onto those tokens. */
-  --color-navy-950: #0a0a0f;
-  --color-navy-900: #121218;
-  --color-navy-850: #17171f;
-  --color-navy-800: #17171f;
-  --color-navy-700: #1e1e28;
-  --color-navy-600: #2a2a38;
-  --color-cyan-100: #dbeafe;
-  --color-cyan-200: #93c5fd;
-  --color-cyan-300: #ffb020;
-  --color-cyan-400: #19c2e6;
-  --color-cyan-500: #1e7bff;
-  --color-cyan-600: #1565d8;
-  --color-cyan-800: #1e3a5f;
-  --color-cyan-950: #071018;
+  /* S7 Maps & Moving palette: deep navy, electric cyan, and high-contrast text. */
+  --color-navy-950: #07111f;
+  --color-navy-900: #0b1b2d;
+  --color-navy-850: #10243a;
+  --color-navy-800: #132b43;
+  --color-navy-700: #1a3a55;
+  --color-navy-600: #244a65;
+  --color-cyan-100: #cffafe;
+  --color-cyan-200: #a5f3fc;
+  --color-cyan-300: #8be9ff;
+  --color-cyan-400: #22d3ee;
+  --color-cyan-500: #0ea5e9;
+  --color-cyan-600: #0284c7;
+  --color-cyan-800: #164e63;
+  --color-cyan-950: #082f49;
   --color-slate-50: #ffffff;
   --color-slate-100: #f5f7fa;
   --color-slate-200: #e2e8f0;
@@ -46,6 +43,8 @@
   body {
     @apply bg-navy-950 text-slate-100 antialiased;
     line-height: 1.55;
+    background-image: radial-gradient(circle at 12% 0%, rgba(34, 211, 238, 0.07), transparent 32%), radial-gradient(circle at 92% 18%, rgba(14, 165, 233, 0.06), transparent 28%);
+    background-attachment: fixed;
   }
   h1, h2 {
     font-family: var(--font-display);
