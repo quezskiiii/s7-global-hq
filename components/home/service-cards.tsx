@@ -1,67 +1,59 @@
 import Link from "next/link";
 import { ArrowUpRight, MapPinned, PackageCheck, Truck } from "lucide-react";
 
-const ADD_ON_SERVICES = [
+const ADD_ONS = [
   {
     title: "Moving labor",
-    description: "Need the muscle, not the truck? Get help loading, unloading, and moving household or business items. You provide the truck.",
+    description: "Need hands for loading or unloading? Book labor-only help and provide the truck.",
     detail: "$50 / $85 / $125 per hour by crew size",
     href: "/services/moving",
     icon: Truck,
-    label: "Metro Atlanta",
+    number: "01",
   },
   {
     title: "Local delivery",
-    description: "Local item and small-load delivery quoted around the distance, items, access, and timing.",
-    detail: "Custom quote before you approve",
+    description: "Furniture, bulky items, and local drop-offs across Metro Atlanta. Every delivery is custom-quoted.",
+    detail: "Custom quote · Metro Atlanta",
     href: "/services/delivery",
     icon: PackageCheck,
-    label: "Metro Atlanta",
+    number: "02",
   },
   {
-    title: "Business Maps setup",
-    description: "Get your business information set up on Google Business Profile and Apple Maps with remote help.",
-    detail: "Full Setup · Basic Listing · Maps Care Pro",
+    title: "Business maps setup",
+    description: "Get your local business details set up across Google Business Profile and Apple Maps.",
+    detail: "Remote setup · Nationwide",
     href: "/services/maps",
     icon: MapPinned,
-    label: "Nationwide",
+    number: "03",
   },
 ];
 
 export function ServiceCards() {
   return (
-    <section id="services" className="scroll-mt-28 grid gap-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div className="grid gap-2">
-          <p className="text-xs font-black uppercase tracking-[0.24em] text-cyan-300">More ways S7 can help</p>
-          <h2 className="font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">One team. Four ways to move forward.</h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">Junk removal is our primary local service. Explore moving labor, delivery, and nationwide Maps setup below.</p>
+    <section id="services" className="scroll-mt-28">
+      <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="text-[10px] font-black uppercase tracking-[0.22em] text-cyan-300">One brand. Four ways to move forward.</p>
+          <h2 className="mt-2 font-display text-3xl font-black tracking-tight text-white sm:text-4xl">More ways S7 gets it done.</h2>
         </div>
-        <Link href="/pricing" className="inline-flex w-fit items-center gap-2 text-sm font-bold text-cyan-300 transition hover:text-cyan-100">
-          See pricing <ArrowUpRight className="h-4 w-4" aria-hidden />
-        </Link>
+        <p className="max-w-md text-sm leading-6 text-slate-400">Junk removal is the local focus. Moving labor and delivery round out the Atlanta service lineup; maps setup is available nationwide.</p>
       </div>
-
       <div className="grid gap-4 md:grid-cols-3">
-        {ADD_ON_SERVICES.map((service) => {
-          const Icon = service.icon;
+        {ADD_ONS.map((item) => {
+          const Icon = item.icon;
           return (
-            <article key={service.title} className="group relative grid content-start gap-5 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#10243a] to-[#091827] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-[0_20px_55px_rgba(8,145,178,0.12)]">
-              <div className="flex items-center justify-between gap-3">
-                <span className="rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[0.18em] text-cyan-200">{service.label}</span>
-                <Icon className="h-6 w-6 text-cyan-300" aria-hidden />
+            <Link key={item.number} href={item.href} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#112b43] to-[#0a1929] p-6 transition duration-200 hover:-translate-y-1 hover:border-cyan-200/35 hover:shadow-[0_18px_45px_rgba(0,0,0,0.22)]">
+              <div className="flex items-start justify-between">
+                <span className="rounded-xl border border-cyan-200/15 bg-cyan-300/10 p-3 text-cyan-200"><Icon className="h-5 w-5" /></span>
+                <span className="font-display text-sm font-black tracking-widest text-slate-600">{item.number}</span>
               </div>
-              <div className="grid gap-2">
-                <h3 className="font-display text-xl font-extrabold uppercase tracking-tight text-white">{service.title}</h3>
-                <p className="text-sm leading-relaxed text-slate-300">{service.description}</p>
+              <h3 className="mt-6 text-xl font-extrabold text-white">{item.title}</h3>
+              <p className="mt-2 min-h-[4.5rem] text-sm leading-6 text-slate-400">{item.description}</p>
+              <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+                <span className="text-xs font-bold text-cyan-100">{item.detail}</span>
+                <ArrowUpRight className="h-4 w-4 text-cyan-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
-              <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/10 pt-4">
-                <p className="text-xs font-bold text-slate-400">{service.detail}</p>
-                <Link href={service.href} aria-label={`Explore ${service.title}`} className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-300/10 text-cyan-200 transition group-hover:bg-cyan-300 group-hover:text-[#071426]">
-                  <ArrowUpRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </div>
-            </article>
+            </Link>
           );
         })}
       </div>
