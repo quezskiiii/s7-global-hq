@@ -11,13 +11,13 @@ const STEPS = [
   },
   {
     icon: ClipboardCheck,
-    title: "2. Get a flat quote",
-    body: "Owner reviews and sends one flat total with disposal included.",
+    title: "2. Confirm the labor estimate",
+    body: "Owner reviews the request and confirms the labor estimate. Disposal and dump fees are discussed separately with you before work begins.",
   },
   {
     icon: Wallet,
     title: "3. Approve + $50 deposit",
-    body: "Deposit due only after you approve, credited to your total. We haul it, photo proof included.",
+    body: "The $50 deposit is due only after you accept the estimate and is credited toward your total. Disposal and dump fees are confirmed separately before work begins.",
   },
 ];
 
@@ -53,7 +53,7 @@ export function PropertyManagersCta() {
         Property managers · landlords · realtors
       </p>
       <h2 className="text-3xl font-bold tracking-tight text-slate-50">
-        Fast turns. Photo proof. Flat quotes.
+        Clear hourly rates. Straightforward booking. Direct communication.
       </h2>
       <p className="max-w-3xl text-slate-300">
         Tenant cleanouts, bulk trash, and furniture/appliance removal in South
@@ -73,7 +73,7 @@ export function PropertyManagersCta() {
 const FAQS = [
   {
     q: "How much does junk removal cost?",
-    a: "Flat quotes from $125 minimum pickup, $249 single room, $349 half load, $499 three-quarter, $599–$799 full unit/estate. Final total confirmed from photos, disposal included.",
+    a: "Junk removal is billed hourly by crew size: $50/hr for 1 mover, $85/hr for 2 movers, or $125/hr for 3 movers, with a 2-hour minimum. A $50 deposit is due after you accept the quote and is credited toward your total. Disposal and dump fees are confirmed separately before work begins.",
   },
   {
     q: "When do I pay the deposit?",
