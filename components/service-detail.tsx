@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, BadgeCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -26,14 +25,17 @@ export function ServiceDetail({
       </Link>
 
       <section className="relative overflow-hidden rounded-2xl border border-slate-800">
-        <Image
-          src="/global-logo.svg"
-          alt={service.name}
-          width={1200}
-          height={620}
-          priority
-          className="h-72 w-full object-cover sm:h-96"
-        />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_78%_18%,rgba(34,211,238,0.2),transparent_34%),linear-gradient(135deg,#12334d,#081626_72%)]" />
+        <svg aria-hidden viewBox="0 0 900 360" className="absolute bottom-0 right-0 h-full w-[78%] opacity-35" preserveAspectRatio="xMidYMax meet">
+          <g fill="#1d5977" stroke="#5bc9e5" strokeOpacity=".45" strokeWidth="2">
+            <path d="M30 360V170h85v190M125 360V115h92v245M230 360V205h70v155M315 360V90h100v270M430 360V155h76v205M525 360V70h112v290M650 360V180h86v180M750 360V125h112v235" />
+          </g>
+          <path d="M0 360H900" stroke="#67e8f9" strokeWidth="3" strokeOpacity=".5" />
+        </svg>
+        <div aria-hidden className="absolute right-8 top-8 rounded-2xl border border-cyan-200/20 bg-[#071426]/70 px-5 py-4 backdrop-blur">
+          <p className="font-display text-4xl font-black tracking-tight text-cyan-200">S7</p>
+          <p className="text-[9px] font-extrabold uppercase tracking-[0.22em] text-slate-300">Maps &amp; Moving</p>
+        </div>
         <div className="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/50 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 grid gap-2 p-6 sm:p-8">
           <Badge
@@ -89,15 +91,8 @@ export function ServiceDetail({
                 </li>
                 {service.slug === "junk" && (
                   <>
-                    <li>
-                      Flat quotes: $125 minimum pickup · $249 single room ·
-                      $349 partial/half load · $499 three-quarter ·
-                      $599–$799 full unit/estate
-                    </li>
-                    <li>
-                      2-hour minimum on hourly labor · disposal confirmed in
-                      your final quote before work starts
-                    </li>
+                    <li>2-hour minimum for junk removal</li>
+                    <li>Disposal and dump fees are confirmed separately with you before work begins</li>
                   </>
                 )}
                 {service.slug === "moving" && (
@@ -120,7 +115,9 @@ export function ServiceDetail({
               ? "Pay $125 to start on Full Setup. Remaining $125 when live. Deposits are credited toward your final price."
               : service.slug === "delivery"
                 ? "Custom quote by distance, items, and requirements. Nothing is charged until you approve the quote."
-                : "Request first — the owner reviews and sends a final quote. The $50 deposit is due only after you accept it, is credited toward your total, and deposit terms are confirmed in writing with your quote. Reschedule 24+ hours before your arrival window."}
+                : service.slug === "junk"
+              ? `Request first — the owner confirms the crew rate and job scope. The ${formatCents(rates.depositCents)} deposit is due only after you accept the quote and is credited toward your total. Disposal and dump fees are confirmed separately before work begins.`
+              : `Request first — the owner reviews the job and confirms the quote. The ${formatCents(rates.depositCents)} deposit is due only after you accept it and is credited toward your total. Reschedule 24+ hours before your arrival window.`}
           </p>
           <Link
             href={service.ctaHref}
