@@ -6,7 +6,7 @@ const ADDONS = [
   { icon: Package, name: "Delivery / courier", note: "Custom quote by distance + items", href: "/services/delivery" },
   { icon: Car, name: "S7 Go rides", note: "Flat-price private rides", href: "https://s7globalmoneygroup.myshopify.com/pages/s7-go-rides" },
   { icon: MapPinned, name: "Maps setup", note: "Google + Apple listing setup, nationwide", href: "/services/maps" },
-  { icon: ShoppingBag, name: "Shop / Money Group", note: "Memberships and S7 products", href: "https://s7globalmoneygroup.myshopify.com" },
+  { icon: ShoppingBag, name: "Shop / S7 Global Solutions", note: "Websites, Maps, booking setup and S7 products", href: "https://s7globalmoneygroup.myshopify.com" },
 ];
 
 export function ServiceCards() {
