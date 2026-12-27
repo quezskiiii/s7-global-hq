@@ -2,7 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  /* S7 one pattern: bg #0A1219, gold #E8B33C, blue #1E7BFF-#19C2E6, emerald #10B981 booking only, white/slate. */
+  /* S7 one pattern: bg #0A1219, gold #E8B33C, blue #1E7BFF-#19C2E6, gold final submit, white/slate. */
   --color-navy-950: #0a1219;
   --color-navy-900: #0f1d29;
   --color-navy-850: #12232f;

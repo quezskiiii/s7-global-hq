@@ -163,7 +163,7 @@ export function LeadPayment({
             <button
               onClick={() => void markPaid(true)}
               disabled={busy}
-              className="rounded-lg border border-emerald-700 px-3 py-2 font-semibold text-emerald-300 transition hover:bg-emerald-950 disabled:opacity-50"
+              className="rounded-lg border border-blue-700 px-3 py-2 font-semibold text-blue-300 transition hover:bg-blue-950 disabled:opacity-50"
             >
               Mark deposit paid (manual)
             </button>

@@ -144,7 +144,7 @@ export default async function QuotePage({
           </p>
 
           {lead.depositPaid ? (
-            <p className="flex items-center gap-2 rounded-xl border border-emerald-800 bg-emerald-950/40 p-4 font-semibold text-emerald-200">
+            <p className="flex items-center gap-2 rounded-xl border border-blue-800 bg-blue-950/40 p-4 font-semibold text-blue-200">
               <CheckCircle2 className="h-5 w-5" aria-hidden />
               Deposit received — your booking is confirmed. Balance{" "}
               {formatCents(balance)} due on completion.

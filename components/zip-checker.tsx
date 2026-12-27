@@ -14,7 +14,7 @@ export function ZipChecker() {
         <Link href="/book?service=junk" className="inline-flex min-h-11 shrink-0 items-center rounded-lg bg-gradient-to-r from-[#1E7BFF] to-[#19C2E6] px-4 font-bold text-white">Get flat quote</Link>
       </div>
       {valid && (core
-        ? <p className="text-sm font-semibold text-emerald-300">Yes — {normalizeZip(zip)} is in our core South Atlanta area.</p>
+        ? <p className="text-sm font-semibold text-blue-300">Yes — {normalizeZip(zip)} is in our core South Atlanta area.</p>
         : <p className="text-sm text-amber-300">{normalizeZip(zip)} is outside our core area — send photos anyway and we confirm availability + any travel fee in your quote.</p>)}
     </div>
   );
