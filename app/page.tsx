@@ -56,8 +56,8 @@ export default async function HomePage() {
     <div className="grid gap-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHEMA) }} />
       <Hero />
-      <HowItWorks />
       <PricingSection rates={rates} />
+      <HowItWorks />
       <ServiceCards />
       <FaqPreview />
       <FinalCta />

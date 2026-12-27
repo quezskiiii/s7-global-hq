@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Building2, Truck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Truck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ZipChecker } from "@/components/zip-checker";
@@ -26,18 +26,11 @@ export function Hero() {
           Send photos. Get a flat quote. Pay the $50 deposit only after you
           approve — it counts toward your total.
         </p>
-        <div className="flex flex-wrap gap-3">
-          <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
-            <Truck className="h-5 w-5" aria-hidden /> Book Junk Removal
-          </Link>
-          <Link
-            href="/book"
-            className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "uppercase")}
-          >
-            <Building2 className="h-5 w-5" aria-hidden /> Moving Labor & More
+        <div>
+          <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "w-full uppercase sm:w-auto")}>
+            <Truck className="h-5 w-5" aria-hidden /> Get my flat quote
           </Link>
         </div>
-        <ZipChecker />
         <ul className="grid gap-1.5 text-sm text-slate-300 sm:grid-cols-2">
           {TRUST.map((point) => (
             <li key={point} className="flex items-center gap-1.5">
@@ -46,6 +39,7 @@ export function Hero() {
             </li>
           ))}
         </ul>
+        <ZipChecker />
         <p className="text-sm text-slate-400">
           Furniture · mattresses · appliances · garages · vacant units.{" "}
           <Link href="/pricing" className="font-semibold text-cyan-300 hover:text-cyan-200">

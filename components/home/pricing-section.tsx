@@ -32,22 +32,25 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
             key={tier.name}
             className={cn(
               "grid content-start gap-1 rounded-2xl border bg-navy-900 p-5 transition-transform duration-200 hover:-translate-y-0.5",
-              tier.featured ? "border-cyan-500/60" : "border-slate-800",
+              tier.featured
+                ? "relative border-2 border-cyan-400 bg-navy-800 shadow-lg shadow-cyan-500/10 lg:-my-3 lg:py-8"
+                : "border-slate-800",
             )}
           >
+            {tier.featured ? (
+              <span className="w-fit rounded-full bg-cyan-400 px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-navy-950">
+                Most popular
+              </span>
+            ) : null}
             <h3 className="text-sm font-bold uppercase tracking-wide text-slate-300">
               {tier.name}
             </h3>
-            <p className="text-3xl font-extrabold text-cyan-300">{tier.price}</p>
+            <p className={cn("font-extrabold text-cyan-300", tier.featured ? "text-4xl" : "text-3xl")}>{tier.price}</p>
             <p className="text-sm text-slate-400">{tier.note}</p>
           </article>
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-300">
-        <span>
-          Moving labor only (not junk removal): crew {formatCents(rates.rate1Cents)}/{formatCents(rates.rate2Cents)}/
-          {formatCents(rates.rate3Cents)} per hr · 2-hr minimum on hourly labor
-        </span>
         <span>
           {formatCents(rates.depositCents)} deposit only after you accept your
           quote — credited to your total
@@ -56,6 +59,14 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
           Get my flat quote <ArrowRight className="h-5 w-5" aria-hidden />
         </Link>
       </div>
+      <aside className="rounded-2xl border border-slate-800 bg-navy-900/60 p-5" aria-label="Moving labor, separate service">
+        <h3 className="text-sm font-bold uppercase tracking-wide text-slate-200">Moving labor — separate service</h3>
+        <p className="mt-1 text-sm text-slate-400">
+          Hourly crew for loading, unloading, and in-home moves (not junk removal): {formatCents(rates.rate1Cents)}/
+          {formatCents(rates.rate2Cents)}/{formatCents(rates.rate3Cents)} per hr by crew size · 2-hr minimum.{" "}
+          <Link href="/book" className="font-semibold text-cyan-300 hover:text-cyan-200">Book moving labor</Link>
+        </p>
+      </aside>
     </section>
   );
 }
