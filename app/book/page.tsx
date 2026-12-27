@@ -57,7 +57,7 @@ export default async function BookPage({
           {junk ? "Request junk removal" : "Request moving labor"}
         </h1>
         <p className="text-base text-slate-300 sm:text-lg">
-          Send photos. Get a flat quote. Pay deposit only after you approve.
+          Send photos. Get a flat quote back same business day (Mon–Sat 8am–8pm ET). Pay deposit only after you approve.
         </p>
       </div>
 
@@ -94,11 +94,9 @@ export default async function BookPage({
             ))}
           </div>
           <p className="text-center text-xs text-slate-400">
-            Flat quotes from — final total confirmed before work starts. Crew
-            labor {formatCents(settings.rate1Cents)}/hr (1 person) ·{" "}
-            {formatCents(settings.rate2Cents)}/hr (2) ·{" "}
-            {formatCents(settings.rate3Cents)}/hr (3), 2-hour minimum on
-            hourly labor.
+            One flat total, disposal included — final total confirmed from
+            your photos before work starts. No hourly billing on junk removal.
+            Quote back same business day, Mon–Sat 8am–8pm ET.
           </p>
         </section>
       )}
@@ -110,13 +108,13 @@ export default async function BookPage({
         <ul className="mt-2 grid list-disc gap-1 pl-5">
           <li>Disposal is confirmed in your final quote — no surprise fees.</li>
           <li>
-            {deposit} deposit is due only after you accept your quote, and it
-            is credited toward your total.
+            {deposit} deposit is due only after you accept your written
+            quote, paid through the secure payment link sent with your quote,
+            and credited toward your total — never an extra fee.
           </li>
-          <li>Reschedule 24+ hours before your arrival window.</li>
+          <li>Reschedule free 24+ hours before your arrival window; deposit terms confirmed in writing with your quote.</li>
           <li>
-            Owner-operated; helper/crew size subject to availability and job
-            approval.
+            Owner-operated; crew size confirmed in your written quote.
             {!junk && " Moving is labor-only — you provide the truck."}
           </li>
           <li>

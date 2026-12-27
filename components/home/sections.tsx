@@ -12,12 +12,12 @@ const STEPS = [
   {
     icon: ClipboardCheck,
     title: "2. Get a flat quote",
-    body: "Owner reviews and sends one flat total with disposal included.",
+    body: "Owner reviews and sends one flat total with disposal included — back same business day, Mon–Sat 8am–8pm ET.",
   },
   {
     icon: Wallet,
     title: "3. Approve + $50 deposit",
-    body: "Deposit due only after you approve, credited to your total. We haul it, photo proof included.",
+    body: "Deposit due only after you approve, paid via the secure link with your quote and credited to your total. Reschedule free 24+ hours ahead.",
   },
 ];
 

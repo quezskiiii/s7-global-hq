@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowRight, BadgeCheck, Building2, Truck } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ZipChecker } from "@/components/zip-checker";
 
 const TRUST = [
   "Flat quote before work starts",
   "Disposal included in your quote",
   "Before/after photo proof",
-  "South Atlanta first",
+  "Quote back same business day",
 ];
 
 export function Hero() {
@@ -36,6 +37,7 @@ export function Hero() {
             <Building2 className="h-5 w-5" aria-hidden /> Moving Labor & More
           </Link>
         </div>
+        <ZipChecker />
         <ul className="grid gap-1.5 text-sm text-slate-300 sm:grid-cols-2">
           {TRUST.map((point) => (
             <li key={point} className="flex items-center gap-1.5">
