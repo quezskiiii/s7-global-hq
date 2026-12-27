@@ -27,7 +27,7 @@ export function StickyCta() {
         <div className="grid gap-2 px-4 pb-2 pt-3">
           <Link
             href="/book?service=junk"
-            className="flex items-center justify-center gap-2 rounded-md bg-cyan-500 px-4 py-3 text-[15px] font-bold text-slate-950"
+            className="flex items-center justify-center gap-2 rounded-md bg-gradient-to-r from-[#1E7BFF] to-[#19C2E6] px-4 py-3 text-[15px] font-bold text-white"
           >
             <Truck className="h-5 w-5" aria-hidden /> Book Junk Removal — $50 Deposit
           </Link>
@@ -53,7 +53,7 @@ export function StickyCta() {
             Junk removal &amp; cleanouts — South Atlanta.
           </span>
         </span>
-        <span className="flex items-center gap-1 rounded-md bg-cyan-500 px-4 py-2.5 text-sm font-bold uppercase text-slate-950">
+        <span className="flex items-center gap-1 rounded-md bg-gradient-to-r from-[#1E7BFF] to-[#19C2E6] px-4 py-2.5 text-sm font-bold uppercase text-white">
           Book Now
           <ChevronUp
             className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}

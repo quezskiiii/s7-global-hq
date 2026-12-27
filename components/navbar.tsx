@@ -13,7 +13,7 @@ export async function Navbar() {
   const owner = isOwner(user);
   return (
     <header className="sticky top-0 z-40">
-      <div className="w-full bg-[#E8B33C] px-3 py-2 text-center text-[11px] font-extrabold uppercase leading-snug tracking-wide text-slate-950 sm:text-xs sm:tracking-widest">
+      <div className="w-full border-b border-[#E8B33C]/20 bg-[#0A1219] px-3 py-1.5 text-center text-[11px] font-semibold uppercase leading-snug tracking-wide text-[#E8B33C] sm:text-xs sm:tracking-widest">
         Now booking Mon-Sat — Junk removal &amp; cleanouts in South Atlanta
         <span className="hidden sm:inline">&nbsp;|&nbsp;Moving, delivery &amp; Maps also available</span>
       </div>

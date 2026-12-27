@@ -96,18 +96,6 @@ export function MobileMenu({ accountHref, accountLabel }: { accountHref: string;
             {item.label}
           </Link>
         ))}
-        <Link
-          href="/book?service=junk"
-          tabIndex={open ? undefined : -1}
-          onClick={() => setOpen(false)}
-          style={{ transitionDelay: open ? `${links.length * 45}ms` : "0ms" }}
-          className={cn(
-            "mt-1 rounded-full bg-cyan-500 px-3 py-3 text-center font-extrabold uppercase text-slate-950 transition-all duration-300 ease-out motion-reduce:transition-none",
-            open ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0",
-          )}
-        >
-          Book Junk Removal
-        </Link>
       </nav>
     </div>
   );

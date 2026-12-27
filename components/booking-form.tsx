@@ -466,7 +466,7 @@ export function BookingForm({
         onMarketingOptInChange={setMarketingOptIn}
         error={agreementError}
       />
-      <Button type="submit" size="lg" disabled={status === "submitting" || !quote}>
+      <Button type="submit" variant="booking" size="lg" disabled={status === "submitting" || !quote}>
         {status === "submitting"
           ? photos.length > 0
             ? "Sending request + photos…"
