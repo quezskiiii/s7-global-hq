@@ -35,13 +35,29 @@
 }
 
 @layer base {
+  html { scroll-behavior: smooth; }
   body {
     @apply bg-navy-950 text-slate-100 antialiased;
-    line-height: 1.55;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
   }
-  h1, h2 {
+  h1, h2, h3 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: #e8b33c; color: #0a1219; }
+  :focus-visible {
+    outline: 2px solid #19c2e6;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 

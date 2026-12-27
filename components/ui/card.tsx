@@ -6,7 +6,7 @@ const Card = forwardRef<HTMLDivElement, HTMLAttributes<HTMLDivElement>>(
     <div
       ref={ref}
       className={cn(
-        "rounded-xl border border-slate-800 bg-slate-900/70 text-slate-100 shadow-sm",
+        "rounded-xl border border-navy-700/70 bg-navy-850/80 text-slate-100 shadow-[0_16px_40px_-24px_rgba(0,0,0,0.8)]",
         className,
       )}
       {...props}
@@ -24,7 +24,7 @@ CardHeader.displayName = "CardHeader";
 
 const CardTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(
   ({ className, ...props }, ref) => (
-    <h3 ref={ref} className={cn("text-lg font-bold leading-tight", className)} {...props} />
+    <h3 ref={ref} className={cn("text-lg font-bold leading-snug tracking-[-0.01em]", className)} {...props} />
   ),
 );
 CardTitle.displayName = "CardTitle";
@@ -33,7 +33,7 @@ const CardDescription = forwardRef<
   HTMLParagraphElement,
   HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn("text-sm text-slate-400", className)} {...props} />
+  <p ref={ref} className={cn("text-sm leading-relaxed text-slate-400", className)} {...props} />
 ));
 CardDescription.displayName = "CardDescription";
 

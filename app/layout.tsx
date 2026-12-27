@@ -76,11 +76,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`dark ${inter.variable}`}>
       <body className="min-h-screen bg-navy-950 font-sans">
         <Navbar />
-        <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 md:pb-10">
+        <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-8 sm:px-6 md:pb-14 md:pt-12">
           {children}
         </main>
-        <footer className="border-t border-slate-800 pb-28 pt-10 md:pb-10">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 md:grid-cols-5">
+        <footer className="border-t border-navy-700/60 bg-navy-900/40 pb-28 pt-12 md:pb-12">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 md:grid-cols-5">
             <div className="grid content-start gap-2 text-sm text-slate-400">
               <p className="font-display text-base font-extrabold uppercase tracking-tight text-slate-100">
                 S7 <span className="text-[#E8B33C]">Global</span> Solutions
@@ -99,49 +99,49 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               </p>
             </div>
             <nav className="grid content-start gap-2 text-sm" aria-label="Services">
-              <p className="font-bold uppercase tracking-wide text-slate-200">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#E8B33C]">
                 Services
               </p>
               {FOOTER_SERVICES.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-slate-400 hover:text-cyan-300"
+                  className="inline-flex items-center text-slate-400 transition-colors hover:text-cyan-300"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
             <nav className="grid content-start gap-2 text-sm" aria-label="Company">
-              <p className="font-bold uppercase tracking-wide text-slate-200">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#E8B33C]">
                 Company
               </p>
               {FOOTER_COMPANY.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-slate-400 hover:text-cyan-300"
+                  className="inline-flex items-center text-slate-400 transition-colors hover:text-cyan-300"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
             <nav className="grid content-start gap-2 text-sm" aria-label="Legal">
-              <p className="font-bold uppercase tracking-wide text-slate-200">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#E8B33C]">
                 Legal
               </p>
               {LEGAL_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-slate-400 hover:text-cyan-300"
+                  className="inline-flex items-center text-slate-400 transition-colors hover:text-cyan-300"
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
             <div className="grid content-start gap-2 text-sm text-slate-400">
-              <p className="font-bold uppercase tracking-wide text-slate-200">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#E8B33C]">
                 Coverage
               </p>
               <p>

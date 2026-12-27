@@ -17,7 +17,7 @@ export async function Navbar() {
         Now booking Mon-Sat — Junk removal &amp; cleanouts in South Atlanta
         <span className="hidden sm:inline">&nbsp;|&nbsp;Moving, delivery &amp; Maps also available</span>
       </div>
-      <div className="relative border-b border-[#E8B33C]/25 bg-[#0A1219]/90 backdrop-blur">
+      <div className="relative border-b border-[#E8B33C]/25 bg-[#0A1219]/90 shadow-[0_12px_32px_-20px_rgba(0,0,0,0.9)] backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:h-16 sm:gap-4 sm:py-0">
           <Link
             href="/"
@@ -41,14 +41,14 @@ export async function Navbar() {
                 {owner ? (
                   <Link
                     href="/dashboard"
-                    className="rounded-md px-2 py-2 font-semibold text-cyan-300 hover:bg-navy-800 sm:px-3"
+                    className="rounded-full px-2 py-2 font-semibold text-cyan-300 transition-colors hover:bg-navy-800 sm:px-3"
                   >
                     Dashboard
                   </Link>
                 ) : (
                   <Link
                     href="/account"
-                    className="rounded-md px-2 py-2 font-semibold text-cyan-300 hover:bg-navy-800 sm:px-3"
+                    className="rounded-full px-2 py-2 font-semibold text-cyan-300 transition-colors hover:bg-navy-800 sm:px-3"
                   >
                     My requests
                   </Link>
@@ -58,7 +58,7 @@ export async function Navbar() {
             ) : (
               <Link
                 href="/login"
-                className="hidden rounded-full border border-cyan-300/25 px-3 py-2 text-slate-200 hover:bg-navy-800 sm:block"
+                className="hidden rounded-full border border-cyan-300/25 px-3 py-2 font-semibold text-slate-200 transition-colors hover:border-cyan-300/60 hover:bg-navy-800 sm:block"
               >
                 Sign in
               </Link>

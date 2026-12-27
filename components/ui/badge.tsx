@@ -7,8 +7,8 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-slate-700 bg-slate-800 text-slate-200",
-        cyan: "border-cyan-800 bg-cyan-950 text-cyan-300",
+        default: "border-navy-600 bg-navy-800 text-slate-200",
+        cyan: "border-cyan-400/40 bg-cyan-950 text-cyan-400",
         amber: "border-amber-800 bg-amber-950 text-amber-300",
         red: "border-red-800 bg-red-950 text-red-300",
       },

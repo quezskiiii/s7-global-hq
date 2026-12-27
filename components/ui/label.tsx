@@ -5,7 +5,7 @@ const Label = forwardRef<HTMLLabelElement, LabelHTMLAttributes<HTMLLabelElement>
   ({ className, ...props }, ref) => (
     <label
       ref={ref}
-      className={cn("text-sm font-medium text-slate-200", className)}
+      className={cn("text-sm font-semibold tracking-[-0.01em] text-slate-200", className)}
       {...props}
     />
   ),
