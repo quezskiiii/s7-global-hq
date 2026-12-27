@@ -9,7 +9,7 @@ const TIERS = [
   { name: "Single room", price: "$249", note: "One room cleared" },
   { name: "Partial / half load", price: "$349", note: "Most popular", featured: true },
   { name: "Three-quarter load", price: "$499", note: "Big cleanouts" },
-  { name: "Full unit / estate", price: "$599–$799", note: "Quoted from photos" },
+  { name: "Full unit / estate", price: "$599–$799", note: "Most full units $649 · quoted from photos" },
 ];
 
 export function PricingSection({ rates }: { rates: MovingRates }) {
@@ -23,8 +23,7 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
           One flat total. Disposal included.
         </h2>
         <p className="max-w-2xl text-slate-300">
-          Final quote confirmed from your photos before work starts — no
-          surprise fees after.
+          Price-lock guarantee: your written flat quote is your total — it does not change on arrival unless you add items. On-time window confirmed in writing with your quote.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -46,7 +45,7 @@ export function PricingSection({ rates }: { rates: MovingRates }) {
       </div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-300">
         <span>
-          Crew labor {formatCents(rates.rate1Cents)}/{formatCents(rates.rate2Cents)}/
+          Moving labor only (not junk removal): crew {formatCents(rates.rate1Cents)}/{formatCents(rates.rate2Cents)}/
           {formatCents(rates.rate3Cents)} per hr · 2-hr minimum on hourly labor
         </span>
         <span>

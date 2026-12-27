@@ -73,7 +73,7 @@ export function PropertyManagersCta() {
 const FAQS = [
   {
     q: "How much does junk removal cost?",
-    a: "Flat quotes from $125 minimum pickup, $249 single room, $349 half load, $499 three-quarter, $599–$799 full unit/estate. Final total confirmed from photos, disposal included.",
+    a: "Flat quotes from $125 minimum pickup, $249 single room, $349 half load, $499 three-quarter, $599–$799 full unit/estate (most full units $649). Final total confirmed from photos, disposal included.",
   },
   {
     q: "When do I pay the deposit?",
@@ -82,6 +82,14 @@ const FAQS = [
   {
     q: "What areas do you serve?",
     a: "South Atlanta first — College Park, East Point, Hapeville, South Fulton, Cascade/SW Atlanta — then Metro Atlanta. Enter your ZIP when booking; out-of-area requests are flagged for review.",
+  },
+  {
+    q: "Is my price locked?",
+    a: "Yes. Your written flat quote is your total, disposal included. It only changes if you add items — agreed before we load them.",
+  },
+  {
+    q: "When will you arrive?",
+    a: "Your on-time arrival window is confirmed in writing with your quote, Mon–Sat 8am–8pm ET. If we are running behind, you hear from us before your window, not after.",
   },
   {
     q: "What can't you take?",
@@ -119,8 +127,7 @@ export function FinalCta() {
         Ready when you are. <span className="text-cyan-400">Send the photos.</span>
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-slate-300">
-        Owner-operated. Helper/crew subject to availability. Your request goes
-        straight to Marquez — no call center.
+        Owner-operated. Your crew and arrival window are confirmed in your written quote. Your request goes straight to Marquez — no call center.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link href="/book?service=junk" className={cn(buttonVariants({ size: "lg" }), "uppercase")}>
