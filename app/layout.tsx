@@ -57,6 +57,9 @@ const FOOTER_SERVICES = [
   { label: "Moving", href: "/services/moving" },
   { label: "Delivery", href: "/services/delivery" },
   { label: "Maps Setup", href: "/services/maps" },
+  { label: "Estate Cleanout South Atlanta", href: "/estate-cleanout-south-atlanta" },
+  { label: "Dumpster Rental Newnan & Peachtree", href: "/dumpster-rental-newnan-peachtree" },
+  { label: "Local Moving Peachtree & Fayetteville", href: "/local-moving-peachtree-fayetteville" },
 ];
 
 const FOOTER_COMPANY = [
