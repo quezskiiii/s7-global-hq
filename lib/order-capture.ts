@@ -64,11 +64,22 @@ export const REFERRAL_SOURCE_LABELS: Record<
 export const PHOTO_KINDS = ["customer", "before", "after"] as const;
 export type PhotoKind = (typeof PHOTO_KINDS)[number];
 
+const CAPTURE_LABELS = ["Name","Phone","Email","Address + ZIP","Service","Customer photos","Items","Load size","Stairs/access","Parking/gate","Date + window","Flat quote","Deposit + method","Balance","Disposal site","Truck/helper","Terms signed","Before photos","After photos","Review ask + source","Best contact","On-site person","Hazardous items","Donate vs trash","Pets","Backup date","Invoice sent","Collected + split","Helper paid/hours","Follow-up date"];
+
+/** Labels of capture points still missing (tap-to-fill checklist). */
+export function missingCaptureFields(lead: Lead, photoKinds: string[] = []): string[] {
+  return captureChecks(lead, photoKinds).flatMap((ok, i) => ok ? [] : [CAPTURE_LABELS[i] ?? `Field ${i+1}`]);
+}
+
 /** How many of the 30 capture points are filled for one order. */
 export function orderCaptureCount(
   lead: Lead,
   photoKinds: string[] = [],
 ): number {
+  return captureChecks(lead, photoKinds).filter(Boolean).length;
+}
+
+function captureChecks(lead: Lead, photoKinds: string[] = []): boolean[] {
   const has = (v: string) => v.trim() !== "";
   const checks = [
     has(lead.name),
@@ -102,7 +113,7 @@ export function orderCaptureCount(
     lead.helperPaidCents > 0 && has(lead.helperHours),
     has(lead.followUpDate),
   ];
-  return checks.filter(Boolean).length;
+  return checks;
 }
 
 export const DONATE_OPTIONS = ["trash-all", "donate-usable", "ask-me"] as const;

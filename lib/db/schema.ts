@@ -89,6 +89,9 @@ export const leads = sqliteTable("leads", {
   helperPaidCents: integer("helper_paid_cents").notNull().default(0),
   helperHours: text("helper_hours").notNull().default(""),
   followUpDate: text("follow_up_date").notNull().default(""),
+  /** Declined/archived (epoch ms, 0 = active). History is kept. */
+  archivedAt: integer("archived_at").notNull().default(0),
+  archiveReason: text("archive_reason").notNull().default(""),
   createdAt: integer("created_at").notNull(),
 });
 

@@ -17,6 +17,8 @@ import {
 } from "@/lib/quote";
 import { useLeadPayment } from "./use-lead-payment";
 import { formatCents } from "@/lib/utils";
+import { depositAgingLabel } from "@/lib/dashboard";
+import { suggestedQuoteCents } from "@/lib/pricing";
 import type { Lead } from "@/lib/db/schema";
 
 const MANUAL_METHODS = ["Cash", "Cash App", "Venmo", "Shopify", "Stripe link", "Other"];
@@ -37,7 +39,7 @@ export function LeadPayment({
 }) {
   const {
     quote, setQuote, deposit, setDeposit, method, setMethod,
-    busy, message, quoteUrl, sendQuote, copyQuoteLink, markPaid, setStatus,
+    busy, message, quoteUrl, sendQuote, copyQuoteLink, markPaid, setStatus, shareQuote,
   } = useLeadPayment(lead, onPatch);
   const status = effectiveBookingStatus(lead);
   const ref = orderRef(lead.id);
@@ -52,6 +54,7 @@ export function LeadPayment({
           {BOOKING_STATUS_LABELS[status]}
         </Badge>
         <Badge>{depositStateLabel(lead)}</Badge>
+        {depositAgingLabel(lead) && <Badge variant="amber">{depositAgingLabel(lead)}</Badge>}
         {!stripeConfigured && <Badge variant="amber">Manual payment mode</Badge>}
       </div>
 
@@ -116,6 +119,9 @@ export function LeadPayment({
               aria-label={`Deposit amount for ${lead.name}`}
             />
           </label>
+          {lead.quoteAmountCents === 0 && suggestedQuoteCents(lead.loadSize, lead.estimateCents) > 0 && (
+            <span className="text-xs text-slate-500">Suggested from load tier — adjust freely</span>
+          )}
           <button
             onClick={() => void sendQuote()}
             disabled={busy || !lead.approved}
@@ -133,6 +139,14 @@ export function LeadPayment({
             >
               <Copy className="h-4 w-4" aria-hidden /> Copy quote link
             </button>
+          )}
+          {lead.quoteSentAt > 0 && !lead.depositPaid && (
+            <>
+              <button onClick={() => void shareQuote("sms")} disabled={busy || !lead.phone} className="rounded-lg border border-slate-700 px-3 py-2 text-slate-200 disabled:opacity-50">Text quote</button>
+              <button onClick={() => void shareQuote("whatsapp")} disabled={busy || !lead.phone} className="rounded-lg border border-slate-700 px-3 py-2 text-slate-200 disabled:opacity-50">WhatsApp</button>
+              <button onClick={() => void shareQuote("email")} disabled={busy || !lead.email} className="rounded-lg border border-slate-700 px-3 py-2 text-slate-200 disabled:opacity-50">Email quote</button>
+              <button onClick={() => void shareQuote("sms")} disabled={busy || !lead.phone} className="rounded-lg border border-amber-700 px-3 py-2 font-semibold text-amber-300 disabled:opacity-50">Nudge deposit</button>
+            </>
           )}
         </div>
       )}

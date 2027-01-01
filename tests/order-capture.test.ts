@@ -27,7 +27,7 @@ function lead(patch: Partial<Lead> = {}): Lead {
     disposalSite: "", disposalFeeCents: 0, truckHelper: "",
     beforePhotosNote: "", afterPhotosNote: "", reviewAskSentAt: 0,
     invoiceSentAt: 0, actualCollectedCents: 0, profitSplitNote: "",
-    helperPaidCents: 0, helperHours: "", followUpDate: "",
+    helperPaidCents: 0, helperHours: "", followUpDate: "", archivedAt: 0, archiveReason: "",
     createdAt: 1, ...patch,
   };
 }

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { BookingStatus } from "@/lib/domain";
 import { centsToDollarsInput, parseDollarsToCents } from "@/lib/quote";
+import { suggestedQuoteCents } from "@/lib/pricing";
 import type { Lead } from "@/lib/db/schema";
 
 /** State + dashboard actions for the quote/deposit panel. */
@@ -11,7 +12,7 @@ export function useLeadPayment(
   onPatch: (id: number, patch: Partial<Lead>) => void,
 ) {
   const [quote, setQuote] = useState(
-    centsToDollarsInput(lead.quoteAmountCents || lead.estimateCents),
+    centsToDollarsInput(lead.quoteAmountCents || suggestedQuoteCents(lead.loadSize, lead.estimateCents)),
   );
   const [deposit, setDeposit] = useState(
     centsToDollarsInput(lead.depositAmountCents) || "50",
@@ -127,8 +128,29 @@ export function useLeadPayment(
     }
   }
 
+  async function shareQuote(channel: "sms" | "whatsapp" | "email"): Promise<void> {
+    setBusy(true);
+    try {
+      let url = quoteUrl;
+      if (!url) {
+        const data = await call(`/api/leads/${lead.id}/quote-link`, {});
+        url = typeof data.quoteUrl === "string" ? data.quoteUrl : "";
+        setQuoteUrl(url);
+      }
+      if (!url) { setMessage("No quote link yet — send the quote first."); return; }
+      const text = `S7 Global Solutions quote: review and approve here — deposit only after you approve. ${url}`;
+      const digits = lead.phone.replace(/\D/g, "");
+      const href = channel === "sms" ? `sms:${lead.phone}?&body=${encodeURIComponent(text)}`
+        : channel === "whatsapp" ? `https://wa.me/${digits.length === 10 ? "1" + digits : digits}?text=${encodeURIComponent(text)}`
+        : `mailto:${lead.email}?subject=${encodeURIComponent("Your S7 quote")}&body=${encodeURIComponent(text)}`;
+      window.open(href, channel === "whatsapp" ? "_blank" : "_self");
+    } catch (err) {
+      setMessage(err instanceof Error ? err.message : "Could not get link.");
+    } finally { setBusy(false); }
+  }
+
   return {
     quote, setQuote, deposit, setDeposit, method, setMethod,
-    busy, message, quoteUrl, sendQuote, copyQuoteLink, markPaid, setStatus,
+    busy, message, quoteUrl, sendQuote, copyQuoteLink, markPaid, setStatus, shareQuote,
   };
 }

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
-import { orderCaptureCount } from "@/lib/order-capture";
+import { missingCaptureFields, orderCaptureCount } from "@/lib/order-capture";
+import { profitSplit } from "@/lib/pricing";
 import { formatCents } from "@/lib/utils";
 import type { Lead } from "@/lib/db/schema";
 
@@ -37,6 +38,8 @@ export function LeadOrderCapture({
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const count = orderCaptureCount(lead, photoKinds);
+  const missing = missingCaptureFields(lead, photoKinds);
+  const splitCalc = profitSplit({ collectedCents: toCents(collected), disposalFeeCents: toCents(disposalFee), helperPaidCents: toCents(helperPaid) });
 
   async function save(extra: Record<string, unknown> = {}): Promise<void> {
     setBusy(true);
@@ -127,6 +130,11 @@ export function LeadOrderCapture({
       <summary className="cursor-pointer font-semibold text-slate-200">
         Order capture {count}/30
       </summary>
+      {missing.length > 0 ? (
+        <p className="text-slate-400">Missing: {missing.map((m) => (
+          <span key={m} className="mr-1 inline-block rounded-full border border-amber-800 px-2 py-0.5 text-xs text-amber-200">{m}</span>
+        ))}</p>
+      ) : <p className="text-emerald-300">All 30 captured.</p>}
       {facts.length > 0 && (
         <dl className="grid gap-1 text-slate-400">
           {facts.map(([k, v]) => (
@@ -158,10 +166,13 @@ export function LeadOrderCapture({
         <label className="grid gap-1 text-slate-400">Helper hours
           <Input value={helperHours} onChange={(e) => setHelperHours(e.target.value)} aria-label="Helper hours" /></label>
       </div>
-      {lead.actualCollectedCents > 0 && (
-        <p className="text-slate-400">
-          Collected: {formatCents(lead.actualCollectedCents)}
-          {lead.disposalFeeCents > 0 ? ` · disposal ${formatCents(lead.disposalFeeCents)}` : ""}
+      {toCents(collected) > 0 && (
+        <p className="text-slate-300">
+          Profit after disposal + helper: {formatCents(splitCalc.profitCents)} ·
+          70/20/10 = {formatCents(splitCalc.ownerCents)} / {formatCents(splitCalc.reserveCents)} / {formatCents(splitCalc.taxCents)}
+          <button type="button" className="ml-2 underline text-cyan-300" onClick={() => setSplit(`${formatCents(splitCalc.ownerCents)} / ${formatCents(splitCalc.reserveCents)} / ${formatCents(splitCalc.taxCents)} after costs`)}>
+            Use in split note
+          </button>
         </p>
       )}
       <div className="flex flex-wrap gap-2">
@@ -178,6 +189,13 @@ export function LeadOrderCapture({
             onChange={(e) => void save({ reviewAskSent: e.target.checked })} />
           Review ask sent
         </label>
+        <a
+          href={`sms:${lead.phone}?&body=${encodeURIComponent("Thanks for choosing S7 Global Solutions! A quick review helps us a lot — reply here with how we did, or leave one on Google/Facebook. Thank you!")}`}
+          onClick={() => void save({ reviewAskSent: true })}
+          className="rounded-lg border border-slate-700 px-3 py-2 text-slate-200"
+        >
+          Send review text
+        </a>
         {(["before", "after"] as const).map((kind) => (
           <label key={kind} className="cursor-pointer rounded-lg border border-slate-700 px-3 py-2 text-slate-200">
             Upload {kind} photo

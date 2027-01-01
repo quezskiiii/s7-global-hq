@@ -70,6 +70,8 @@ export interface LeadPatch {
   helperPaidCents?: number;
   helperHours?: string;
   followUpDate?: string;
+  archivedAt?: number;
+  archiveReason?: string;
 }
 
 export async function updateLead(id: number, patch: LeadPatch): Promise<void> {
@@ -165,5 +167,14 @@ export async function listPhotoKindsByLead(): Promise<Map<number, string[]>> {
     if (!list.includes(row.kind)) list.push(row.kind);
     map.set(row.leadId, list);
   }
+  return map;
+}
+
+/** Photo id+kind per lead for labeled dashboard grids. */
+export async function listPhotosByLead(): Promise<Map<number, Array<{ id: number; kind: string }>>> {
+  const db = await getDb();
+  const rows = await db.select({ id: leadPhotos.id, leadId: leadPhotos.leadId, kind: leadPhotos.kind }).from(leadPhotos).orderBy(leadPhotos.id).all();
+  const map = new Map<number, Array<{ id: number; kind: string }>>();
+  for (const row of rows) { const l = map.get(row.leadId) ?? []; l.push({ id: row.id, kind: row.kind }); map.set(row.leadId, l); }
   return map;
 }

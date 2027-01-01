@@ -140,3 +140,27 @@ export function mapsBalanceDue(
       return 0;
   }
 }
+
+/** Flat junk tier starting prices (cents) by loadSize value. */
+export const JUNK_TIER_CENTS: Record<string, number> = {
+  "single-item": 12500, minimum: 12500,
+  quarter: 24900, "single-room": 24900,
+  half: 34900, "half-load": 34900,
+  "three-quarter": 49900,
+  full: 59900,
+};
+
+/** Suggested flat quote: tier price, else estimate, else 0 (owner decides). */
+export function suggestedQuoteCents(loadSize: string, estimateCents: number): number {
+  return JUNK_TIER_CENTS[loadSize] ?? (estimateCents > 0 ? estimateCents : 0);
+}
+
+export interface ProfitSplit { profitCents: number; ownerCents: number; reserveCents: number; taxCents: number; }
+
+/** Profit after direct costs, split 70/20/10. Never split gross. */
+export function profitSplit(input: { collectedCents: number; disposalFeeCents: number; helperPaidCents: number; otherCostsCents?: number }): ProfitSplit {
+  const profitCents = input.collectedCents - input.disposalFeeCents - input.helperPaidCents - (input.otherCostsCents ?? 0);
+  const ownerCents = Math.round(profitCents * 0.7);
+  const reserveCents = Math.round(profitCents * 0.2);
+  return { profitCents, ownerCents, reserveCents, taxCents: profitCents - ownerCents - reserveCents };
+}

@@ -9,7 +9,8 @@ import { auth } from "@/lib/auth";
 import { hasDashboardAccess } from "@/lib/access";
 import { isOwner } from "@/lib/owner";
 import { toPackage, toStage } from "@/lib/domain";
-import { listLeads, listPhotoIdsByLead, listPhotoKindsByLead } from "@/lib/leads";
+import { listLeads, listPhotosByLead } from "@/lib/leads";
+import { pipelineStats } from "@/lib/dashboard";
 import { listTeamEmails } from "@/lib/team";
 import { getSettings } from "@/lib/settings";
 import { mapsBalanceDue } from "@/lib/pricing";
@@ -29,8 +30,7 @@ export default async function DashboardPage() {
   const owner = isOwner(user);
 
   const leads = await listLeads();
-  const photoIdsByLead = Object.fromEntries(await listPhotoIdsByLead());
-  const photoKindsByLead = Object.fromEntries(await listPhotoKindsByLead());
+  const photosByLead = Object.fromEntries(await listPhotosByLead());
   const settings = await getSettings();
   const links = {
     payDepositUrl: settings.payDepositUrl,
@@ -50,11 +50,16 @@ export default async function DashboardPage() {
   }).length;
   const awaitingApproval = leads.filter((l) => !l.approved).length;
 
+  const pipe = pipelineStats(leads);
   const stats: Array<{ label: string; value: string }> = [
     { label: "Total leads", value: String(leads.length) },
     { label: "Awaiting approval", value: String(awaitingApproval) },
-    { label: "Live / on Care", value: String(liveCount) },
-    { label: "Balances outstanding", value: formatCents(outstanding) },
+    { label: "Jobs today", value: String(pipe.todayJobs) },
+    { label: "Follow-ups due", value: String(pipe.dueFollowUps) },
+    { label: "Junk quoted (unpaid)", value: formatCents(pipe.quotedCents) },
+    { label: "Deposits pending", value: formatCents(pipe.depositsPendingCents) },
+    { label: "Collected (7d, by lead date)", value: formatCents(pipe.collectedWeekCents) },
+    { label: "Maps balances / live", value: `${formatCents(outstanding)} · ${liveCount}` },
   ];
 
   return (
@@ -91,8 +96,7 @@ export default async function DashboardPage() {
         initialLeads={leads}
         links={links}
         movingDepositCents={settings.depositCents}
-        photoIdsByLead={photoIdsByLead}
-        photoKindsByLead={photoKindsByLead}
+        photosByLead={photosByLead}
         stripeConfigured={stripeConfigured()}
       />
     </div>

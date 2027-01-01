@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isBookableDate, isService, orderRef, packageForService, todayEastern } from "@/lib/domain";
-import { createLead } from "@/lib/leads";
+import { createLead, listLeads, listPhotosByLead } from "@/lib/leads";
+import { auth } from "@/lib/auth";
+import { hasDashboardAccess } from "@/lib/access";
+import { listTeamEmails } from "@/lib/team";
 import { junkQuote, movingQuote, type CrewSize } from "@/lib/pricing";
 import { getSettings } from "@/lib/settings";
 import { notifyNewLead } from "@/lib/notify";
@@ -236,4 +239,15 @@ export async function POST(req: Request): Promise<NextResponse> {
       { status: 500 },
     );
   }
+}
+
+/** Dashboard live refresh: current leads + photo refs (auth required). */
+export async function GET(): Promise<NextResponse> {
+  const user = await auth.getSession();
+  if (!user) return NextResponse.json({ error: "Sign in required." }, { status: 401 });
+  if (!hasDashboardAccess(user, await listTeamEmails())) {
+    return NextResponse.json({ error: "Dashboard access only." }, { status: 403 });
+  }
+  const [leads, photos] = await Promise.all([listLeads(), listPhotosByLead()]);
+  return NextResponse.json({ leads, photosByLead: Object.fromEntries(photos) });
 }

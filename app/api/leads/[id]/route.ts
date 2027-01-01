@@ -51,6 +51,8 @@ const patchSchema = z.object({
   helperPaidCents: z.number().int().min(0).max(1_000_000).optional(),
   helperHours: z.string().trim().max(50).optional(),
   followUpDate: z.string().trim().max(10).optional(),
+  archived: z.boolean().optional(),
+  archiveReason: z.string().trim().max(200).optional(),
 });
 
 async function requireDashboard(): Promise<NextResponse | null> {
@@ -151,6 +153,8 @@ export async function PATCH(
   if (data.helperPaidCents !== undefined) patch.helperPaidCents = data.helperPaidCents;
   if (data.helperHours !== undefined) patch.helperHours = data.helperHours;
   if (data.followUpDate !== undefined) patch.followUpDate = data.followUpDate;
+  if (data.archived !== undefined) patch.archivedAt = data.archived ? (lead.archivedAt || Date.now()) : 0;
+  if (data.archiveReason !== undefined) patch.archiveReason = data.archiveReason;
 
   let quoteUrl = "";
   let quoteEmailSent = false;
