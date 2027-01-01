@@ -27,7 +27,7 @@ export function buildLeadEmail(lead: LeadNoticeInput): {
   text: string;
 } {
   const label = serviceLabel(lead.service);
-  const subject = `New S7 request #${lead.id} — ${label} — ${lead.name}`;
+  const subject = `ACTION New S7 request #${lead.id} — ${label} — ${lead.name}`;
   const lines = [
     `New request just landed on S7 Maps & Moving.`,
     ``,
@@ -46,7 +46,9 @@ export function buildLeadEmail(lead: LeadNoticeInput): {
     `Details:`,
     lead.message.trim() !== "" ? lead.message : "(none given)",
     ``,
+    `Reply draft (approve before sending): Hi, S7 Global Solutions got your request and will send a flat quote soon.`,
     `Approve and work it here: ${DASHBOARD_URL}`,
+    `Note: email delivery needs verified sending domain (EMAIL_FROM) for reliability.`,
   ].filter((line) => line !== "");
   return { subject, text: lines.join("\n") };
 }

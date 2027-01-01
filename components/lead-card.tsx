@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
 import { LeadPhotos, type LeadPhotoRef } from "./lead-photos";
 import { LeadPayment } from "./lead-payment";
+import { LeadAutomation } from "./lead-automation";
 import { LeadOrderCapture } from "./lead-order-capture";
 import { BOOKING_STATUS_LABELS, PACKAGE_LABELS, SERVICE_LABELS, STAGES, STAGE_LABELS, isLaborService, isStage, orderRef, toPackage, toStage, todayEastern, type LeadStage } from "@/lib/domain";
 import { mapsBalanceDue } from "@/lib/pricing";
@@ -97,6 +98,7 @@ export function LeadCard({ lead, links, movingDepositCents, photos, stripeConfig
           </button>
         )}
         {labor && <LeadOrderCapture lead={lead} photoKinds={[...new Set(photos.map((p) => p.kind))]} onPatch={onPatchLocal} />}
+        {labor && <LeadAutomation lead={lead} />}
         {labor && <LeadPayment lead={lead} stripeConfigured={stripeConfigured} onPatch={onPatchLocal} />}
         {collection && !labor && (
           <a href={collection.url} target="_blank" rel="noreferrer" className="flex w-fit items-center gap-2 rounded-lg bg-cyan-500 px-3 py-2 text-sm font-bold text-slate-950 hover:bg-cyan-400">
