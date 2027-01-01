@@ -9,6 +9,7 @@ import { Select } from "@/components/ui/select";
 import { EmptyState, ErrorState } from "./states";
 import { LeadPhotos } from "./lead-photos";
 import { LeadPayment } from "./lead-payment";
+import { LeadOrderCapture } from "./lead-order-capture";
 import {
   PACKAGE_LABELS,
   SERVICE_LABELS,
@@ -37,12 +38,14 @@ export function LeadsBoard({
   links,
   movingDepositCents,
   photoIdsByLead = {},
+  photoKindsByLead = {},
   stripeConfigured = false,
 }: {
   initialLeads: Lead[];
   links: PaymentLinks;
   movingDepositCents: number;
   photoIdsByLead?: Record<number, number[]>;
+  photoKindsByLead?: Record<number, string[]>;
   stripeConfigured?: boolean;
 }) {
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
@@ -275,6 +278,19 @@ export function LeadsBoard({
                       <CheckCircle2 className="h-4 w-4" aria-hidden />
                       Approve this order
                     </button>
+                  )}
+                  {(lead.service === "moving" || lead.service === "junk") && (
+                    <LeadOrderCapture
+                      lead={lead}
+                      photoKinds={photoKindsByLead[lead.id] ?? []}
+                      onPatch={(id, patchFields) =>
+                        setLeads((prev) =>
+                          prev.map((l) =>
+                            l.id === id ? { ...l, ...patchFields } : l,
+                          ),
+                        )
+                      }
+                    />
                   )}
                   {(lead.service === "moving" || lead.service === "junk") && (
                     <LeadPayment

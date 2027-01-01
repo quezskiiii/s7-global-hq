@@ -39,6 +39,18 @@ const patchSchema = z.object({
   /** Manual payment method note: Cash / Cash App / Venmo / Shopify / … */
   paymentMethodNote: z.string().trim().max(120).optional(),
   bookingStatus: z.enum(BOOKING_STATUSES as [BookingStatus, ...BookingStatus[]]).optional(),
+  disposalSite: z.string().trim().max(200).optional(),
+  disposalFeeCents: z.number().int().min(0).max(1_000_000).optional(),
+  truckHelper: z.string().trim().max(200).optional(),
+  beforePhotosNote: z.string().trim().max(500).optional(),
+  afterPhotosNote: z.string().trim().max(500).optional(),
+  reviewAskSent: z.boolean().optional(),
+  invoiceSent: z.boolean().optional(),
+  actualCollectedCents: z.number().int().min(0).max(10_000_000).optional(),
+  profitSplitNote: z.string().trim().max(500).optional(),
+  helperPaidCents: z.number().int().min(0).max(1_000_000).optional(),
+  helperHours: z.string().trim().max(50).optional(),
+  followUpDate: z.string().trim().max(10).optional(),
 });
 
 async function requireDashboard(): Promise<NextResponse | null> {
@@ -125,6 +137,20 @@ export async function PATCH(
   if (data.bookingStatus !== undefined) {
     patch.bookingStatus = data.bookingStatus;
   }
+  if (data.disposalSite !== undefined) patch.disposalSite = data.disposalSite;
+  if (data.disposalFeeCents !== undefined) patch.disposalFeeCents = data.disposalFeeCents;
+  if (data.truckHelper !== undefined) patch.truckHelper = data.truckHelper;
+  if (data.beforePhotosNote !== undefined) patch.beforePhotosNote = data.beforePhotosNote;
+  if (data.afterPhotosNote !== undefined) patch.afterPhotosNote = data.afterPhotosNote;
+  if (data.reviewAskSent !== undefined)
+    patch.reviewAskSentAt = data.reviewAskSent ? (lead.reviewAskSentAt || Date.now()) : 0;
+  if (data.invoiceSent !== undefined)
+    patch.invoiceSentAt = data.invoiceSent ? (lead.invoiceSentAt || Date.now()) : 0;
+  if (data.actualCollectedCents !== undefined) patch.actualCollectedCents = data.actualCollectedCents;
+  if (data.profitSplitNote !== undefined) patch.profitSplitNote = data.profitSplitNote;
+  if (data.helperPaidCents !== undefined) patch.helperPaidCents = data.helperPaidCents;
+  if (data.helperHours !== undefined) patch.helperHours = data.helperHours;
+  if (data.followUpDate !== undefined) patch.followUpDate = data.followUpDate;
 
   let quoteUrl = "";
   let quoteEmailSent = false;

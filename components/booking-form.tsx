@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ErrorState } from "./states";
 import { PhotoPicker, preparePhoto, type PickedPhoto } from "./photo-picker";
 import { BookingAgreement } from "./booking-agreement";
+import { BookingOrderDetails } from "./booking-order-details";
 import Link from "next/link";
 import { isCoreServiceZip, normalizeZip } from "@/lib/service-area";
 import {
@@ -115,6 +116,26 @@ export function BookingForm({
         ? `[Junk flat tier: ${JUNK_TIERS.find((t) => t.value === tier)?.label ?? tier}] ${String(data.get("message") ?? "")}`
         : String(data.get("message") ?? ""),
       ...(source ? { source } : {}),
+      timeWindow: String(data.get("timeWindow") ?? "") || undefined,
+      items: String(data.get("items") ?? ""),
+      heavyItems: String(data.get("heavyItems") ?? ""),
+      loadSize: junk
+        ? tier === "minimum" || tier === "single-room"
+          ? tier === "minimum" ? "single-item" : "quarter"
+          : tier
+        : String(data.get("loadSize") ?? "") || undefined,
+      stairsAccess: String(data.get("stairsAccess") ?? ""),
+      parkingGate: String(data.get("parkingGate") ?? ""),
+      referralSource: String(data.get("referralSource") ?? "") || undefined,
+      bestContact: String(data.get("bestContact") ?? ""),
+      onSitePerson: String(data.get("onSitePerson") ?? ""),
+      onSitePhone: String(data.get("onSitePhone") ?? ""),
+      hazardousItems: String(data.get("hazardousItems") ?? ""),
+      donateVsTrash: junk
+        ? String(data.get("donateVsTrash") ?? "") || undefined
+        : undefined,
+      pets: String(data.get("pets") ?? ""),
+      backupDate: String(data.get("backupDate") ?? ""),
     };
     try {
       const res = await fetch("/api/leads", {
@@ -316,8 +337,8 @@ export function BookingForm({
       <div className="grid gap-2">
         <Label htmlFor="bf-addresses">
           {junk
-            ? "Pickup address / what we're hauling *"
-            : "Addresses / what we're moving *"}
+            ? "Pickup address *"
+            : "Pickup + drop-off addresses *"}
         </Label>
         <Textarea
           id="bf-addresses"
@@ -325,8 +346,8 @@ export function BookingForm({
           required
           placeholder={
             junk
-              ? "Pickup address, stairs/access, and the items — furniture, appliances, debris, cleanout…"
-              : "Pickup address, drop-off address, stairs/elevator, big items…"
+              ? "Street address, unit/apt if any"
+              : "Pickup address → drop-off address"
           }
         />
       </div>
@@ -355,6 +376,7 @@ export function BookingForm({
           </p>
         )}
       </div>
+      <BookingOrderDetails junk={junk} />
       <PhotoPicker photos={photos} onChange={setPhotos} />
       <div className="grid gap-2">
         <Label htmlFor="bf-message">Anything else?</Label>

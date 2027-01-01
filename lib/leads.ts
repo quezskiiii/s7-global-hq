@@ -58,6 +58,18 @@ export interface LeadPatch {
   paymentMethodNote?: string;
   paymentFlag?: string;
   bookingStatus?: string;
+  disposalSite?: string;
+  disposalFeeCents?: number;
+  truckHelper?: string;
+  beforePhotosNote?: string;
+  afterPhotosNote?: string;
+  reviewAskSentAt?: number;
+  invoiceSentAt?: number;
+  actualCollectedCents?: number;
+  profitSplitNote?: string;
+  helperPaidCents?: number;
+  helperHours?: string;
+  followUpDate?: string;
 }
 
 export async function updateLead(id: number, patch: LeadPatch): Promise<void> {
@@ -79,6 +91,7 @@ export async function deleteLead(id: number): Promise<void> {
 
 export async function addLeadPhoto(input: {
   leadId: number;
+  kind?: string;
   filename: string;
   contentType: string;
   bytes: Uint8Array;
@@ -88,6 +101,7 @@ export async function addLeadPhoto(input: {
     .insert(leadPhotos)
     .values({
       leadId: input.leadId,
+      kind: input.kind ?? "customer",
       filename: input.filename.slice(0, 200),
       contentType: input.contentType,
       sizeBytes: input.bytes.length,
@@ -98,12 +112,15 @@ export async function addLeadPhoto(input: {
     .get();
 }
 
-export async function countLeadPhotos(leadId: number): Promise<number> {
+export async function countLeadPhotos(
+  leadId: number,
+  kind = "customer",
+): Promise<number> {
   const db = await getDb();
   const row = await db
     .select({ n: sql<number>`count(*)` })
     .from(leadPhotos)
-    .where(eq(leadPhotos.leadId, leadId))
+    .where(sql`${leadPhotos.leadId} = ${leadId} and ${leadPhotos.kind} = ${kind}`)
     .get();
   return row?.n ?? 0;
 }
@@ -130,6 +147,22 @@ export async function listPhotoIdsByLead(): Promise<Map<number, number[]>> {
   for (const row of rows) {
     const list = map.get(row.leadId) ?? [];
     list.push(row.id);
+    map.set(row.leadId, list);
+  }
+  return map;
+}
+
+/** Photo kinds per lead for the 20-point capture checklist. */
+export async function listPhotoKindsByLead(): Promise<Map<number, string[]>> {
+  const db = await getDb();
+  const rows = await db
+    .select({ leadId: leadPhotos.leadId, kind: leadPhotos.kind })
+    .from(leadPhotos)
+    .all();
+  const map = new Map<number, string[]>();
+  for (const row of rows) {
+    const list = map.get(row.leadId) ?? [];
+    if (!list.includes(row.kind)) list.push(row.kind);
     map.set(row.leadId, list);
   }
   return map;

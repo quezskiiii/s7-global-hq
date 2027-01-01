@@ -12,6 +12,12 @@ import { isCoreServiceZip, normalizeZip } from "@/lib/service-area";
 import { MAX_PHOTOS } from "@/lib/photo-rules";
 import { issueUploadToken } from "@/lib/upload-token";
 import { clientKey, rateLimited } from "@/lib/rate-limit";
+import {
+  DONATE_OPTIONS,
+  LOAD_SIZES,
+  REFERRAL_SOURCES,
+  TIME_WINDOWS,
+} from "@/lib/order-capture";
 
 const intakeSchema = z.object({
   kind: z.literal("intake"),
@@ -56,6 +62,21 @@ const bookingSchema = z.object({
   marketingPhotoOptIn: z.boolean().default(false),
   message: z.string().trim().default(""),
   source: z.enum(["property-managers"]).optional(),
+  // 30-point order capture (optional for older clients; form requires key ones)
+  timeWindow: z.enum(TIME_WINDOWS).optional(),
+  items: z.string().trim().max(2000).default(""),
+  heavyItems: z.string().trim().max(500).default(""),
+  loadSize: z.enum(LOAD_SIZES).optional(),
+  stairsAccess: z.string().trim().max(500).default(""),
+  parkingGate: z.string().trim().max(500).default(""),
+  referralSource: z.enum(REFERRAL_SOURCES).optional(),
+  bestContact: z.string().trim().max(200).default(""),
+  onSitePerson: z.string().trim().max(120).default(""),
+  onSitePhone: z.string().trim().max(40).default(""),
+  hazardousItems: z.string().trim().max(500).default(""),
+  donateVsTrash: z.enum(DONATE_OPTIONS).optional(),
+  pets: z.string().trim().max(200).default(""),
+  backupDate: z.string().trim().max(10).default(""),
 });
 
 const bodySchema = z.discriminatedUnion("kind", [intakeSchema, bookingSchema]);
@@ -127,6 +148,19 @@ export async function POST(req: Request): Promise<NextResponse> {
       d.photoCount > 0 ? `Photos: ${d.photoCount} attached to this request` : "",
       `Crew: ${d.crew} ${crewWord}, ~${d.hours} hrs${junk ? " (2-hr minimum)" : ""}`,
       `${junk ? "Pickup address/items" : "Addresses/notes"}: ${d.addresses}`,
+      d.timeWindow ? `Time window: ${d.timeWindow}` : "",
+      d.items ? `Items: ${d.items}` : "",
+      d.heavyItems ? `Heavy items: ${d.heavyItems}` : "",
+      d.loadSize ? `Load size: ${d.loadSize}` : "",
+      d.stairsAccess ? `Stairs/access: ${d.stairsAccess}` : "",
+      d.parkingGate ? `Parking/gate: ${d.parkingGate}` : "",
+      d.referralSource ? `Heard via: ${d.referralSource}` : "",
+      d.bestContact ? `Best contact: ${d.bestContact}` : "",
+      d.onSitePerson ? `On site: ${d.onSitePerson} ${d.onSitePhone}` : "",
+      d.hazardousItems ? `Hazardous: ${d.hazardousItems}` : "",
+      d.donateVsTrash ? `Donate vs trash: ${d.donateVsTrash}` : "",
+      d.pets ? `Pets: ${d.pets}` : "",
+      d.backupDate ? `Backup date: ${d.backupDate}` : "",
       junk
         ? "Disposal/dump fees to be confirmed with the customer before work starts."
         : "",
@@ -152,6 +186,22 @@ export async function POST(req: Request): Promise<NextResponse> {
       outOfArea,
       termsAgreedAt: Date.now(),
       termsVersion: TERMS_VERSION,
+      pickupAddress: d.addresses,
+      scheduledDate: d.date,
+      timeWindow: d.timeWindow ?? "",
+      items: d.items,
+      heavyItems: d.heavyItems,
+      loadSize: d.loadSize ?? "",
+      stairsAccess: d.stairsAccess,
+      parkingGate: d.parkingGate,
+      referralSource: d.referralSource ?? (d.source ?? ""),
+      bestContact: d.bestContact,
+      onSitePerson: d.onSitePerson,
+      onSitePhone: d.onSitePhone,
+      hazardousItems: d.hazardousItems,
+      donateVsTrash: d.donateVsTrash ?? "",
+      pets: d.pets,
+      backupDate: d.backupDate,
     });
     // Owner alert + customer confirmation. Neither can fail the booking:
     // both senders swallow errors and skip when email is unconfigured.

@@ -59,6 +59,36 @@ export const leads = sqliteTable("leads", {
   paymentFlag: text("payment_flag").notNull().default(""),
   /** BookingStatus value from lib/domain.ts (junk/moving lifecycle). */
   bookingStatus: text("booking_status").notNull().default("REQUESTED"),
+  // 20-point order capture (migration 0006). Customer-supplied:
+  pickupAddress: text("pickup_address").notNull().default(""),
+  scheduledDate: text("scheduled_date").notNull().default(""),
+  timeWindow: text("time_window").notNull().default(""),
+  items: text("items").notNull().default(""),
+  heavyItems: text("heavy_items").notNull().default(""),
+  loadSize: text("load_size").notNull().default(""),
+  stairsAccess: text("stairs_access").notNull().default(""),
+  parkingGate: text("parking_gate").notNull().default(""),
+  referralSource: text("referral_source").notNull().default(""),
+  bestContact: text("best_contact").notNull().default(""),
+  onSitePerson: text("on_site_person").notNull().default(""),
+  onSitePhone: text("on_site_phone").notNull().default(""),
+  hazardousItems: text("hazardous_items").notNull().default(""),
+  donateVsTrash: text("donate_vs_trash").notNull().default(""),
+  pets: text("pets").notNull().default(""),
+  backupDate: text("backup_date").notNull().default(""),
+  // Owner/dashboard-supplied:
+  disposalSite: text("disposal_site").notNull().default(""),
+  disposalFeeCents: integer("disposal_fee_cents").notNull().default(0),
+  truckHelper: text("truck_helper").notNull().default(""),
+  beforePhotosNote: text("before_photos_note").notNull().default(""),
+  afterPhotosNote: text("after_photos_note").notNull().default(""),
+  reviewAskSentAt: integer("review_ask_sent_at").notNull().default(0),
+  invoiceSentAt: integer("invoice_sent_at").notNull().default(0),
+  actualCollectedCents: integer("actual_collected_cents").notNull().default(0),
+  profitSplitNote: text("profit_split_note").notNull().default(""),
+  helperPaidCents: integer("helper_paid_cents").notNull().default(0),
+  helperHours: text("helper_hours").notNull().default(""),
+  followUpDate: text("follow_up_date").notNull().default(""),
   createdAt: integer("created_at").notNull(),
 });
 
@@ -71,6 +101,8 @@ export const leads = sqliteTable("leads", {
 export const leadPhotos = sqliteTable("lead_photos", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   leadId: integer("lead_id").notNull(),
+  /** "customer" | "before" | "after" (owner job photos). */
+  kind: text("kind").notNull().default("customer"),
   filename: text("filename").notNull().default(""),
   contentType: text("content_type").notNull(),
   sizeBytes: integer("size_bytes").notNull(),
